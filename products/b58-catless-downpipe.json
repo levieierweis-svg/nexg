@@ -1,0 +1,50 @@
+{
+  "handle": "b58-catless-downpipe",
+  "title": "B58 4.5″ Catless Downpipe – Off-Road Only",
+  "price": "449.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-B58-DP-CATLESS",
+  "type": "Downpipe",
+  "tags": ["platform:bmw-b58", "type:downpipes", "chassis:f22", "chassis:f23", "chassis:f30", "chassis:f31", "chassis:f32", "chassis:f33", "chassis:f36", "offroad-only"],
+  "platform": "BMW B58 · F-series · Off-road only",
+  "subtitle": "A straight 4.5″ stainless downpipe with no catalyst, for track and competition B58 builds.",
+  "description_html": "<p>A full 4.5″ SS304 stainless downpipe with no catalyst, for dedicated track and competition cars. It gives the least restriction after the turbo of any downpipe we sell.</p><ul><li><strong>4.5″ diameter</strong>, no catalyst.</li><li><strong>SS304 stainless steel</strong> throughout.</li><li><strong>Direct replacement</strong> for the factory downpipe on gen 1 B58 F-series cars, RWD and xDrive.</li><li><strong>1-year warranty</strong> on the pipe.</li></ul><p><strong>For off-road and competition use only.</strong> Building a car that stays registered? Choose the <a href=\"/products/b58-catted-downpipe\">200-cell catted downpipe</a>.</p>",
+  "specs": [
+    "Engine: BMW B58, first generation (B58B30M0)",
+    "Pipe diameter: 4.5″ (114 mm)",
+    "Catalyst: None",
+    "Material: SS304 stainless steel",
+    "Drivetrain: RWD and xDrive",
+    "Steering: Right-hand drive (RHD)",
+    "Use: Off-road and competition only",
+    "Warranty: 1 year, pipe",
+    "In the box: [CONFIRM WITH SUPPLIER: gaskets, hardware, O2 sensor extensions?]"
+  ],
+  "fitment": [
+    "F22 / F23 | M240i (Coupe, Convertible) | 2016+ | RWD and xDrive",
+    "F30 / F31 | 340i (Sedan, Touring) | 2016+ | RWD and xDrive",
+    "F32 / F33 / F36 | 440i (Coupe, Convertible, Gran Coupe) | 2016+ | RWD and xDrive"
+  ],
+  "fitment_note": "Gen 1 B58, F-series only. Does not fit G-series cars (G20, G22, G29, G42 and others), the B58TU engine, or M2/M3/M4.",
+  "install_notes": [
+    "Professional installation recommended. The car needs to be on a hoist, and access around the turbo outlet is tight.",
+    "A tune is recommended. A check-engine light may appear without one.",
+    "Check the box contents before booking installation.",
+    "Re-check all bolts and clamps after the first session or 200–300 km.",
+    "Keep your factory downpipe."
+  ],
+  "faq": [
+    "Q: Can I use this on a road-registered car?",
+    "A: No. It is for off-road and competition use only. Removing or modifying emissions equipment on a road vehicle may be illegal in your state. For a registered car, choose the 200-cell catted downpipe.",
+    "Q: Do I need a tune?",
+    "A: A tune is recommended. A check-engine light may appear without one.",
+    "Q: Will it fit my xDrive car?",
+    "A: Yes. It fits both rear-wheel-drive and xDrive versions of the cars in the fitment table, in right-hand drive.",
+    "Q: How long does delivery take?",
+    "A: It ships from our overseas warehouse with tracking, usually 7–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects in the pipe. Claims need photos or video. A replacement is the standard fix."
+  ],
+  "seo_title": "B58 4.5″ Catless Downpipe | Off-Road Only | NEXG",
+  "seo_description": "4.5″ SS304 catless downpipe for gen 1 B58 F-series M240i, 340i and 440i. For off-road and competition use only. 1-year warranty, tracked delivery."
+}

@@ -1,0 +1,16 @@
+{
+  "platforms": [
+    {"handle": "bmw-b58", "title": "BMW B58", "tag": "platform:bmw-b58", "description": "Parts for the BMW B58 3.0-litre turbo six: M240i, 340i, 440i and more."},
+    {"handle": "bmw-b48", "title": "BMW B48", "tag": "platform:bmw-b48", "description": "Parts for the BMW B48 2.0-litre turbo four."},
+    {"handle": "vw-golf-mk7", "title": "VW Golf Mk7/7.5 GTI & R", "tag": "platform:vw-golf-mk7", "description": "Parts for the EA888 Gen 3 Golf GTI and Golf R, Mk7 and Mk7.5."},
+    {"handle": "vw-golf-mk8", "title": "VW Golf Mk8 GTI & R", "tag": "platform:vw-golf-mk8", "description": "Parts for the EA888 Evo4 Golf GTI and Golf R."}
+  ],
+  "types": [
+    {"handle": "downpipes", "title": "Downpipes", "tag": "type:downpipes", "description": ""},
+    {"handle": "intakes", "title": "Intakes", "tag": "type:intakes", "description": ""},
+    {"handle": "charge-pipes", "title": "Charge Pipes", "tag": "type:charge-pipes", "description": ""},
+    {"handle": "intercoolers", "title": "Intercoolers", "tag": "type:intercoolers", "description": ""},
+    {"handle": "exhausts", "title": "Exhausts", "tag": "type:exhausts", "description": ""},
+    {"handle": "accessories", "title": "Accessories", "tag": "type:accessories", "description": "Centre caps and other finishing parts."}
+  ]
+}

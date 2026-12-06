@@ -1,0 +1,18 @@
+[
+  {"name":"theme_info","theme_name":"NEXG Performance","theme_version":"1.1.0","theme_author":"NEXG Performance","theme_documentation_url":"https://help.shopify.com/en/manual/online-store/themes","theme_support_url":"https://help.shopify.com/en/manual/online-store/themes"},
+  {
+    "name": "Store details",
+    "settings": [
+      {"type":"paragraph","content":"Used in the footer, trust badges and policy pages. Anything left blank shows a [PLACEHOLDER] on the site."},
+      {"type":"text","id":"business_name","label":"Legal business name","info":"The name registered to your ABN."},
+      {"type":"text","id":"abn","label":"ABN"},
+      {"type":"text","id":"contact_email","label":"Contact email"},
+      {"type":"text","id":"contact_phone","label":"Contact phone (optional)"},
+      {"type":"text","id":"business_address","label":"Business address for warranty claims","info":"Required in warranty documents under the Australian Consumer Law. A PO box is OK."},
+      {"type":"text","id":"governing_state","label":"State whose laws apply to the Terms","default":"Victoria"},
+      {"type":"text","id":"shipping_note","label":"Default shipping line on product pages","default":"Ships from our overseas warehouse, tracked, usually 7–10 business days."},
+      {"type":"text","id":"warranty_title","label":"Warranty badge title","default":"1-year warranty"},
+      {"type":"text","id":"warranty_detail","label":"Warranty badge detail","default":"Against manufacturing defects"}
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+<div class="footer-grid">
+  <div>
+    <strong class="footer-brand">NEXG Performance</strong>
+    <p>Performance parts for BMW and VW Golf, delivered across Australia.</p>
+    <p><a href="mailto:{{ settings.contact_email | default: '[CONTACT EMAIL]' }}">{{ settings.contact_email | default: '[CONTACT EMAIL]' }}</a></p>
+    <p class="footer-legal">{{ settings.business_name | default: '[LEGAL BUSINESS NAME]' }} · ABN {{ settings.abn | default: '[ABN]' }}</p>
+  </div>
+  <nav aria-label="Shop by platform">
+    <strong>Platforms</strong>
+    <a href="/collections/bmw-b58">BMW B58</a>
+    <a href="/collections/bmw-b48">BMW B48</a>
+    <a href="/collections/vw-golf-mk7">Golf Mk7/7.5 GTI &amp; R</a>
+    <a href="/collections/vw-golf-mk8">Golf Mk8 GTI &amp; R</a>
+  </nav>
+  <nav aria-label="Shop by part">
+    <strong>Parts</strong>
+    <a href="/collections/downpipes">Downpipes</a>
+    <a href="/collections/intakes">Intakes</a>
+    <a href="/collections/charge-pipes">Charge pipes</a>
+    <a href="/collections/intercoolers">Intercoolers</a>
+    <a href="/collections/exhausts">Exhausts</a>
+    <a href="/collections/accessories">Accessories</a>
+  </nav>
+  <nav aria-label="Help">
+    <strong>Help</strong>
+    <a href="{% if shop.shipping_policy.body != blank %}{{ shop.shipping_policy.url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}">Shipping</a>
+    <a href="{% if shop.refund_policy.body != blank %}{{ shop.refund_policy.url }}{% else %}{{ routes.root_url }}?view=returns{% endif %}">Returns &amp; warranty</a>
+    <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a>
+    <a href="{% if shop.terms_of_service.body != blank %}{{ shop.terms_of_service.url }}{% else %}{{ routes.root_url }}?view=terms{% endif %}">Terms</a>
+    <a href="{% if shop.privacy_policy.body != blank %}{{ shop.privacy_policy.url }}{% else %}{{ routes.root_url }}?view=privacy{% endif %}">Privacy</a>
+    <a href="{{ routes.root_url }}?view=enquiries">Contact</a>
+  </nav>
+</div>

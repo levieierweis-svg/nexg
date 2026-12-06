@@ -1,0 +1,13 @@
+<main class="fit" id="main"><div><h1>Enquiries</h1><p>Looking for a part, checking fitment or following up on delivery? Send us a message.</p></div>{% assign enquiry_return_url = routes.root_url | append: '?view=enquiries&contact_posted=true#enquiry-form' %}
+{% form 'contact', id: 'enquiry-form', return_to: enquiry_return_url %}
+{% if form.posted_successfully? %}<p role="status">Thanks. Your enquiry has been sent.</p>{% endif %}
+{{ form.errors | default_errors }}
+<label>What’s your enquiry about?<select id="topic" name="contact[Topic]"><option value="General question">General question</option><option value="Part request">Request a part</option><option value="Vehicle fitment">Vehicle fitment</option><option value="Shipping or order">Shipping or order</option></select></label>
+<label data-topics="request fitment">Part or category<input id="part" name="contact[Part]" placeholder="e.g. Golf R intake"></label>
+<label data-topics="request fitment">Vehicle details<input id="vehicle" name="contact[Vehicle]" placeholder="Model, chassis code and build date, e.g. 340i, F30, 2017-04"></label>
+<label data-topics="shipping">Order number (optional)<input name="contact[Order number]"></label>
+<label data-topics="shipping fitment request">Delivery postcode (optional)<input name="contact[Postcode]" pattern="[0-9]{4}" inputmode="numeric" maxlength="4" autocomplete="postal-code"></label>
+<label>Your message<textarea name="contact[body]" rows="4" required></textarea></label>
+<label>Email<input required type="email" autocomplete="email" name="contact[email]"></label>
+<button type="submit">Send enquiry</button><p id="status" role="status"></p>{% endform %}</main>
+{% schema %}{"name": "Enquiries", "settings": []}{% endschema %}

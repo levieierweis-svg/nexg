@@ -1,0 +1,40 @@
+{%- comment -%}
+  Collection page. Works for platform collections (e.g. BMW B58) and part-type collections (e.g. Downpipes).
+  Filter chips come from product tags: "type:downpipes" and "platform:bmw-b58" link to /collections/<collection>/<tag>.
+{%- endcomment -%}
+<main class="parts-directory" id="main">
+  <a href="{{ routes.root_url }}?view=catalogue">← Parts catalogue</a>
+  <h1>{{ collection.title | escape }}</h1>
+  {%- if collection.description != blank -%}<div class="collection-intro">{{ collection.description }}</div>{%- endif -%}
+
+  {%- assign chips = '' -%}
+  {%- for tag in collection.all_tags -%}
+    {%- assign prefix = tag | split: ':' | first -%}
+    {%- if prefix == 'type' or prefix == 'platform' -%}{%- assign chips = chips | append: tag | append: ',' -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign chips = chips | split: ',' -%}
+  {%- if chips.size > 1 -%}
+  <ul class="chip-nav" aria-label="Filter">
+    <li><a href="{{ collection.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a></li>
+    {%- for tag in chips -%}
+      {%- assign handle = tag | split: ':' | last -%}
+      {%- assign label = collections[handle].title -%}
+      {%- if label == blank -%}{%- assign label = handle | replace: '-', ' ' | capitalize -%}{%- endif -%}
+      <li><a href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ label | escape }}</a></li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  {% paginate collection.products by 24 %}
+    <section class="listings" aria-label="Parts">
+      {% for item in collection.products %}
+        <a class="listing-card" href="{{ item.url | within: collection }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{% if item.price_varies %}From {% endif %}{{ item.price_min | money_with_currency }}</strong></div><span>{{ item.metafields.nexg.platform.value | escape }}{% if item.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span></a>
+      {% else %}
+        <p>No parts listed here yet. <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source one</a>.</p>
+      {% endfor %}
+    </section>
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+  {% render 'trust-strip' %}
+</main>
+{% schema %}{"name": "Collection", "settings": []}{% endschema %}

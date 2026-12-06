@@ -1,0 +1,36 @@
+<main id="main" class="info policy">
+<h1>Shipping policy</h1>
+<p class="lede">Every order ships from our overseas warehouse with tracking. Delivery usually takes 7–10 business days.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>You order.</strong> You enter your car’s model, chassis code and build date at checkout.</li>
+  <li><strong>We check fitment.</strong> We check your details against the part before it ships. If something doesn’t match, we contact you before anything is sent.</li>
+  <li><strong>It ships.</strong> The part ships from our overseas warehouse, and we email you a tracking number.</li>
+  <li><strong>It arrives.</strong> Delivery usually takes 7–10 business days from dispatch, Australia-wide.</li>
+</ol>
+
+<h2>Delivery times</h2>
+<p>Most orders arrive in 7–10 business days. Remote areas, public holidays, customs checks and carrier delays can add time. Delivery times are estimates, not guarantees.</p>
+
+<h2>Shipping cost</h2>
+<p>Shipping is shown at checkout before you pay. [CONFIRM: flat rate / free shipping / calculated by weight.]</p>
+
+<h2>Import charges</h2>
+<p>[CONFIRM WITH YOUR ACCOUNTANT: whether GST and any import charges are included in the price for Australian orders. State it plainly here.]</p>
+
+<h2>Address and delivery</h2>
+<p>Please check your delivery address at checkout. Parts are bulky, so use an address where someone can receive a large parcel. If a parcel is returned to us because the address was wrong or incomplete, we’ll arrange to re-send it at your cost.</p>
+
+<h2>Damaged or missing parcels</h2>
+<p>If your parcel arrives damaged, take photos of the box and the part before you throw away any packaging, and email us within 48 hours of delivery. If tracking hasn’t updated for 10 business days, contact us and we’ll chase it with the carrier.</p>
+
+<h2>Cancelling an order</h2>
+<p>You can cancel for a full refund any time before the order ships. Once it has shipped, our <a href="{{ routes.root_url }}?view=returns">Returns &amp; Warranty</a> policy applies.</p>
+
+<h2>International orders</h2>
+<p>We currently ship within Australia only.</p>
+
+<p>Questions? Email <a href="mailto:{{ settings.contact_email | default: '[CONTACT EMAIL]' }}">{{ settings.contact_email | default: '[CONTACT EMAIL]' }}</a>.</p>
+</main>
+{% schema %}{"name": "Shipping policy", "settings": []}{% endschema %}

@@ -1,0 +1,42 @@
+<main id="main" class="cart-page">
+  <h1>Cart</h1>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+    <ul class="cart-items">
+      {%- for item in cart.items -%}
+      <li class="cart-item">
+        {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" width="1200" height="800">{%- endif -%}
+        <div class="cart-line">
+          <a href="{{ item.url }}"><strong>{{ item.product.title | escape }}</strong></a>
+          {%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title | escape }}</p>{%- endunless -%}
+          {%- if item.properties.size > 0 -%}
+          <dl class="cart-props">
+            {%- for p in item.properties -%}
+              {%- assign first_char = p.first | slice: 0 -%}
+              {%- if p.last != blank and first_char != '_' -%}<dt>{{ p.first | escape }}</dt><dd>{{ p.last | escape }}</dd>{%- endif -%}
+            {%- endfor -%}
+          </dl>
+          {%- endif -%}
+          <div class="cart-qty">
+            <label>Qty <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+            <a href="{{ item.url_to_remove }}">Remove</a>
+          </div>
+        </div>
+        <strong class="cart-price">{{ item.final_line_price | money }}</strong>
+      </li>
+      {%- endfor -%}
+    </ul>
+    <p class="cart-total">Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+    <p class="cart-small">Shipping calculated at checkout. We confirm fitment before every order ships and contact you if anything doesn’t match.</p>
+    <div class="cart-actions">
+      <button type="submit" name="checkout">Checkout</button>
+      <button type="submit" name="update" class="secondary">Update cart</button>
+    </div>
+  </form>
+  {%- else -%}
+  <p>Your cart is empty.</p>
+  <a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a>
+  {%- endif -%}
+  {% render 'trust-strip' %}
+</main>
+{% schema %}{"name": "Cart", "settings": []}{% endschema %}

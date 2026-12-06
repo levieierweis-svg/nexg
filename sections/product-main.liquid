@@ -1,0 +1,189 @@
+{%- comment -%}
+  Reusable product page for every NEXG part.
+  Content comes from the product itself plus these metafields (namespace "nexg"):
+    platform       single line   e.g. BMW B58 · F-series
+    subtitle       single line   one-sentence pitch under the title
+    specs          multi-line    one "Label: value" per line
+    fitment        multi-line    one "Chassis | Model | Build years | Notes" per line
+    fitment_note   single line   e.g. what it does NOT fit
+    install_notes  multi-line    one note per line
+    faq            multi-line    "Q: question" line followed by "A: answer" line
+    shipping_note  single line   overrides the theme default shipping line
+  Tags that change the page:
+    offroad-only     strong off-road notice, required acknowledgement, hidden from homepage/featured
+    road-legal-note  softer "check your state's rules" note
+  See SETUP.md for the full guide.
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.nexg
+  assign current_variant = product.selected_or_first_available_variant
+  assign offroad = false
+  if product.tags contains 'offroad-only'
+    assign offroad = true
+  endif
+  assign road_note = false
+  if product.tags contains 'road-legal-note'
+    assign road_note = true
+  endif
+  assign shipping_note = m.shipping_note.value | default: settings.shipping_note
+
+  assign fitment_lines = m.fitment.value | newline_to_br | split: '<br />'
+  assign chassis_list = ''
+  assign model_list = ''
+  for line in fitment_lines
+    assign cols = line | split: '|'
+    assign codes = cols[0] | split: '/'
+    for c in codes
+      assign code = c | strip
+      if code != blank
+        assign chassis_list = chassis_list | append: code | append: ','
+      endif
+    endfor
+    assign model = cols[1] | split: '(' | first | strip
+    if model != blank
+      assign model_list = model_list | append: model | append: ','
+    endif
+  endfor
+  assign chassis_list = chassis_list | split: ',' | uniq
+  assign model_list = model_list | split: ',' | uniq
+-%}
+<main id="main" class="pdp">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a>{% else %}<a href="{{ routes.root_url }}?view=catalogue">Catalogue</a>{% endif %}</nav>
+
+  <div class="pdp-gallery">
+    {%- if product.media.size > 0 -%}
+      {%- for media in product.media limit: 6 -%}
+        {%- assign alt = media.alt | default: product.title -%}
+        <figure>{{ media.preview_image | image_url: width: 1200 | image_tag: alt: alt, loading: 'lazy', sizes: '(max-width: 700px) 100vw, 55vw' }}</figure>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} No photos uploaded yet: show clearly marked slots. Upload photos in Shopify admin and these disappear. {%- endcomment -%}
+      {% render 'photo-slot', label: 'Main photo: full pipe, side view' %}
+      {% render 'photo-slot', label: 'Close-up: flange and catalyst / pipe end' %}
+      {% render 'photo-slot', label: 'Close-up: welds and sensor bungs' %}
+      {% render 'photo-slot', label: 'Fitted to car, from underneath' %}
+    {%- endif -%}
+  </div>
+
+  <div class="pdp-buy">
+    {%- if m.platform != blank -%}<p class="eyebrow">{{ m.platform.value | escape }}</p>{%- endif -%}
+    <h1>{{ product.title | escape }}</h1>
+    {%- if m.subtitle != blank -%}<p class="pdp-sub">{{ m.subtitle.value | escape }}</p>{%- endif -%}
+    <p class="price">{{ current_variant.price | money_with_currency }}</p>
+
+    {% render 'legal-notice', offroad: offroad, road_note: road_note %}
+
+    {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {%- else -%}
+        <label>Option<select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == current_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>{%- endfor -%}</select></label>
+      {%- endif -%}
+
+      {% render 'fitment-fields', chassis_list: chassis_list, model_list: model_list %}
+
+      {%- if offroad -%}
+        <label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>
+      {%- endif -%}
+
+      <button type="submit" name="add"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+    {%- endform -%}
+
+    <p class="ship-note">{{ shipping_note | escape }}</p>
+    {% render 'trust-strip', compact: true %}
+  </div>
+
+  <div class="pdp-details">
+    {%- if product.description != blank -%}
+      <section class="pdp-desc"><h2>Overview</h2>{{ product.description }}</section>
+    {%- endif -%}
+
+    {%- if m.fitment != blank -%}
+      <section class="pdp-fitment" id="fitment">
+        <h2>Fitment</h2>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            {%- for line in fitment_lines -%}
+              {%- assign clean = line | strip -%}
+              {%- if clean != blank -%}
+                {%- assign cols = clean | split: '|' -%}
+                <tr><th scope="row">{{ cols[0] | strip | escape }}</th><td data-label="Model">{{ cols[1] | strip | escape }}</td><td data-label="Build years">{{ cols[2] | strip | escape }}</td><td data-label="Notes">{{ cols[3] | strip | escape }}</td></tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table></div>
+        {%- if m.fitment_note != blank -%}<p class="fit-note">{{ m.fitment_note.value | escape }}</p>{%- endif -%}
+        <p class="fit-note">Not sure? Enter your details when you order. <strong>We confirm fitment before every order ships.</strong> <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
+      </section>
+    {%- endif -%}
+
+    {%- if m.specs != blank -%}
+      <section class="pdp-specs">
+        <h2>Specifications</h2>
+        <dl>
+          {%- assign spec_lines = m.specs.value | newline_to_br | split: '<br />' -%}
+          {%- for line in spec_lines -%}
+            {%- assign clean = line | strip -%}
+            {%- if clean != blank -%}
+              {%- assign label = clean | split: ':' | first -%}
+              {%- assign value = clean | remove_first: label | remove_first: ':' | strip -%}
+              <dt>{{ label | strip | escape }}</dt><dd>{{ value | escape }}</dd>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </section>
+    {%- endif -%}
+
+    {%- if m.install_notes != blank -%}
+      <section class="pdp-install">
+        <h2>Install notes</h2>
+        <ul>
+          {%- assign notes = m.install_notes.value | newline_to_br | split: '<br />' -%}
+          {%- for line in notes -%}{%- assign clean = line | strip -%}{%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+
+    {%- if m.faq != blank -%}
+      <section class="pdp-faq">
+        <h2>FAQ</h2>
+        {%- assign faq_lines = m.faq.value | newline_to_br | split: '<br />' -%}
+        {%- assign open = false -%}
+        {%- for line in faq_lines -%}
+          {%- assign clean = line | strip -%}
+          {%- assign prefix = clean | slice: 0, 2 -%}
+          {%- if prefix == 'Q:' -%}
+            {%- if open %}</details>{% endif -%}
+            <details><summary>{{ clean | remove_first: 'Q:' | strip | escape }}</summary>
+            {%- assign open = true -%}
+          {%- elsif prefix == 'A:' -%}
+            <p>{{ clean | remove_first: 'A:' | strip | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if open %}</details>{% endif -%}
+      </section>
+    {%- endif -%}
+  </div>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 500 | json }},
+  "sku": {{ current_variant.sku | json }},
+  "brand": {"@type": "Brand", "name": {{ product.vendor | json }}},
+  {%- if product.featured_image -%}"image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{%- endif -%}
+  "offers": {
+    "@type": "Offer",
+    "url": {{ request.origin | append: product.url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ current_variant.price | divided_by: 100.0 | json }},
+    "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}"
+  }
+}
+</script>
+
+{% schema %}{"name": "Product page", "settings": []}{% endschema %}

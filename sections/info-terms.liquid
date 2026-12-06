@@ -1,0 +1,43 @@
+<main id="main" class="info policy">
+<h1>Terms of sale</h1>
+<p class="lede">These terms apply to orders placed on this website. By placing an order you agree to them.</p>
+
+<h2>Who we are</h2>
+<p>This store is run by {{ settings.business_name | default: '[LEGAL BUSINESS NAME]' }} trading as NEXG Performance, ABN {{ settings.abn | default: '[ABN]' }}. Contact: <a href="mailto:{{ settings.contact_email | default: '[CONTACT EMAIL]' }}">{{ settings.contact_email | default: '[CONTACT EMAIL]' }}</a>.</p>
+
+<h2>Prices and payment</h2>
+<ul>
+  <li>Prices are in Australian dollars (AUD). [CONFIRM: “and include GST” if you are GST-registered.]</li>
+  <li>Shipping costs are shown at checkout before you pay.</li>
+  <li>Payment is processed through Shopify’s secure checkout. We never see or store your full card details.</li>
+</ul>
+
+<h2>Orders and fitment confirmation</h2>
+<ul>
+  <li>Your order is an offer to buy. We accept it when the part ships.</li>
+  <li>We confirm fitment before every order ships, using the vehicle details you supply. If we can’t confirm fitment, or the part is unavailable, we’ll contact you and may cancel the order with a full refund.</li>
+  <li>You are responsible for giving accurate vehicle details. See the <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a>.</li>
+</ul>
+
+<h2>Shipping</h2>
+<p>Parts ship from our overseas warehouse with tracking. See the <a href="{{ routes.root_url }}?view=shipping">Shipping policy</a> for delivery times and what to do if something goes wrong.</p>
+
+<h2>Returns and warranty</h2>
+<p>See <a href="{{ routes.root_url }}?view=returns">Returns &amp; Warranty</a>. Our goods come with guarantees that cannot be excluded under the Australian Consumer Law.</p>
+
+<h2>Off-road and competition parts</h2>
+<p>Some products are sold for off-road and competition use only and are not for use on road-registered vehicles. By buying one, you confirm you will use it only for that purpose. Removing or modifying emissions equipment on a road vehicle may be illegal in your state.</p>
+
+<h2>Road legality and installation</h2>
+<p>Whether a part is legal for road use depends on your state’s rules and may need an engineering sign-off. Compliance is the vehicle owner’s responsibility. We recommend professional installation.</p>
+
+<h2>Liability</h2>
+<p>To the extent allowed by law, including the Australian Consumer Law, we are not liable for indirect or consequential loss, or for loss caused by incorrect installation, misuse, or use of a part contrary to these terms. Nothing in these terms excludes, restricts or modifies any right or remedy you have under the Australian Consumer Law.</p>
+
+<h2>Privacy</h2>
+<p>See our <a href="{% if shop.privacy_policy.body != blank %}{{ shop.privacy_policy.url }}{% else %}{{ routes.root_url }}?view=privacy{% endif %}">Privacy policy</a>.</p>
+
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of {{ settings.governing_state | default: 'Victoria' }}, Australia.</p>
+</main>
+{% schema %}{"name": "Terms of sale", "settings": []}{% endschema %}

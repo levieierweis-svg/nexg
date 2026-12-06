@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""NEXG build helper.
+
+Run from the project folder:   python3 tools/build.py
+
+It does three things:
+  1. Writes shopify/products.csv from products/*.json, ready to import in
+     Shopify admin → Products → Import.
+  2. Packs the theme into NEXG-Shopify.zip, ready to upload.
+  3. Rebuilds the static preview pages (*.html in the project root) from the
+     theme's Liquid files, so you can open index.html in a browser and see the
+     site without Shopify.
+
+The Shopify theme itself (layout/, sections/, snippets/, templates/, assets/,
+config/) is the real website. The .html files are only previews.
+"""
+import csv
+import glob
+import html
+import json
+import os
+import re
+import sys
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+DEFAULT_SHIPPING = "Ships from our overseas warehouse, tracked, usually 7–10 business days."
+SITE_DESC = ("Downpipes, intakes, charge pipes and cooling for BMW B58/B48 and VW Golf GTI and R. "
+             "Fitment checked before every order ships, delivered across Australia.")
+
+# view name -> (section file, page title)
+PAGES = {
+    "index": ("storefront", "BMW and VW Golf performance parts"),
+    "catalogue": ("catalogue", "Parts catalogue"),
+    "bmw": ("bmw", "BMW parts"),
+    "vw": ("vw", "Volkswagen parts"),
+    "builds": ("builds", "Choose your build"),
+    "build": ("build", "BMW M240i Explorer"),
+    "golf-build": ("golf-build", "Golf R Explorer"),
+    "downpipes": ("downpipes", "BMW B58 downpipes"),
+    "exhaust": ("exhaust", "Exhaust"),
+    "intakes": ("intakes", "Intakes"),
+    "cooling": ("cooling", "Cooling"),
+    "b58-intake": ("b58-intake", "B58 air intake kit"),
+    "b58-charge": ("b58-charge", "B58 charge pipe"),
+    "b58-exchanger": ("b58-exchanger", "B58 heat exchanger"),
+    "mk7-intercooler": ("mk7-intercooler", "Mk7 EA888 intercooler"),
+    "mk8-downpipe": ("mk8-downpipe", "Mk8 GTI two-piece downpipe"),
+    "enquiries": ("enquiries", "Enquiries"),
+    "fitment": ("enquiries", "Enquiries"),
+    "shipping": ("info-shipping", "Shipping policy"),
+    "returns": ("info-returns", "Returns & warranty"),
+    "fitment-policy": ("info-fitment-policy", "Fitment disclaimer"),
+    "terms": ("info-terms", "Terms of sale"),
+    "privacy": ("info-privacy", "Privacy"),
+    "404": ("info-404", "Page not found"),
+    "catted": ("catted", "B58 4.5″ catted downpipe"),
+    "catless": ("catless", "B58 4.5″ catless downpipe"),
+}
+ORBIT_PAGES = {"build", "golf-build", "bmw", "vw"}
+
+# ---------------------------------------------------------------- liquid → static
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+TAG = r"\{%-?\s*"
+END = r"\s*-?%\}"
+BLOCK_RE = re.compile(
+    TAG + r"(if|unless|for|case)\b((?:(?!%\}).)*?)" + END
+    + r"((?:(?!" + TAG + r"(?:if|unless|for|case)\b).)*?)"
+    + TAG + r"end\1" + END,
+    re.S,
+)
+BRANCH_RE = re.compile(TAG + r"(elsif|else|when)\b((?:(?!%\}).)*?)" + END, re.S)
+
+
+def evaluate(cond, ctx):
+    cond = cond.strip()
+    m = re.fullmatch(r"([\w.]+)\s*(==|!=)\s*'([^']*)'", cond)
+    if m and m.group(1) in ctx:
+        equal = str(ctx[m.group(1)]) == m.group(3)
+        return equal if m.group(2) == "==" else not equal
+    if re.fullmatch(r"[\w.]+", cond) and cond in ctx:
+        return bool(ctx[cond])
+    return False  # unknown → false, so the {% else %} branch is the static default
+
+
+def resolve_block(match, ctx):
+    kind, cond, body = match.group(1), match.group(2), match.group(3)
+    parts = BRANCH_RE.split(body)
+    branches = [(cond, parts[0])]
+    for i in range(1, len(parts), 3):
+        branches.append((parts[i + 1] if parts[i] != "else" else None, parts[i + 2]))
+    if kind == "for":
+        return next((b for c, b in branches[1:] if c is None), "")
+    for c, b in branches:
+        if c is None:
+            return b
+        result = evaluate(c, ctx)
+        if kind == "unless" and c is cond:
+            result = not result if result is not None else False
+        if result:
+            return b
+    return ""
+
+
+def convert(src, ctx=None):
+    """Turn a Liquid section/snippet into plain HTML for the static preview."""
+    ctx = dict(ctx or {})
+    s = src
+    s = re.sub(TAG + r"schema" + END + r".*?" + TAG + r"endschema" + END, "", s, flags=re.S)
+    s = re.sub(TAG + r"comment" + END + r".*?" + TAG + r"endcomment" + END, "", s, flags=re.S)
+    s = re.sub(TAG + r"liquid\b.*?-?%\}", "", s, flags=re.S)
+    s = re.sub(TAG + r"capture\b.*?" + TAG + r"endcapture" + END, "", s, flags=re.S)
+
+    def render(m):
+        name = m.group(1)
+        args = dict(re.findall(r"(\w+):\s*'([^']*)'", m.group(2) or ""))
+        args.update({k: True for k in re.findall(r"(\w+):\s*true", m.group(2) or "")})
+        sub = dict(ctx, **args)
+        text = read(f"snippets/{name}.liquid")
+        for k, v in args.items():
+            if isinstance(v, str):
+                text = re.sub(r"\{\{-?\s*" + k + r"\s*-?\}\}", v, text)
+        return convert(text, sub)
+
+    s = re.sub(TAG + r"render\s+'([\w-]+)'((?:(?!%\}).)*?)" + END, render, s, flags=re.S)
+    prev = None
+    while prev != s:
+        prev = s
+        s = BLOCK_RE.sub(lambda m: resolve_block(m, ctx), s)
+    s = re.sub(TAG + r"form\b(?:(?!%\}).)*?" + END,
+               '<form data-preview><p class="preview-note">Local preview saves a copy of your enquiry on this device.</p>', s)
+    s = re.sub(TAG + r"endform" + END, "</form>", s)
+    s = re.sub(r"\{\{-?\s*'([^']+)'\s*\|\s*asset_url\s*-?\}\}", r"assets/\1", s)
+    s = re.sub(r"\{\{-?\s*settings\.\w+\s*\|\s*default:\s*'((?:[^'\\]|\\.)*)'\s*-?\}\}",
+               lambda m: m.group(1).replace("\\'", "'"), s)
+    s = re.sub(r"\{\{\s*routes\.root_url\s*\}\}\?view=([\w-]+)&amp;", r"\1.html?", s)
+    s = re.sub(r"\{\{\s*routes\.root_url\s*\}\}\?view=([\w-]+)", r"\1.html", s)
+    s = re.sub(r"\{\{\s*routes\.root_url\s*\}\}", "index.html", s)
+    s = re.sub(r"\{\{\s*routes\.cart_url\s*\}\}", "cart.html", s)
+    s = re.sub(r"\{%.*?%\}", "", s, flags=re.S)
+    leftovers = re.findall(r"\{\{.*?\}\}", s, flags=re.S)
+    if leftovers:
+        s = re.sub(r"\{\{.*?\}\}", "", s, flags=re.S)
+    return static_links(s)
+
+
+def static_links(s):
+    s = re.sub(r"(['\"])/products/([\w-]+)\1", r"\1\2.html\1", s)
+    s = re.sub(r"(['\"])/collections/([\w-]+)\1", r"\1collection-\2.html\1", s)
+    s = re.sub(r"(['\"])/cart\1", r"\1cart.html\1", s)
+    return s
+
+
+def shell(title, body, view=""):
+    header = ('<header><a class="wordmark" href="index.html" aria-label="NEXG Performance home"><i aria-hidden="true"></i>NEXG <small>Performance</small></a>'
+              '<nav aria-label="Main"><a href="bmw.html">BMW</a><a href="vw.html">VW Golf</a><a href="catalogue.html">Catalogue</a>'
+              '<a href="enquiries.html">Contact</a><a class="cart-link" href="cart.html">Cart</a></nav></header>')
+    footer = "<footer>" + convert(read("snippets/site-footer.liquid")) + "</footer>"
+    scripts = ('<script defer src="assets/car-orbit.js"></script>' if view in ORBIT_PAGES else "") + '<script defer src="assets/store.js"></script>'
+    t = html.escape(title)
+    return (f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{t} | NEXG Performance</title><meta name="description" content="{html.escape(SITE_DESC)}">'
+            f'<meta property="og:type" content="website"><meta property="og:title" content="{t} | NEXG Performance">'
+            f'<meta property="og:image" content="assets/social.jpg"><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="assets/store.css">'
+            f'<!-- Static preview generated by tools/build.py. Edit the Liquid files, not this file. --></head>'
+            f'<body><a class="skip" href="#main">Skip to content</a>{header}{body}\n{footer}{scripts}</body></html>\n')
+
+# ---------------------------------------------------------------- products
+
+def load_products():
+    products = []
+    for path in sorted(glob.glob("products/*.json")):
+        if os.path.basename(path) == "collections.json":
+            continue
+        products.append(json.loads(read(path)))
+    return products
+
+
+def money(price):
+    return f"A${float(price):,.2f}".replace(".00", "")
+
+
+def platform_label(p):
+    return p.get("platform", "")
+
+
+def product_card(p):
+    badge = ' · <em class="badge-offroad">Off-road only</em>' if "offroad-only" in p["tags"] else ""
+    plat = html.escape(p.get("platform", "").replace(" · Off-road only", ""))
+    return (f'<a class="listing-card" href="{p["handle"]}.html"><img src="assets/photo-placeholder.svg" alt="" loading="lazy">'
+            f'<div class="listing-heading"><h3>{html.escape(p["title"])}</h3><strong>{money(p["price"])}</strong></div>'
+            f'<span>{plat}{badge}</span></a>')
+
+
+def product_page(p):
+    e = html.escape
+    offroad = "offroad-only" in p["tags"]
+    road = "road-legal-note" in p["tags"]
+    notice = convert(read("snippets/legal-notice.liquid"), {"offroad": offroad, "road_note": road})
+    slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (
+        "Main photo: full pipe, side view", "Close-up: flange and catalyst / pipe end",
+        "Close-up: welds and sensor bungs", "Fitted to car, from underneath"))
+    chassis, models = [], []
+    rows = []
+    for line in p["fitment"]:
+        cols = [c.strip() for c in line.split("|")] + ["", "", "", ""]
+        for code in cols[0].split("/"):
+            if code.strip() and code.strip() not in chassis:
+                chassis.append(code.strip())
+        model = cols[1].split("(")[0].strip()
+        if model and model not in models:
+            models.append(model)
+        rows.append(f'<tr><th scope="row">{e(cols[0])}</th><td data-label="Model">{e(cols[1])}</td><td data-label="Build years">{e(cols[2])}</td><td data-label="Notes">{e(cols[3])}</td></tr>')
+    fields = read("snippets/fitment-fields.liquid")
+    fields = re.sub(r"\{%\s*for item in model_list\s*%\}.*?\{%\s*endfor\s*%\}", "".join(f'<option value="{e(m)}">' for m in models), fields, flags=re.S)
+    fields = re.sub(r"\{%\s*for item in chassis_list\s*%\}.*?\{%\s*endfor\s*%\}", "".join(f'<option value="{e(c)}">' for c in chassis), fields, flags=re.S)
+    fields = convert(fields)
+    ack = ('<label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> '
+           'I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>') if offroad else ""
+    specs = "".join(f"<dt>{e(l.split(':', 1)[0].strip())}</dt><dd>{e(l.split(':', 1)[1].strip())}</dd>" for l in p["specs"])
+    notes = "".join(f"<li>{e(n)}</li>" for n in p["install_notes"])
+    faq, open_ = "", False
+    for line in p["faq"]:
+        if line.startswith("Q:"):
+            faq += ("</details>" if open_ else "") + f"<details><summary>{e(line[2:].strip())}</summary>"
+            open_ = True
+        elif line.startswith("A:"):
+            faq += f"<p>{e(line[2:].strip())}</p>"
+    faq += "</details>" if open_ else ""
+    trust = convert(read("snippets/trust-strip.liquid"), {"compact": True}).replace('class="trust-strip"', 'class="trust-strip trust-compact"')
+    placeholder_flag = ' <small class="badge-offroad">[PRICE TBC]</small>' if p.get("price_is_placeholder") else ""
+    body = f'''<main id="main" class="pdp">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
+<div class="pdp-gallery">{slots}</div>
+<div class="pdp-buy"><p class="eyebrow">{e(p.get("platform", ""))}</p><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>
+<p class="price">{money(p["price"])} AUD{placeholder_flag}</p>{notice}
+<form class="buy-form" data-cart-preview>{fields}{ack}<button type="submit" name="add">Add to cart</button></form>
+<p class="ship-note">{e(p.get("shipping_note", DEFAULT_SHIPPING))}</p>{trust}</div>
+<div class="pdp-details">
+<section class="pdp-desc"><h2>Overview</h2>{static_links(p["description_html"])}</section>
+<section class="pdp-fitment" id="fitment"><h2>Fitment</h2><div class="table-scroll"><table><thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note">Not sure? Enter your details when you order. <strong>We confirm fitment before every order ships.</strong> <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
+<section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
+<section class="pdp-install"><h2>Install notes</h2><ul>{notes}</ul></section>
+<section class="pdp-faq"><h2>FAQ</h2>{faq}</section>
+</div></main>'''
+    return shell(p["title"], body, p["handle"])
+
+
+def collection_page(c, products):
+    items = [p for p in products if c["tag"] in p["tags"]]
+    cards = "".join(product_card(p) for p in items) or '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
+    intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
+    trust = convert(read("snippets/trust-strip.liquid"))
+    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← Parts catalogue</a><h1>{html.escape(c["title"])}</h1>{intro}'
+            f'<section class="listings" aria-label="Parts">{cards}</section>{trust}</main>')
+    return shell(c["title"], body)
+
+
+def cart_page():
+    trust = convert(read("snippets/trust-strip.liquid"))
+    body = ('<main id="main" class="cart-page"><h1>Cart</h1><p>This is a static preview. On the live Shopify store, this page lists the parts in your cart, '
+            'with the fitment details you entered, and the Checkout button goes to Shopify’s secure checkout.</p>'
+            '<p><a class="primary" href="catalogue.html">Browse parts</a></p>' + trust + '</main>')
+    return shell("Cart", body)
+
+# ---------------------------------------------------------------- CSV
+
+CSV_HEADER = [
+    "Handle", "Title", "Body (HTML)", "Vendor", "Type", "Tags", "Published", "Status",
+    "Option1 Name", "Option1 Value", "Variant SKU", "Variant Grams", "Variant Inventory Tracker",
+    "Variant Inventory Policy", "Variant Fulfillment Service", "Variant Price", "Variant Requires Shipping",
+    "Variant Taxable", "Image Src", "SEO Title", "SEO Description",
+    "Platform (product.metafields.nexg.platform)",
+    "Subtitle (product.metafields.nexg.subtitle)",
+    "Specs (product.metafields.nexg.specs)",
+    "Fitment (product.metafields.nexg.fitment)",
+    "Fitment note (product.metafields.nexg.fitment_note)",
+    "Install notes (product.metafields.nexg.install_notes)",
+    "FAQ (product.metafields.nexg.faq)",
+]
+
+
+def write_csv(products):
+    os.makedirs("shopify", exist_ok=True)
+    with open("shopify/products.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(CSV_HEADER)
+        for p in products:
+            w.writerow([
+                p["handle"], p["title"], p["description_html"], p.get("vendor", "NEXG Performance"), p.get("type", ""),
+                ", ".join(p["tags"]), "FALSE", "draft",
+                "Title", "Default Title", p.get("sku", ""), p.get("grams", ""), "", "deny", "manual",
+                p["price"], "TRUE", "TRUE", "", p.get("seo_title", ""), p.get("seo_description", ""),
+                p.get("platform", ""), p.get("subtitle", ""), "\n".join(p["specs"]), "\n".join(p["fitment"]),
+                p.get("fitment_note", ""), "\n".join(p["install_notes"]), "\n".join(p["faq"]),
+            ])
+
+# ---------------------------------------------------------------- theme zip
+
+THEME_DIRS = ["assets", "config", "layout", "sections", "snippets", "templates"]
+
+
+def write_theme_zip():
+    """NEXG-Shopify.zip: upload in Shopify admin → Online Store → Themes → Add theme → Upload zip."""
+    with zipfile.ZipFile("NEXG-Shopify.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for d in THEME_DIRS:
+            for path in sorted(glob.glob(f"{d}/**/*", recursive=True)):
+                if os.path.isfile(path) and not os.path.basename(path).startswith("."):
+                    z.write(path)
+
+# ---------------------------------------------------------------- main
+
+def main():
+    products = load_products()
+    collections = json.loads(read("products/collections.json"))
+    write_csv(products)
+    write_theme_zip()
+    built = []
+    for view, (section, title) in PAGES.items():
+        body = convert(read(f"sections/{section}.liquid"), {"template.suffix": view})
+        out = "index.html" if view == "index" else f"{view}.html"
+        write(out, shell(title, body, view))
+        built.append(out)
+    for p in products:
+        write(f'{p["handle"]}.html', product_page(p))
+        built.append(f'{p["handle"]}.html')
+    for c in collections["platforms"] + collections["types"]:
+        write(f'collection-{c["handle"]}.html', collection_page(c, products))
+        built.append(f'collection-{c["handle"]}.html')
+    write("cart.html", cart_page())
+    built.append("cart.html")
+    leftovers = [f for f in built if re.search(r"\{\{|\{%", read(f))]
+    print(f"Wrote shopify/products.csv ({len(products)} products), NEXG-Shopify.zip and {len(built)} preview pages.")
+    if leftovers:
+        print("Liquid left in:", ", ".join(leftovers))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
