@@ -1,4 +1,339 @@
 Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Status,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Image Src,SEO Title,SEO Description,Platform (product.metafields.nexg.platform),Subtitle (product.metafields.nexg.subtitle),Specs (product.metafields.nexg.specs),Fitment (product.metafields.nexg.fitment),Fitment note (product.metafields.nexg.fitment_note),Install notes (product.metafields.nexg.install_notes),FAQ (product.metafields.nexg.faq)
+350z-cold-air-intake,350Z Cold Air Intake Kit,"<p>A cold air intake pipe kit for the 350Z and Infiniti G35. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Aluminium pipe, cone filter</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:nissan, type:intakes",FALSE,draft,Title,Default Title,NXG-350Z-COLD-AIR-INTAKE,,,deny,manual,299.00,TRUE,TRUE,,350Z Cold Air Intake Kit | NEXG,"A cold air intake pipe kit for the 350Z and Infiniti G35. 1-year warranty, fitment checked, tracked delivery.",Nissan,A cold air intake pipe kit for the 350Z and Infiniti G35.,"Platform: Nissan
+Part type: Intake
+Material: Aluminium pipe, cone filter
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","Z33 | 350Z | 2003–2007 | VQ35 3.5
+V35 | Infiniti G35 | 2003–2007 | VQ35 3.5",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+350z-headers,350Z Headers,<p>Stainless headers for the 350Z and Infiniti G35 with the VQ35DE. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:nissan, type:exhausts",FALSE,draft,Title,Default Title,NXG-350Z-HEADERS,,,deny,manual,499.00,TRUE,TRUE,,350Z Headers | NEXG,"Stainless headers for the 350Z and Infiniti G35 with the VQ35DE. 1-year warranty, fitment checked, tracked delivery.",Nissan,Stainless headers for the 350Z and Infiniti G35 with the VQ35DE.,"Platform: Nissan
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","Z33 | 350Z | 2003–2006 | VQ35DE 3.5
+V35 | Infiniti G35 | 2003–2006 | VQ35DE 3.5",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+350z-y-pipe,350Z Y-Pipe,<p>A stainless Y-pipe for the 350Z and Infiniti G35. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:nissan, type:exhausts",FALSE,draft,Title,Default Title,NXG-350Z-Y-PIPE,,,deny,manual,399.00,TRUE,TRUE,,350Z Y-Pipe | NEXG,"A stainless Y-pipe for the 350Z and Infiniti G35. 1-year warranty, fitment checked, tracked delivery.",Nissan,A stainless Y-pipe for the 350Z and Infiniti G35.,"Platform: Nissan
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","Z33 | 350Z | 2003–2007 | VQ35 3.5
+V35 | Infiniti G35 | 2003–2007 | VQ35 3.5",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+370z-long-tube-headers,370Z / 350Z Long-Tube Headers,"<p>Stainless long-tube headers for VQ35 and VQ37 cars, including the 350Z and 370Z. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Exhaust,"platform:nissan, type:exhausts",FALSE,draft,Title,Default Title,NXG-370Z-LONG-TUBE-HEADERS,,,deny,manual,899.00,TRUE,TRUE,,370Z / 350Z Long-Tube Headers | NEXG,"Stainless long-tube headers for VQ35 and VQ37 cars, including the 350Z and 370Z. 1-year warranty, fitment checked, tracked delivery.",Nissan,"Stainless long-tube headers for VQ35 and VQ37 cars, including the 350Z and 370Z.","Platform: Nissan
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","Z34 | 370Z | | VQ37VHR 3.7
+Z33 | 350Z | | VQ35 3.5
+V35 / V36 | Infiniti G35, G37 | | VQ35 and VQ37",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+370z-mid-pipe,370Z Mid-Pipe,<p>A stainless mid-pipe for the 370Z and Infiniti G37 / Q50 3.7. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:nissan, type:exhausts",FALSE,draft,Title,Default Title,NXG-370Z-MID-PIPE,,,deny,manual,449.00,TRUE,TRUE,,370Z Mid-Pipe | NEXG,"A stainless mid-pipe for the 370Z and Infiniti G37 / Q50 3.7. 1-year warranty, fitment checked, tracked delivery.",Nissan,A stainless mid-pipe for the 370Z and Infiniti G37 / Q50 3.7.,"Platform: Nissan
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","Z34 | 370Z | 2009–2017 | VQ37VHR 3.7
+V36 / V37 | Infiniti G37, Q50 3.7 | 2009–2017 | VQ37VHR 3.7",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-a35-catted-downpipe,AMG A35 Catted Downpipe for GPF Cars,"<p>A catted stainless downpipe for A35 AMG cars built with a petrol particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:mercedes-amg, type:downpipes",FALSE,draft,Title,Default Title,NXG-AMG-A35-CATTED-DOWNPIPE,,,deny,manual,699.00,TRUE,TRUE,,AMG A35 Catted Downpipe for GPF Cars | NEXG,"A catted stainless downpipe for A35 AMG cars built with a petrol particulate filter. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,A catted stainless downpipe for A35 AMG cars built with a petrol particulate filter.,"Platform: Mercedes-AMG
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W177 | A35 AMG | 2019+ | M260 2.0T, cars with GPF",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-a45-catted-downpipe,AMG A45 / CLA45 Catted Downpipe with Heat Shield,"<p>A catted stainless downpipe with a heat shield for the 2019+ A45 and CLA45 AMG. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:mercedes-amg, type:downpipes",FALSE,draft,Title,Default Title,NXG-AMG-A45-CATTED-DOWNPIPE,,,deny,manual,899.00,TRUE,TRUE,,AMG A45 / CLA45 Catted Downpipe with Heat Shield | NEXG,"A catted stainless downpipe with a heat shield for the 2019+ A45 and CLA45 AMG. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,A catted stainless downpipe with a heat shield for the 2019+ A45 and CLA45 AMG.,"Platform: Mercedes-AMG
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W177 | A45 AMG | 2019+ | M139 2.0T, Euro 6
+C118 | CLA45 AMG | 2019+ | M139 2.0T, Euro 6",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-a45-intercooler,AMG A45 / CLA45 / GLA45 Intercooler,"<p>An upgraded intercooler for the first-generation A45, CLA45 and GLA45 AMG. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:mercedes-amg, type:intercoolers",FALSE,draft,Title,Default Title,NXG-AMG-A45-INTERCOOLER,,,deny,manual,799.00,TRUE,TRUE,,AMG A45 / CLA45 / GLA45 Intercooler | NEXG,"An upgraded intercooler for the first-generation A45, CLA45 and GLA45 AMG. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,"An upgraded intercooler for the first-generation A45, CLA45 and GLA45 AMG.","Platform: Mercedes-AMG
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W176 | A45 AMG | 2014+ | M133 2.0T
+C117 | CLA45 AMG | 2014+ | M133 2.0T
+X156 | GLA45 AMG | 2014+ | M133 2.0T",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-c43-catted-downpipes,"AMG C43 / C400 Catted Downpipes, RHD","<p>Catted stainless downpipes for right-hand-drive C43 AMG and C400 cars with the M276 V6. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:mercedes-amg, type:downpipes",FALSE,draft,Title,Default Title,NXG-AMG-C43-CATTED-DOWNPIPES,,,deny,manual,999.00,TRUE,TRUE,,"AMG C43 / C400 Catted Downpipes, RHD | NEXG","Catted stainless downpipes for right-hand-drive C43 AMG and C400 cars with the M276 V6. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,Catted stainless downpipes for right-hand-drive C43 AMG and C400 cars with the M276 V6.,"Platform: Mercedes-AMG
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W205 | C43 AMG | | M276 3.0TT, RHD
+W205 | C400 | | M276 3.0TT, RHD",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-c63-carbon-intake,AMG C63 W205 Carbon Fibre Intake,"<p>A carbon fibre intake for the W205 C63 AMG. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:mercedes-amg, type:intakes",FALSE,draft,Title,Default Title,NXG-AMG-C63-CARBON-INTAKE,,,deny,manual,1499.00,TRUE,TRUE,,AMG C63 W205 Carbon Fibre Intake | NEXG,"A carbon fibre intake for the W205 C63 AMG. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,A carbon fibre intake for the W205 C63 AMG.,"Platform: Mercedes-AMG
+Part type: Intake
+Material: Carbon fibre
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W205 | C63, C63 S AMG | 2015+ | M177 4.0TT",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-c63-catted-downpipes,AMG C63 W205 Catted Downpipes with Heat Shield,"<p>Catted stainless downpipes with heat shields for the W205 C63 AMG. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:mercedes-amg, type:downpipes",FALSE,draft,Title,Default Title,NXG-AMG-C63-CATTED-DOWNPIPES,,,deny,manual,1299.00,TRUE,TRUE,,AMG C63 W205 Catted Downpipes with Heat Shield | NEXG,"Catted stainless downpipes with heat shields for the W205 C63 AMG. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,Catted stainless downpipes with heat shields for the W205 C63 AMG.,"Platform: Mercedes-AMG
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W205 | C63, C63 S AMG | 2015+ | M177 4.0TT",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-c63-radiator,AMG C63 W205 Aluminium Radiator,<p>An aluminium radiator for the W205 C63 AMG. More cooling capacity keeps temperatures in check on hard road and track use.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Cooling,"platform:mercedes-amg, type:cooling",FALSE,draft,Title,Default Title,NXG-AMG-C63-RADIATOR,,,deny,manual,799.00,TRUE,TRUE,,AMG C63 W205 Aluminium Radiator | NEXG,"An aluminium radiator for the W205 C63 AMG. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,An aluminium radiator for the W205 C63 AMG.,"Platform: Mercedes-AMG
+Part type: Cooling
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W205 | C63, C63 S AMG | 2015+ | M177 4.0TT",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended.
+Bleed the system and check for leaks before driving.
+Re-check fittings and levels after the first drive.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+amg-e63-catted-downpipes,AMG E63 / GT 63 Catted Downpipes for OPF Cars,"<p>Catted stainless downpipes with heat shields for 2020+ E63 AMG and GT 63 4-Door cars built with a particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:mercedes-amg, type:downpipes",FALSE,draft,Title,Default Title,NXG-AMG-E63-CATTED-DOWNPIPES,,,deny,manual,1499.00,TRUE,TRUE,,AMG E63 / GT 63 Catted Downpipes for OPF Cars | NEXG,"Catted stainless downpipes with heat shields for 2020+ E63 AMG and GT 63 4-Door cars built with a particulate filter. 1-year warranty, fitment checked, tracked delivery.",Mercedes-AMG,Catted stainless downpipes with heat shields for 2020+ E63 AMG and GT 63 4-Door cars built with a particulate filter.,"Platform: Mercedes-AMG
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","W213 | E63, E63 S AMG | 2020+ | M177 4.0TT, cars with OPF
+X290 | AMG GT 63 4-Door | 2020+ | M177 4.0TT, Euro cars with OPF",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-b9-a4-catted-downpipe,Audi A4 / A5 B9 2.0T Catted Downpipe with Heat Shield,"<p>A catted stainless downpipe with a heat shield for the B9 A4 and A5 2.0 TFSI. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:audi, type:downpipes",FALSE,draft,Title,Default Title,NXG-AUDI-B9-A4-CATTED-DOWNPIPE,,,deny,manual,599.00,TRUE,TRUE,,Audi A4 / A5 B9 2.0T Catted Downpipe with Heat Shield | NEXG,"A catted stainless downpipe with a heat shield for the B9 A4 and A5 2.0 TFSI. 1-year warranty, fitment checked, tracked delivery.",Audi,A catted stainless downpipe with a heat shield for the B9 A4 and A5 2.0 TFSI.,"Platform: Audi
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","B9 | A4 2.0 TFSI | 2015–2019 | EA888 2.0T
+F5 | A5 2.0 TFSI | 2015–2019 | EA888 2.0T",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-b9-s4-carbon-intake,Audi S4 B9 Carbon Fibre Intake,"<p>A carbon fibre intake system for the B9 S4 3.0 TFSI. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:audi, type:intakes",FALSE,draft,Title,Default Title,NXG-AUDI-B9-S4-CARBON-INTAKE,,,deny,manual,999.00,TRUE,TRUE,,Audi S4 B9 Carbon Fibre Intake | NEXG,"A carbon fibre intake system for the B9 S4 3.0 TFSI. 1-year warranty, fitment checked, tracked delivery.",Audi,A carbon fibre intake system for the B9 S4 3.0 TFSI.,"Platform: Audi
+Part type: Intake
+Material: Carbon fibre
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",B9 | S4 | 2017–2022 | 3.0 TFSI,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-b9-s4-catted-downpipe,Audi S4 / S5 B9 Catted Downpipe for OPF Cars,"<p>A catted stainless downpipe for B9 S4 and S5 cars built with a petrol particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:audi, type:downpipes",FALSE,draft,Title,Default Title,NXG-AUDI-B9-S4-CATTED-DOWNPIPE,,,deny,manual,899.00,TRUE,TRUE,,Audi S4 / S5 B9 Catted Downpipe for OPF Cars | NEXG,"A catted stainless downpipe for B9 S4 and S5 cars built with a petrol particulate filter. 1-year warranty, fitment checked, tracked delivery.",Audi,A catted stainless downpipe for B9 S4 and S5 cars built with a petrol particulate filter.,"Platform: Audi
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","B9 | S4 | 2019+ | 3.0 TFSI, cars with OPF
+F5 | S5 | 2019+ | 3.0 TFSI, cars with OPF",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs3-35-downpipe,Audi RS3 / TT RS 3.5″ Downpipe,"<p>A 3.5″ stainless downpipe for the RS3 8V and TT RS 8S with the EA855 Evo 2.5 TFSI. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:audi, type:downpipes",FALSE,draft,Title,Default Title,NXG-AUDI-RS3-35-DOWNPIPE,,,deny,manual,799.00,TRUE,TRUE,,Audi RS3 / TT RS 3.5″ Downpipe | NEXG,"A 3.5″ stainless downpipe for the RS3 8V and TT RS 8S with the EA855 Evo 2.5 TFSI. 1-year warranty, fitment checked, tracked delivery.",Audi,A 3.5″ stainless downpipe for the RS3 8V and TT RS 8S with the EA855 Evo 2.5 TFSI.,"Platform: Audi
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","8V | RS3 | 2017+ | EA855 Evo 2.5 TFSI
+8S | TT RS | 2017+ | EA855 Evo 2.5 TFSI",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs3-carbon-intake,Audi RS3 / TT RS Carbon Fibre Intake,"<p>A carbon fibre intake system for the 2.5 TFSI in the RS3 and TT RS. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:audi, type:intakes",FALSE,draft,Title,Default Title,NXG-AUDI-RS3-CARBON-INTAKE,,,deny,manual,1199.00,TRUE,TRUE,,Audi RS3 / TT RS Carbon Fibre Intake | NEXG,"A carbon fibre intake system for the 2.5 TFSI in the RS3 and TT RS. 1-year warranty, fitment checked, tracked delivery.",Audi,A carbon fibre intake system for the 2.5 TFSI in the RS3 and TT RS.,"Platform: Audi
+Part type: Intake
+Material: Carbon fibre
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","8V | RS3 | | EA855 2.5 TFSI
+8S | TT RS | | EA855 2.5 TFSI",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs3-evo1-intercooler,Audi RS3 / TT RS EVO1 Intercooler,"<p>A larger front-mount intercooler for the RS3 8V and TT RS 8S. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:audi, type:intercoolers",FALSE,draft,Title,Default Title,NXG-AUDI-RS3-EVO1-INTERCOOLER,,,deny,manual,999.00,TRUE,TRUE,,Audi RS3 / TT RS EVO1 Intercooler | NEXG,"A larger front-mount intercooler for the RS3 8V and TT RS 8S. 1-year warranty, fitment checked, tracked delivery.",Audi,A larger front-mount intercooler for the RS3 8V and TT RS 8S.,"Platform: Audi
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","8V | RS3 | | 2.5 TFSI
+8S | TT RS | | 2.5 TFSI",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs4-catted-downpipes,Audi RS4 / RS5 B9 Catted Downpipes with Heat Shield,"<p>Catted stainless downpipes with heat shields for left-hand-drive RS4 B9 and RS5 F5 cars without a particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:audi, type:downpipes",FALSE,draft,Title,Default Title,NXG-AUDI-RS4-CATTED-DOWNPIPES,,,deny,manual,1299.00,TRUE,TRUE,,Audi RS4 / RS5 B9 Catted Downpipes with Heat Shield | NEXG,"Catted stainless downpipes with heat shields for left-hand-drive RS4 B9 and RS5 F5 cars without a particulate filter. 1-year warranty, fitment checked, tracked delivery.",Audi,Catted stainless downpipes with heat shields for left-hand-drive RS4 B9 and RS5 F5 cars without a particulate filter.,"Platform: Audi
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","B9 | RS4 | 2018–2019 | 2.9 TFSI, LHD, cars without OPF
+F5 | RS5 | 2018–2019 | 2.9 TFSI, LHD, cars without OPF",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs6-catted-downpipes,Audi RS6 / RS7 C8 Catted Downpipes,"<p>Catted stainless downpipes for RS6 and RS7 C8 cars without a particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:audi, type:downpipes",FALSE,draft,Title,Default Title,NXG-AUDI-RS6-CATTED-DOWNPIPES,,,deny,manual,1499.00,TRUE,TRUE,,Audi RS6 / RS7 C8 Catted Downpipes | NEXG,"Catted stainless downpipes for RS6 and RS7 C8 cars without a particulate filter. 1-year warranty, fitment checked, tracked delivery.",Audi,Catted stainless downpipes for RS6 and RS7 C8 cars without a particulate filter.,"Platform: Audi
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","C8 | RS6 | 2019+ | 4.0 TFSI V8, cars without OPF
+C8 | RS7 | 2019+ | 4.0 TFSI V8, cars without OPF",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-rs6-intercooler-kit,Audi RS6 / RS7 C8 Intercooler Kit,"<p>An upgraded intercooler kit for the twin-turbo V8 in the RS6 and RS7 C8. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:audi, type:intercoolers",FALSE,draft,Title,Default Title,NXG-AUDI-RS6-INTERCOOLER-KIT,,,deny,manual,1799.00,TRUE,TRUE,,Audi RS6 / RS7 C8 Intercooler Kit | NEXG,"An upgraded intercooler kit for the twin-turbo V8 in the RS6 and RS7 C8. 1-year warranty, fitment checked, tracked delivery.",Audi,An upgraded intercooler kit for the twin-turbo V8 in the RS6 and RS7 C8.,"Platform: Audi
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","C8 | RS6 | 2019+ | 4.0 TFSI V8
+C8 | RS7 | 2019+ | 4.0 TFSI V8",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+audi-s3-cat-back,Audi S3 8V Cat-Back Exhaust,<p>A stainless cat-back exhaust for the S3 8V. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:audi, type:exhausts",FALSE,draft,Title,Default Title,NXG-AUDI-S3-CAT-BACK,,,deny,manual,1499.00,TRUE,TRUE,,Audi S3 8V Cat-Back Exhaust | NEXG,"A stainless cat-back exhaust for the S3 8V. 1-year warranty, fitment checked, tracked delivery.",Audi,A stainless cat-back exhaust for the S3 8V.,"Platform: Audi
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",8V | S3 | 2017+ | 2.0 TFSI,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
 b48-b58-radiator,"B48 / B58 Engine Radiator, F-Series",<p>An aluminium engine radiator for F-series B48 and B58 cars. More cooling capacity keeps temperatures in check on hard road and track use.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Cooling,"platform:bmw-b58, platform:bmw-b48, type:cooling",FALSE,draft,Title,Default Title,NXG-B48-B58-RADIATOR,,,deny,manual,599.00,TRUE,TRUE,,"B48 / B58 Engine Radiator, F-Series | NEXG","An aluminium engine radiator for F-series B48 and B58 cars. 1-year warranty, fitment checked, tracked delivery.",BMW B58 · BMW B48,An aluminium engine radiator for F-series B48 and B58 cars.,"Platform: BMW B58 · BMW B48
 Part type: Cooling
 Material: Aluminium
@@ -271,6 +606,197 @@ Q: How long does delivery take?
 A: Tracked shipping, usually 8–10 business days.
 Q: What does the warranty cover?
 A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+civic-15t-catted-downpipe,"Civic 1.5T Catted Downpipe, 2022+","<p>A catted stainless downpipe for the 11th-generation Civic 1.5T, also fitting the Acura Integra and Accord 1.5T. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:honda, type:downpipes",FALSE,draft,Title,Default Title,NXG-CIVIC-15T-CATTED-DOWNPIPE,,,deny,manual,549.00,TRUE,TRUE,,"Civic 1.5T Catted Downpipe, 2022+ | NEXG","A catted stainless downpipe for the 11th-generation Civic 1.5T, also fitting the Acura Integra and Accord 1.5T. 1-year warranty, fitment checked, tracked delivery.",Honda,"A catted stainless downpipe for the 11th-generation Civic 1.5T, also fitting the Acura Integra and Accord 1.5T.","Platform: Honda
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","FE / FL | Civic 1.5T | 2022+ | L15 1.5T
+DE4 | Acura Integra 1.5T | 2023+ | L15 1.5T
+CV | Accord 1.5T | 2018+ | L15 1.5T",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+civic-15t-front-pipe,"Civic 1.5T Front Pipe, 2022+",<p>An upgraded stainless front pipe for the 11th-generation Civic 1.5T and Acura Integra. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:honda, type:exhausts",FALSE,draft,Title,Default Title,NXG-CIVIC-15T-FRONT-PIPE,,,deny,manual,399.00,TRUE,TRUE,,"Civic 1.5T Front Pipe, 2022+ | NEXG","An upgraded stainless front pipe for the 11th-generation Civic 1.5T and Acura Integra. 1-year warranty, fitment checked, tracked delivery.",Honda,An upgraded stainless front pipe for the 11th-generation Civic 1.5T and Acura Integra.,"Platform: Honda
+Part type: Exhaust
+Material: SS304 stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","FE / FL | Civic 1.5T | 2022+ | L15 1.5T
+DE4 | Acura Integra 1.5T | 2023+ | L15 1.5T",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+civic-fc-downpipe,"Civic 1.5T Downpipe, 2016+","<p>A stainless downpipe for the 10th-generation Civic 1.5T. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:honda, type:downpipes",FALSE,draft,Title,Default Title,NXG-CIVIC-FC-DOWNPIPE,,,deny,manual,449.00,TRUE,TRUE,,"Civic 1.5T Downpipe, 2016+ | NEXG","A stainless downpipe for the 10th-generation Civic 1.5T. 1-year warranty, fitment checked, tracked delivery.",Honda,A stainless downpipe for the 10th-generation Civic 1.5T.,"Platform: Honda
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",FC / FK | Civic 1.5T | 2016+ | L15 1.5T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+civic-fc-intercooler-pipes,"Civic 1.5T Intercooler Pipe Kit, 2016–2020",<p>An aluminium intercooler pipe kit for the 10th-generation Civic 1.5T. Factory charge pipes are plastic and can crack as boost goes up. This one is built to hold it.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Charge pipe,"platform:honda, type:charge-pipes",FALSE,draft,Title,Default Title,NXG-CIVIC-FC-INTERCOOLER-PIPES,,,deny,manual,349.00,TRUE,TRUE,,"Civic 1.5T Intercooler Pipe Kit, 2016–2020 | NEXG","An aluminium intercooler pipe kit for the 10th-generation Civic 1.5T. 1-year warranty, fitment checked, tracked delivery.",Honda,An aluminium intercooler pipe kit for the 10th-generation Civic 1.5T.,"Platform: Honda
+Part type: Charge pipe
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",FC / FK | Civic 1.5T | 2016–2020 | L15 1.5T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp and seal is seated before driving.
+No tune is needed for the pipe on its own.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fiesta-st-downpipe,Fiesta ST 1.6 Downpipe,"<p>A stainless downpipe for the Fiesta ST 1.6 EcoBoost. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:ford, type:downpipes",FALSE,draft,Title,Default Title,NXG-FIESTA-ST-DOWNPIPE,,,deny,manual,399.00,TRUE,TRUE,,Fiesta ST 1.6 Downpipe | NEXG,"A stainless downpipe for the Fiesta ST 1.6 EcoBoost. 1-year warranty, fitment checked, tracked delivery.",Ford,A stainless downpipe for the Fiesta ST 1.6 EcoBoost.,"Platform: Ford
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk7 | Fiesta ST | 2014–2019 | 1.6 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fiesta-st-mk8-intercooler-kit,Fiesta ST Mk8 Front-Mount Intercooler Kit,"<p>A front-mount intercooler kit for the Mk8 Fiesta ST 1.5 EcoBoost. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:ford, type:intercoolers",FALSE,draft,Title,Default Title,NXG-FIESTA-ST-MK8-INTERCOOLER-KIT,,,deny,manual,699.00,TRUE,TRUE,,Fiesta ST Mk8 Front-Mount Intercooler Kit | NEXG,"A front-mount intercooler kit for the Mk8 Fiesta ST 1.5 EcoBoost. 1-year warranty, fitment checked, tracked delivery.",Ford,A front-mount intercooler kit for the Mk8 Fiesta ST 1.5 EcoBoost.,"Platform: Ford
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk8 | Fiesta ST | | 1.5 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fk8-type-r-carbon-intake,Civic Type R FK8 Carbon Fibre Intake,"<p>A carbon fibre cold air intake for the FK8 Civic Type R. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:honda, type:intakes",FALSE,draft,Title,Default Title,NXG-FK8-TYPE-R-CARBON-INTAKE,,,deny,manual,899.00,TRUE,TRUE,,Civic Type R FK8 Carbon Fibre Intake | NEXG,"A carbon fibre cold air intake for the FK8 Civic Type R. 1-year warranty, fitment checked, tracked delivery.",Honda,A carbon fibre cold air intake for the FK8 Civic Type R.,"Platform: Honda
+Part type: Intake
+Material: Carbon fibre
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",FK8 | Civic Type R | 2017+ | K20C1 2.0T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fk8-type-r-downpipe,Civic Type R FK8 Downpipe,"<p>A stainless downpipe for the FK8 Civic Type R. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:honda, type:downpipes",FALSE,draft,Title,Default Title,NXG-FK8-TYPE-R-DOWNPIPE,,,deny,manual,599.00,TRUE,TRUE,,Civic Type R FK8 Downpipe | NEXG,"A stainless downpipe for the FK8 Civic Type R. 1-year warranty, fitment checked, tracked delivery.",Honda,A stainless downpipe for the FK8 Civic Type R.,"Platform: Honda
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",FK8 | Civic Type R | 2017+ | K20C1 2.0T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fk8-type-r-intercooler-kit,Civic Type R FK8 Intercooler Kit,"<p>A larger front-mount intercooler kit for the FK8 Civic Type R. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:honda, type:intercoolers",FALSE,draft,Title,Default Title,NXG-FK8-TYPE-R-INTERCOOLER-KIT,,,deny,manual,799.00,TRUE,TRUE,,Civic Type R FK8 Intercooler Kit | NEXG,"A larger front-mount intercooler kit for the FK8 Civic Type R. 1-year warranty, fitment checked, tracked delivery.",Honda,A larger front-mount intercooler kit for the FK8 Civic Type R.,"Platform: Honda
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",FK8 | Civic Type R | 2017+ | K20C1 2.0T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+fl5-type-r-intercooler,Civic Type R FL5 Intercooler,"<p>An upgraded intercooler for the FL5 Civic Type R. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:honda, type:intercoolers",FALSE,draft,Title,Default Title,NXG-FL5-TYPE-R-INTERCOOLER,,,deny,manual,849.00,TRUE,TRUE,,Civic Type R FL5 Intercooler | NEXG,"An upgraded intercooler for the FL5 Civic Type R. 1-year warranty, fitment checked, tracked delivery.",Honda,An upgraded intercooler for the FL5 Civic Type R.,"Platform: Honda
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","FL5 | Civic Type R | 2022+ | K20C1 2.0T, 232 kW",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+focus-rs-intercooler,Focus RS Intercooler,"<p>An upgraded front-mount intercooler for the Focus RS. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:ford, type:intercoolers",FALSE,draft,Title,Default Title,NXG-FOCUS-RS-INTERCOOLER,,,deny,manual,649.00,TRUE,TRUE,,Focus RS Intercooler | NEXG,"An upgraded front-mount intercooler for the Focus RS. 1-year warranty, fitment checked, tracked delivery.",Ford,An upgraded front-mount intercooler for the Focus RS.,"Platform: Ford
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk3 | Focus RS | 2016+ | 2.3 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+focus-rs-ram-air-intake,Focus RS Ram Air Intake,"<p>A wide-mouth ram air intake for the Focus RS. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:ford, type:intakes",FALSE,draft,Title,Default Title,NXG-FOCUS-RS-RAM-AIR-INTAKE,,,deny,manual,349.00,TRUE,TRUE,,Focus RS Ram Air Intake | NEXG,"A wide-mouth ram air intake for the Focus RS. 1-year warranty, fitment checked, tracked delivery.",Ford,A wide-mouth ram air intake for the Focus RS.,"Platform: Ford
+Part type: Intake
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk3 | Focus RS | 2016–2018 | 2.3 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+focus-st-catted-downpipe,Focus ST 3″ Catted Downpipe,"<p>A 3″ stainless downpipe with a 200-cell catalyst for the Focus ST. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel, 200-cell catalyst</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:ford, type:downpipes",FALSE,draft,Title,Default Title,NXG-FOCUS-ST-CATTED-DOWNPIPE,,,deny,manual,549.00,TRUE,TRUE,,Focus ST 3″ Catted Downpipe | NEXG,"A 3″ stainless downpipe with a 200-cell catalyst for the Focus ST. 1-year warranty, fitment checked, tracked delivery.",Ford,A 3″ stainless downpipe with a 200-cell catalyst for the Focus ST.,"Platform: Ford
+Part type: Downpipe
+Material: SS304 stainless steel, 200-cell catalyst
+Catalyst: High-flow
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk3 | Focus ST | 2013–2018 | 2.0 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+focus-st-intercooler,Focus ST Intercooler,"<p>An upgraded front-mount intercooler for the Focus ST. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:ford, type:intercoolers",FALSE,draft,Title,Default Title,NXG-FOCUS-ST-INTERCOOLER,,,deny,manual,549.00,TRUE,TRUE,,Focus ST Intercooler | NEXG,"An upgraded front-mount intercooler for the Focus ST. 1-year warranty, fitment checked, tracked delivery.",Ford,An upgraded front-mount intercooler for the Focus ST.,"Platform: Ford
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk3 | Focus ST | 2013–2018 | 2.0 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
 g87-m2-cat-back,G87 M2 Cat-Back Exhaust,<p>A full stainless cat-back exhaust for the G87 M2. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:bmw-s58, type:exhausts",FALSE,draft,Title,Default Title,NXG-G87-M2-CAT-BACK,,,deny,manual,2199.00,TRUE,TRUE,,G87 M2 Cat-Back Exhaust | NEXG,"A full stainless cat-back exhaust for the G87 M2. 1-year warranty, fitment checked, tracked delivery.",BMW S58,A full stainless cat-back exhaust for the G87 M2.,"Platform: BMW S58
 Part type: Exhaust
 Material: Stainless steel
@@ -278,6 +804,67 @@ Warranty: 1 year
 In the box: [CONFIRM WITH SUPPLIER]",G87 | M2 | 2023+ | S58 3.0TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
 Re-check all bolts and clamps after the first 200–300 km.
 Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+gr-corolla-intercooler-hoses,GR Corolla Intercooler Hose Kit,<p>An intercooler hose kit for the GR Corolla. Factory charge pipes are plastic and can crack as boost goes up. This one is built to hold it.</p><ul><li><strong>Reinforced silicone</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Charge pipe,"platform:toyota, type:charge-pipes",FALSE,draft,Title,Default Title,NXG-GR-COROLLA-INTERCOOLER-HOSES,,,deny,manual,299.00,TRUE,TRUE,,GR Corolla Intercooler Hose Kit | NEXG,"An intercooler hose kit for the GR Corolla. 1-year warranty, fitment checked, tracked delivery.",Toyota,An intercooler hose kit for the GR Corolla.,"Platform: Toyota
+Part type: Charge pipe
+Material: Reinforced silicone
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",GZEA14 | GR Corolla | 2023+ | G16E-GTS 1.6T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp and seal is seated before driving.
+No tune is needed for the pipe on its own.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+gr-yaris-cat-back,GR Yaris Cat-Back Exhaust,<p>A stainless cat-back exhaust for the GR Yaris. It replaces the factory section with freer-flowing stainless pipework.</p><ul><li><strong>Stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>,NEXG Performance,Exhaust,"platform:toyota, type:exhausts",FALSE,draft,Title,Default Title,NXG-GR-YARIS-CAT-BACK,,,deny,manual,1299.00,TRUE,TRUE,,GR Yaris Cat-Back Exhaust | NEXG,"A stainless cat-back exhaust for the GR Yaris. 1-year warranty, fitment checked, tracked delivery.",Toyota,A stainless cat-back exhaust for the GR Yaris.,"Platform: Toyota
+Part type: Exhaust
+Material: Stainless steel
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",GXPA16 | GR Yaris | 2020+ | G16E-GTS 1.6T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory exhaust in case you need to return the car to standard.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+gr-yaris-intake-kit,GR Yaris Intake Kit,"<p>An intake kit for the GR Yaris 1.6 turbo. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Aluminium pipe, cone filter</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:toyota, type:intakes",FALSE,draft,Title,Default Title,NXG-GR-YARIS-INTAKE-KIT,,,deny,manual,399.00,TRUE,TRUE,,GR Yaris Intake Kit | NEXG,"An intake kit for the GR Yaris 1.6 turbo. 1-year warranty, fitment checked, tracked delivery.",Toyota,An intake kit for the GR Yaris 1.6 turbo.,"Platform: Toyota
+Part type: Intake
+Material: Aluminium pipe, cone filter
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",GXPA16 | GR Yaris | 2020+ | G16E-GTS 1.6T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+gr-yaris-intercooler-kit,GR Yaris Intercooler Kit,"<p>An upgraded intercooler kit for the GR Yaris. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:toyota, type:intercoolers",FALSE,draft,Title,Default Title,NXG-GR-YARIS-INTERCOOLER-KIT,,,deny,manual,799.00,TRUE,TRUE,,GR Yaris Intercooler Kit | NEXG,"An upgraded intercooler kit for the GR Yaris. 1-year warranty, fitment checked, tracked delivery.",Toyota,An upgraded intercooler kit for the GR Yaris.,"Platform: Toyota
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",GXPA16 | GR Yaris | 2020+ | G16E-GTS 1.6T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+gt86-oil-cooler,GT86 / BRZ Oil Cooler,"<p>An engine oil cooler kit for the Toyota GT86 and Subaru BRZ. More cooling capacity keeps temperatures in check on hard road and track use.</p><ul><li><strong>Aluminium core, braided lines</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Cooling,"platform:toyota, type:cooling",FALSE,draft,Title,Default Title,NXG-GT86-OIL-COOLER,,,deny,manual,449.00,TRUE,TRUE,,GT86 / BRZ Oil Cooler | NEXG,"An engine oil cooler kit for the Toyota GT86 and Subaru BRZ. 1-year warranty, fitment checked, tracked delivery.",Toyota,An engine oil cooler kit for the Toyota GT86 and Subaru BRZ.,"Platform: Toyota
+Part type: Cooling
+Material: Aluminium core, braided lines
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","ZN6 | Toyota GT86 | | FA20 2.0
+ZC6 | Subaru BRZ | | FA20 2.0",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended.
+Bleed the system and check for leaks before driving.
+Re-check fittings and levels after the first drive.","Q: How do you check fitment?
 A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
 Q: How long does delivery take?
 A: Tracked shipping, usually 8–10 business days.
@@ -510,6 +1097,34 @@ Q: How long does delivery take?
 A: Tracked shipping, usually 8–10 business days.
 Q: What does the warranty cover?
 A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+mustang-ecoboost-downpipe,Mustang EcoBoost Downpipe,"<p>A stainless downpipe for the Mustang 2.3 EcoBoost. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:ford, type:downpipes",FALSE,draft,Title,Default Title,NXG-MUSTANG-ECOBOOST-DOWNPIPE,,,deny,manual,499.00,TRUE,TRUE,,Mustang EcoBoost Downpipe | NEXG,"A stainless downpipe for the Mustang 2.3 EcoBoost. 1-year warranty, fitment checked, tracked delivery.",Ford,A stainless downpipe for the Mustang 2.3 EcoBoost.,"Platform: Ford
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",S550 | Mustang EcoBoost | 2015–2019 | 2.3 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+mustang-ecoboost-intercooler-kit,Mustang EcoBoost Intercooler Kit,"<p>A front-mount intercooler kit for the Mustang 2.3 EcoBoost. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:ford, type:intercoolers",FALSE,draft,Title,Default Title,NXG-MUSTANG-ECOBOOST-INTERCOOLER-KIT,,,deny,manual,699.00,TRUE,TRUE,,Mustang EcoBoost Intercooler Kit | NEXG,"A front-mount intercooler kit for the Mustang 2.3 EcoBoost. 1-year warranty, fitment checked, tracked delivery.",Ford,A front-mount intercooler kit for the Mustang 2.3 EcoBoost.,"Platform: Ford
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",S550 | Mustang EcoBoost | 2015+ | 2.3 EcoBoost,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
 n54-hd-intercooler,"N54 / N55 HD Intercooler, E-Series","<p>A heavy-duty bolt-in intercooler for the E-series 135i and 335i. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:bmw-n55, type:intercoolers",FALSE,draft,Title,Default Title,NXG-N54-HD-INTERCOOLER,,,deny,manual,549.00,TRUE,TRUE,,"N54 / N55 HD Intercooler, E-Series | NEXG","A heavy-duty bolt-in intercooler for the E-series 135i and 335i. 1-year warranty, fitment checked, tracked delivery.",BMW N54 / N55,A heavy-duty bolt-in intercooler for the E-series 135i and 335i.,"Platform: BMW N54 / N55
 Part type: Intercooler
 Material: Aluminium
@@ -564,6 +1179,96 @@ In the box: [CONFIRM WITH SUPPLIER]","F20 / F21 | 1 Series | | N13, N20, N55
 F22 | 2 Series, M235i | | N20, N55
 F30 / F31 / F34 | 3 Series, 335i | | N20, N55
 F32 / F33 | 4 Series, 435i | | N20, N55",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-3in-intake-pipes,GT-R R35 3″ Intake Pipe Kit,"<p>A 3″ aluminium intake pipe kit for the R35 GT-R. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Aluminium pipe, cone filters</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:nissan, type:intakes",FALSE,draft,Title,Default Title,NXG-R35-GTR-3IN-INTAKE-PIPES,,,deny,manual,499.00,TRUE,TRUE,,GT-R R35 3″ Intake Pipe Kit | NEXG,"A 3″ aluminium intake pipe kit for the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,A 3″ aluminium intake pipe kit for the R35 GT-R.,"Platform: Nissan
+Part type: Intake
+Material: Aluminium pipe, cone filters
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2009+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-billet-manifold,GT-R R35 Billet Intake Manifold,"<p>A billet aluminium intake manifold for the VR38DETT in the R35 GT-R. It is a direct replacement for the factory part, built for higher boost and flow.</p><ul><li><strong>Billet aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Turbo and engine,"platform:nissan, type:turbo-engine",FALSE,draft,Title,Default Title,NXG-R35-GTR-BILLET-MANIFOLD,,,deny,manual,2999.00,TRUE,TRUE,,GT-R R35 Billet Intake Manifold | NEXG,"A billet aluminium intake manifold for the VR38DETT in the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,A billet aluminium intake manifold for the VR38DETT in the R35 GT-R.,"Platform: Nissan
+Part type: Turbo and engine
+Material: Billet aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2008+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended.
+A tune may be needed to get the benefit. Ask us if you are unsure.
+Check the box contents before booking installation.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-carbon-intake,GT-R R35 Carbon Fibre Intake Kit,"<p>A carbon fibre intake kit for the R35 GT-R. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:nissan, type:intakes",FALSE,draft,Title,Default Title,NXG-R35-GTR-CARBON-INTAKE,,,deny,manual,1299.00,TRUE,TRUE,,GT-R R35 Carbon Fibre Intake Kit | NEXG,"A carbon fibre intake kit for the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,A carbon fibre intake kit for the R35 GT-R.,"Platform: Nissan
+Part type: Intake
+Material: Carbon fibre
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2009+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-downpipes,GT-R R35 Downpipes,"<p>A pair of stainless downpipes for the R35 GT-R. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:nissan, type:downpipes",FALSE,draft,Title,Default Title,NXG-R35-GTR-DOWNPIPES,,,deny,manual,899.00,TRUE,TRUE,,GT-R R35 Downpipes | NEXG,"A pair of stainless downpipes for the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,A pair of stainless downpipes for the R35 GT-R.,"Platform: Nissan
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2009+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-intercooler,GT-R R35 Intercooler,"<p>An upgraded front-mount intercooler for the R35 GT-R. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:nissan, type:intercoolers",FALSE,draft,Title,Default Title,NXG-R35-GTR-INTERCOOLER,,,deny,manual,1299.00,TRUE,TRUE,,GT-R R35 Intercooler | NEXG,"An upgraded front-mount intercooler for the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,An upgraded front-mount intercooler for the R35 GT-R.,"Platform: Nissan
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2009+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
+Check every hose and clamp is seated before driving.
+A tune gets the most from it, but is not required.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+r35-gtr-oil-cooler-kit,GT-R R35 Oil Cooler Kit,"<p>An oil cooler kit with lines and fittings for the R35 GT-R. More cooling capacity keeps temperatures in check on hard road and track use.</p><ul><li><strong>Aluminium core, braided lines</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Cooling,"platform:nissan, type:cooling",FALSE,draft,Title,Default Title,NXG-R35-GTR-OIL-COOLER-KIT,,,deny,manual,799.00,TRUE,TRUE,,GT-R R35 Oil Cooler Kit | NEXG,"An oil cooler kit with lines and fittings for the R35 GT-R. 1-year warranty, fitment checked, tracked delivery.",Nissan,An oil cooler kit with lines and fittings for the R35 GT-R.,"Platform: Nissan
+Part type: Cooling
+Material: Aluminium core, braided lines
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",R35 | GT-R | 2009+ | VR38DETT 3.8TT,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended.
+Bleed the system and check for leaks before driving.
+Re-check fittings and levels after the first drive.","Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+ranger-raptor-intercooler-kit,Ranger Raptor 3.0 Intercooler Kit,"<p>An upgraded intercooler kit for the Ranger Raptor 3.0 EcoBoost V6. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intercooler,"platform:ford, type:intercoolers",FALSE,draft,Title,Default Title,NXG-RANGER-RAPTOR-INTERCOOLER-KIT,,,deny,manual,1199.00,TRUE,TRUE,,Ranger Raptor 3.0 Intercooler Kit | NEXG,"An upgraded intercooler kit for the Ranger Raptor 3.0 EcoBoost V6. 1-year warranty, fitment checked, tracked delivery.",Ford,An upgraded intercooler kit for the Ranger Raptor 3.0 EcoBoost V6.,"Platform: Ford
+Part type: Intercooler
+Material: Aluminium
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",Mk4 | Ranger Raptor | | 3.0 EcoBoost V6,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The front bumper usually has to come off.
 Check every hose and clamp is seated before driving.
 A tune gets the most from it, but is not required.","Q: How do you check fitment?
 A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
@@ -697,6 +1402,35 @@ A tune may be needed to get the benefit. Ask us if you are unsure.
 Check the box contents before booking installation.","Q: Do I need a tune?
 A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
 Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+supra-a90-downpipe,GR Supra A90 Downpipe with Heat Shield,"<p>A stainless downpipe with a heat shield for the B58 GR Supra. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Downpipe,"platform:toyota, type:downpipes",FALSE,draft,Title,Default Title,NXG-SUPRA-A90-DOWNPIPE,,,deny,manual,599.00,TRUE,TRUE,,GR Supra A90 Downpipe with Heat Shield | NEXG,"A stainless downpipe with a heat shield for the B58 GR Supra. 1-year warranty, fitment checked, tracked delivery.",Toyota,A stainless downpipe with a heat shield for the B58 GR Supra.,"Platform: Toyota
+Part type: Downpipe
+Material: SS304 stainless steel
+Catalyst: [CONFIRM WITH SUPPLIER]
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]",A90 | GR Supra 3.0 | 2019+ | B58 3.0T,Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Professional installation recommended. The car needs to be on a hoist.
+A tune is recommended. A check-engine light may appear without one.
+Re-check all bolts and clamps after the first 200–300 km.
+Keep your factory part. You may need it for an inspection, resale or warranty work.","Q: Do I need a tune?
+A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.
+Q: How do you check fitment?
+A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
+Q: How long does delivery take?
+A: Tracked shipping, usually 8–10 business days.
+Q: What does the warranty cover?
+A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+supra-a90-intake-kit,GR Supra A90 Intake Pipe Kit,"<p>An intake pipe kit for the B58 GR Supra, also fitting the BMW Z4 M40i. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Aluminium pipe, cone filter</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",NEXG Performance,Intake,"platform:toyota, type:intakes",FALSE,draft,Title,Default Title,NXG-SUPRA-A90-INTAKE-KIT,,,deny,manual,449.00,TRUE,TRUE,,GR Supra A90 Intake Pipe Kit | NEXG,"An intake pipe kit for the B58 GR Supra, also fitting the BMW Z4 M40i. 1-year warranty, fitment checked, tracked delivery.",Toyota,"An intake pipe kit for the B58 GR Supra, also fitting the BMW Z4 M40i.","Platform: Toyota
+Part type: Intake
+Material: Aluminium pipe, cone filter
+Warranty: 1 year
+In the box: [CONFIRM WITH SUPPLIER]","A90 | GR Supra 3.0 | 2019+ | B58 3.0T
+G29 | BMW Z4 M40i | 2019+ | B58 3.0T",Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.,"Can be fitted with hand tools. Allow one to two hours.
+Check every clamp is tight and the filter is seated before driving.
+Clean the filter at each service.","Q: How do you check fitment?
 A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.
 Q: How long does delivery take?
 A: Tracked shipping, usually 8–10 business days.

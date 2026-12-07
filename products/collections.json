@@ -41,6 +41,42 @@
       "title": "BMW N54 / N55",
       "tag": "platform:bmw-n55",
       "description": "Parts for N54 and N55 cars, including the 135i, 235i, 335i and 435i."
+    },
+    {
+      "handle": "honda",
+      "title": "Honda",
+      "tag": "platform:honda",
+      "description": "Parts for the Civic 1.5T and Civic Type R FK8 and FL5."
+    },
+    {
+      "handle": "nissan",
+      "title": "Nissan",
+      "tag": "platform:nissan",
+      "description": "Parts for the GT-R R35, 350Z and 370Z."
+    },
+    {
+      "handle": "audi",
+      "title": "Audi",
+      "tag": "platform:audi",
+      "description": "Parts for the A4, S4, S3, RS3, TT RS, RS4, RS5, RS6 and RS7."
+    },
+    {
+      "handle": "mercedes-amg",
+      "title": "Mercedes-AMG",
+      "tag": "platform:mercedes-amg",
+      "description": "Parts for the A35, A45, C43, C63 and E63."
+    },
+    {
+      "handle": "ford",
+      "title": "Ford",
+      "tag": "platform:ford",
+      "description": "Parts for the Fiesta ST, Focus ST, Focus RS, Mustang EcoBoost and Ranger Raptor."
+    },
+    {
+      "handle": "toyota",
+      "title": "Toyota",
+      "tag": "platform:toyota",
+      "description": "Parts for the GR Yaris, GR Corolla, GR Supra and GT86."
     }
   ],
   "types": [

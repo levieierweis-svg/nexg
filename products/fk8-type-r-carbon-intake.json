@@ -1,0 +1,59 @@
+{
+  "handle": "fk8-type-r-carbon-intake",
+  "title": "Civic Type R FK8 Carbon Fibre Intake",
+  "price": "899.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-FK8-TYPE-R-CARBON-INTAKE",
+  "type": "Intake",
+  "tags": [
+    "platform:honda",
+    "type:intakes"
+  ],
+  "platform": "Honda",
+  "subtitle": "A carbon fibre cold air intake for the FK8 Civic Type R.",
+  "description_html": "<p>A carbon fibre cold air intake for the FK8 Civic Type R. It gives the turbo a straighter, less restrictive path for cold air than the factory airbox.</p><ul><li><strong>Carbon fibre</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: Honda",
+    "Part type: Intake",
+    "Material: Carbon fibre",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "FK8 | Civic Type R | 2017+ | K20C1 2.0T"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Can be fitted with hand tools. Allow one to two hours.",
+    "Check every clamp is tight and the filter is seated before driving.",
+    "Clean the filter at each service."
+  ],
+  "faq": [
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "Civic Type R FK8 Carbon Fibre Intake | NEXG",
+  "seo_description": "A carbon fibre cold air intake for the FK8 Civic Type R. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-fk8-type-r-carbon-intake-1.webp",
+      "Civic Type R FK8 Carbon Fibre Intake, supplier photo 1"
+    ],
+    [
+      "p-fk8-type-r-carbon-intake-2.webp",
+      "Civic Type R FK8 Carbon Fibre Intake, supplier photo 2"
+    ],
+    [
+      "p-fk8-type-r-carbon-intake-3.webp",
+      "Civic Type R FK8 Carbon Fibre Intake, supplier photo 3"
+    ],
+    [
+      "p-fk8-type-r-carbon-intake-4.webp",
+      "Civic Type R FK8 Carbon Fibre Intake, supplier photo 4"
+    ]
+  ]
+}
