@@ -1041,6 +1041,7 @@ header .nav-drop svg { flex:none; fill:none; stroke:#d6d9d4; stroke-width:2.6; s
 .pdp-gallery { position:relative }
 .pdp-gallery img.card-brand { position:absolute; top:var(--space-4); left:var(--space-4); z-index:1; width:clamp(34px,3.2vw,46px); height:clamp(34px,3.2vw,46px); aspect-ratio:auto; object-fit:contain; background:none; border-radius:0; filter:brightness(0); opacity:.7; pointer-events:none }
 
-/* Products menu: "All" leads as a centred filled pill */
-header .nav-drop a.nav-all { justify-content:center; text-align:center; margin-bottom:var(--space-2); padding:11px 12px; background:#ffffff1a; border:1px solid #ffffff24; color:#fff; font-family:var(--display, inherit); font-size:15px; font-weight:700; letter-spacing:.08em; text-transform:uppercase }
-header .nav-drop a.nav-all:hover, header .nav-drop a.nav-all:focus-visible { background:#f2f3ef; border-color:#f2f3ef; color:#101211 }
+/* Products menu: "All" leads, centred, same size as the rest */
+header .nav-drop a.nav-all { justify-content:center; text-align:center; color:#fff; font-weight:700 }
+header .nav-drop a.nav-all::after { content:""; position:absolute; left:var(--space-3); right:var(--space-3); bottom:calc(var(--space-1) * -1); height:1px; background:#ffffff1f }
+header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
