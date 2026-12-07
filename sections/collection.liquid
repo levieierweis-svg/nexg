@@ -4,9 +4,7 @@
 {%- endcomment -%}
 <main class="parts-directory" id="main">
   <a href="{{ routes.root_url }}?view=catalogue">← All products</a>
-  {%- assign brand_logo = collection.handle | split: '-' | first | replace: 'vw', 'volkswagen' -%}
-  {%- assign brand_logos = 'bmw,volkswagen,audi,mercedes,honda,nissan,ford,toyota' | split: ',' -%}
-  <h1 class="brand-title">{% if brand_logos contains brand_logo %}<img src="{{ 'brand-' | append: brand_logo | append: '.svg' | asset_url }}" alt="" width="56" height="56">{% endif %}{{ collection.title | escape }}</h1>
+  <h1>{{ collection.title | escape }}</h1>
   {%- if collection.description != blank -%}<div class="collection-intro">{{ collection.description }}</div>{%- endif -%}
 
   {%- assign chips = '' -%}
@@ -31,7 +29,7 @@
     <h2 class="sr-only">Parts</h2>
     <section class="listings" aria-label="Parts">
       {% for item in collection.products %}
-        <a class="listing-card" href="{{ item.url | within: collection }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{% if item.price_varies %}From {% endif %}{{ item.price_min | money_with_currency }}</strong></div><span>{{ item.metafields.nexg.platform.value | escape }}{% if item.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span></a>
+        <a class="listing-card" href="{{ item.url | within: collection }}">{% render 'card-brand', item: item %}{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{% if item.price_varies %}From {% endif %}{{ item.price_min | money_with_currency }}</strong></div><span>{{ item.metafields.nexg.platform.value | escape }}{% if item.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span></a>
       {% else %}
         <p>No parts listed here yet. <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source one</a>.</p>
       {% endfor %}

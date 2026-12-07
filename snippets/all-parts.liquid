@@ -14,7 +14,7 @@
     {%- if prefix == 'brand' -%}{%- assign brands = brands | append: '|' | append: tag | remove_first: 'brand:' -%}{%- endif -%}
     {%- if prefix == 'model' -%}{%- assign models = models | append: '|' | append: tag | remove_first: 'model:' -%}{%- endif -%}
   {%- endfor -%}
-  <a class="listing-card" data-type="{{ product.type | escape }}" data-brand="{{ brands | remove_first: '|' | escape }}" data-model="{{ models | remove_first: '|' | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" href="{{ product.url }}">
+  <a class="listing-card" data-type="{{ product.type | escape }}" data-brand="{{ brands | remove_first: '|' | escape }}" data-model="{{ models | remove_first: '|' | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" href="{{ product.url }}">{% render 'card-brand', item: product %}
     {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: '' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
     <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
     <span>{{ product.metafields.nexg.platform.value | escape }}</span>

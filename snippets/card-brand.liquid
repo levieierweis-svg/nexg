@@ -1,0 +1,10 @@
+{%- comment -%} Brand mark shown in the corner of a product card photo. Pass item: the product. {%- endcomment -%}
+{%- for tag in item.tags -%}
+  {%- assign tag_kind = tag | split: ':' | first -%}
+  {%- if tag_kind == 'brand' -%}
+    {%- assign mark = tag | split: ':' | last | downcase | split: '-' | first -%}
+    {%- assign marks = 'bmw,volkswagen,audi,mercedes,honda,nissan,ford,toyota' | split: ',' -%}
+    {%- if marks contains mark -%}<img class="card-brand" src="{{ 'brand-' | append: mark | append: '.svg' | asset_url }}" alt="" width="26" height="26" loading="lazy">{%- endif -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

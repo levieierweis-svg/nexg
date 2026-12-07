@@ -162,7 +162,7 @@
     {%- for item in related -%}
       {%- if item.handle == product.handle or shown >= 4 -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
-      <a class="listing-card" href="{{ item.url }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price_min | money_with_currency }}</strong></div></a>
+      <a class="listing-card" href="{{ item.url }}">{% render 'card-brand', item: item %}{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price_min | money_with_currency }}</strong></div></a>
     {%- endfor -%}
   </div></section>
   {%- endif -%}

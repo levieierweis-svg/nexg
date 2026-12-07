@@ -203,7 +203,8 @@ def product_card(p):
            else '<img src="assets/photo-placeholder.svg" alt="" loading="lazy">')
     data = (f' data-brand="{html.escape("|".join(tag_values(p, "brand")))}" data-model="{html.escape("|".join(tag_values(p, "model")))}"'
             f' data-price="{float(p["price"]):g}"')
-    return (f'<a class="listing-card" data-type="{html.escape(p["type"])}"{data} href="{p["handle"]}.html">{img}'
+    mark = brand_logo((tag_values(p, "brand") or [""])[0].lower().replace("volkswagen", "vw")).replace('<img ', '<img class="card-brand" loading="lazy" ').replace('width="56" height="56"', 'width="26" height="26"')
+    return (f'<a class="listing-card" data-type="{html.escape(p["type"])}"{data} href="{p["handle"]}.html">{mark}{img}'
             f'<div class="listing-heading"><h3>{html.escape(p["title"])}</h3><strong>{money(p["price"])}</strong></div>'
             f'<span>{plat}{badge}</span></a>')
 
@@ -287,7 +288,7 @@ def collection_page(c, products):
     cards = "".join(product_card(p) for p in items) or '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
     intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1 class="brand-title">{brand_logo(c["handle"])}{html.escape(c["title"])}</h1>{intro}<h2 class="sr-only">Parts</h2>'
+    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}<h2 class="sr-only">Parts</h2>'
             f'<section class="listings" aria-label="Parts">{cards}</section>{trust}</main>')
     return shell(c["title"], body)
 

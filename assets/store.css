@@ -1030,3 +1030,11 @@ header .nav-drop svg { flex:none; fill:none; stroke:#d6d9d4; stroke-width:2.6; s
 .photo-panel .search-close { position:absolute; top:var(--space-5); right:var(--space-5); z-index:1; padding:9px 12px; background:rgba(14,16,15,.7); color:#fff; border-radius:999px }
 .photo-panel .search-close:hover { background:rgba(14,16,15,.9) }
 @media (prefers-reduced-motion:reduce) { .photo-panel, .pdp-gallery figure img { transition:none } }
+
+/* ---- Brand marks: logo-only car tiles, and a mark in the corner of each product photo ---- */
+.picks-cars .pick { justify-content:center; padding-block:clamp(18px,2vw,30px) }
+.picks-cars .pick img { width:clamp(40px,3.6vw,54px); height:clamp(40px,3.6vw,54px) }
+@media (max-width:640px) { .picks-cars { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+.listing-card { position:relative }
+.listing-card img.card-brand, .products-page .listing-card img.card-brand { position:absolute; top:10px; left:10px; z-index:1; width:32px; height:32px; aspect-ratio:auto; object-fit:contain; background:none; border-radius:0; filter:brightness(0); opacity:.7 }
+.grid-small .listing-card img.card-brand { top:7px; left:7px; width:20px; height:20px }
