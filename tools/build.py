@@ -213,10 +213,13 @@ def product_card(p):
 def product_page(p):
     e = html.escape
     offroad = "offroad-only" in p["tags"]
-    notice = convert(read("snippets/legal-notice.liquid"), {"offroad": offroad})
-    slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (
-        "Main photo: full pipe, side view", "Close-up: flange and catalyst / pipe end",
-        "Close-up: welds and sensor bungs", "Fitted to car, from underneath"))
+    notice = ""
+    if p.get("images"):
+        slots = "".join(f'<figure><img src="assets/{e(src)}" alt="{e(alt)}" loading="lazy"></figure>' for src, alt in p["images"])
+    else:
+        slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (
+            "Main photo: full pipe, side view", "Close-up: flange and catalyst / pipe end",
+            "Close-up: welds and sensor bungs", "Fitted to car, from underneath"))
     rows = []
     for line in p["fitment"]:
         cols = [c.strip() for c in line.split("|")] + ["", "", "", ""]
@@ -236,7 +239,7 @@ def product_page(p):
     body = f'''<main id="main" class="pdp">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
 <div class="pdp-gallery">{slots}</div>
-<div class="pdp-buy"><p class="eyebrow">{e(p.get("platform", ""))}</p><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>
+<div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>
 <p class="price">{money(p["price"])} AUD</p>{notice}
 <form class="buy-form" data-cart-preview="On the live store this adds the part to your cart.">{ack}<button type="submit" name="add">Add to cart</button></form>
 <p class="ship-note">{e(p.get("shipping_note", DEFAULT_SHIPPING))}</p>{trust}</div>

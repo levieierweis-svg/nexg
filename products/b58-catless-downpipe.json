@@ -4,7 +4,18 @@
   "price": "449.00",
   "sku": "NXG-B58-DP-CATLESS",
   "type": "Downpipe",
-  "tags": ["platform:bmw-b58", "type:downpipes", "chassis:f22", "chassis:f23", "chassis:f30", "chassis:f31", "chassis:f32", "chassis:f33", "chassis:f36", "offroad-only"],
+  "tags": [
+    "platform:bmw-b58",
+    "type:downpipes",
+    "chassis:f22",
+    "chassis:f23",
+    "chassis:f30",
+    "chassis:f31",
+    "chassis:f32",
+    "chassis:f33",
+    "chassis:f36",
+    "offroad-only"
+  ],
   "platform": "BMW B58 · F-series · Off-road only",
   "subtitle": "A straight 4.5″ stainless downpipe with no catalyst, for track and competition B58 builds.",
   "description_html": "<p>A full 4.5″ SS304 stainless downpipe with no catalyst, for dedicated track and competition cars. It gives the least restriction after the turbo of any downpipe we sell.</p><ul><li><strong>4.5″ diameter</strong>, no catalyst.</li><li><strong>SS304 stainless steel</strong> throughout.</li><li><strong>Direct replacement</strong> for the factory downpipe on gen 1 B58 F-series cars, RWD and xDrive.</li><li><strong>1-year warranty</strong> on the pipe.</li></ul><p><strong>For off-road and competition use only.</strong> Building a car that stays registered? Choose the <a href=\"/products/b58-catted-downpipe\">200-cell catted downpipe</a>.</p>",
@@ -45,5 +56,15 @@
     "A: 12 months against manufacturing defects in the pipe. Claims need photos or video. A replacement is the standard fix."
   ],
   "seo_title": "B58 4.5″ Catless Downpipe | Off-Road Only | NEXG",
-  "seo_description": "4.5″ SS304 catless downpipe for gen 1 B58 F-series M240i, 340i and 440i. For off-road and competition use only. 1-year warranty, tracked delivery."
+  "seo_description": "4.5″ SS304 catless downpipe for gen 1 B58 F-series M240i, 340i and 440i. For off-road and competition use only. 1-year warranty, tracked delivery.",
+  "images": [
+    [
+      "downpipe.webp",
+      "B58 catless downpipe, supplier photo"
+    ],
+    [
+      "b58-catless.webp",
+      "B58 catless downpipe"
+    ]
+  ]
 }

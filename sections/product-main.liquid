@@ -10,7 +10,7 @@
     faq            multi-line    "Q: question" line followed by "A: answer" line
     shipping_note  single line   overrides the theme default shipping line
   Tags that change the page:
-    offroad-only     strong off-road notice, hidden from homepage/featured
+    offroad-only     hidden from homepage/featured
   See SETUP.md for the full guide.
 {%- endcomment -%}
 {%- liquid
@@ -43,12 +43,9 @@
   </div>
 
   <div class="pdp-buy">
-    {%- if m.platform != blank -%}<p class="eyebrow">{{ m.platform.value | escape }}</p>{%- endif -%}
     <h1>{{ product.title | escape }}</h1>
     {%- if m.subtitle != blank -%}<p class="pdp-sub">{{ m.subtitle.value | escape }}</p>{%- endif -%}
     <p class="price">{{ current_variant.price | money_with_currency }}</p>
-
-    {% render 'legal-notice', offroad: offroad %}
 
     {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}
       {%- if product.has_only_default_variant -%}

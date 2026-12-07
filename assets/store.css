@@ -592,12 +592,11 @@ button:disabled, button:disabled:hover { background:#3a3d3a; color:#9a9d97 }
 @media (min-width:801px) {
   .pdp-gallery { grid-column:1; grid-row:2; grid-template-columns:repeat(3,minmax(0,1fr)) }
   .pdp-gallery .photo-slot:not(:first-child) figcaption { display:none }
-  .pdp-buy { grid-column:2; grid-row:2; top:calc(var(--header-h, 78px) + 20px) }
+  .pdp-buy { grid-column:2; grid-row:2; position:static }
   .pdp-details { grid-column:1/-1; grid-row:3; grid-template-columns:repeat(6,minmax(0,1fr)) }
   .pdp-desc, .pdp-fitment { grid-column:span 3 }
   .pdp-specs, .pdp-install, .pdp-faq { grid-column:span 2 }
 }
-@media (min-width:801px) and (max-height:720px) { .pdp-buy { position:static } }
 
 /* Tighter vertical rhythm across the site. */
 .home-section { padding-top:clamp(28px,3.4vw,52px) }
@@ -649,3 +648,7 @@ header nav .nav-drop a:hover { background:#ffffff14 }
 .buy-form button:not(:disabled):hover::after { transform:translateX(110%); transition:transform .7s ease }
 .buy-form button:not(:disabled):active { transform:translateY(0) scale(.985) }
 @media (prefers-reduced-motion:reduce) { .buy-form button, .buy-form button::after { transition:none } .buy-form button:hover::after { display:none } }
+
+/* Product photos: fixed frame so square supplier shots do not push the page down. */
+.pdp-gallery figure:not(.photo-slot) img { aspect-ratio:3/2; object-fit:contain; background:#fff }
+.pdp-gallery figure:not(.photo-slot):not(:first-child) img { object-fit:cover; background:#151816 }

@@ -4,7 +4,18 @@
   "price": "699.00",
   "sku": "NXG-B58-DP-CAT200",
   "type": "Downpipe",
-  "tags": ["platform:bmw-b58", "type:downpipes", "chassis:f22", "chassis:f23", "chassis:f30", "chassis:f31", "chassis:f32", "chassis:f33", "chassis:f36", "road-legal-note"],
+  "tags": [
+    "platform:bmw-b58",
+    "type:downpipes",
+    "chassis:f22",
+    "chassis:f23",
+    "chassis:f30",
+    "chassis:f31",
+    "chassis:f32",
+    "chassis:f33",
+    "chassis:f36",
+    "road-legal-note"
+  ],
   "platform": "BMW B58 · F-series",
   "subtitle": "A full 4.5″ stainless downpipe with a high-flow cat still in the system. For F-series M240i, 340i and 440i.",
   "description_html": "<p>After the turbo, the factory B58 downpipe is the main restriction. This one replaces it with a 4.5″ SS304 stainless pipe and a 200-cell catalyst. That means less backpressure after the turbo, quicker spool and a catalyst still in the exhaust.</p><ul><li><strong>4.5″ diameter</strong> from the turbo outlet back, for as much flow as the B58 can use.</li><li><strong>200-cell high-flow catalyst</strong>, far less restrictive than the factory unit.</li><li><strong>SS304 stainless steel</strong> throughout, built to handle heat cycles and all weather.</li><li><strong>Direct replacement</strong> for the factory downpipe on gen 1 B58 F-series cars, RWD and xDrive.</li><li><strong>1-year warranty</strong> on the pipe and the catalyst.</li></ul><p>Best paired with a tune. It’s the first step for most B58 builds.</p>",
@@ -48,5 +59,15 @@
     "A: 12 months against manufacturing defects in the pipe and catalyst. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
   ],
   "seo_title": "B58 4.5″ Catted Downpipe, 200-Cell | M240i 340i 440i | NEXG",
-  "seo_description": "4.5″ SS304 downpipe with a 200-cell catalyst for gen 1 B58 F-series M240i, 340i and 440i, RWD and xDrive. 1-year warranty, fitment checked, tracked delivery."
+  "seo_description": "4.5″ SS304 downpipe with a 200-cell catalyst for gen 1 B58 F-series M240i, 340i and 440i, RWD and xDrive. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "fymoto-catted.webp",
+      "B58 catted downpipe, supplier photo"
+    ],
+    [
+      "b58-catted.webp",
+      "B58 catted downpipe"
+    ]
+  ]
 }
