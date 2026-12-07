@@ -5,7 +5,7 @@
 <main class="parts-directory" id="main">
   <a href="{{ routes.root_url }}?view=catalogue">← All products</a>
   {%- assign brand_logo = collection.handle | split: '-' | first | replace: 'vw', 'volkswagen' -%}
-  {%- assign brand_logos = 'bmw,volkswagen,audi,honda,nissan,ford,toyota' | split: ',' -%}
+  {%- assign brand_logos = 'bmw,volkswagen,audi,mercedes,honda,nissan,ford,toyota' | split: ',' -%}
   <h1 class="brand-title">{% if brand_logos contains brand_logo %}<img src="{{ 'brand-' | append: brand_logo | append: '.svg' | asset_url }}" alt="" width="56" height="56">{% endif %}{{ collection.title | escape }}</h1>
   {%- if collection.description != blank -%}<div class="collection-intro">{{ collection.description }}</div>{%- endif -%}
 

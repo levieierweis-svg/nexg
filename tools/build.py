@@ -171,7 +171,7 @@ def asset_version():
 
 def brand_logo(handle):
     brand = handle.split("-")[0].replace("vw", "volkswagen")
-    if brand not in ("bmw", "volkswagen", "audi", "honda", "nissan", "ford", "toyota"):
+    if brand not in ("bmw", "volkswagen", "audi", "mercedes", "honda", "nissan", "ford", "toyota"):
         return ""
     return f'<img src="assets/brand-{brand}.svg" alt="" width="56" height="56">'
 
