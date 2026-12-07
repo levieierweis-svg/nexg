@@ -57,7 +57,8 @@ if (viewer) {
   });
 
   let current;
-  const orbit = window.createCarOrbit(viewer,id=>{
+  // Viewers marked .stills show one photo per view; the others use the pre-rendered turntable.
+  const orbit = viewer.classList.contains('stills') ? {goTo() {}} : window.createCarOrbit(viewer,id=>{
     history.replaceState(null,'','#'+id);
     showScene(0,true);
   });

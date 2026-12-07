@@ -59,7 +59,7 @@ PAGES = {
     "catted": ("catted", "B58 4.5″ catted downpipe"),
     "catless": ("catless", "B58 4.5″ catless downpipe"),
 }
-ORBIT_PAGES = {"build", "golf-build", "bmw", "vw"}
+ORBIT_PAGES = {"golf-build", "vw"}  # the BMW viewer uses still photos
 
 # ---------------------------------------------------------------- liquid → static
 

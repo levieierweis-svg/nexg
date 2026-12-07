@@ -91,11 +91,13 @@ You can also skip the JSON and fill everything in directly in Shopify admin. The
 
 ## 3. Build viewer (3D car explorer)
 
-The BMW and Golf explorers use pre-rendered turntables in `assets/turn-<car>-1600-NNN.webp` (desktop) and `-960-NNN.webp` (phones). There are 120 frames per car, one every 3°. `assets/turn-<car>.json` holds where each hotspot sits in every frame, so the hotspots follow the car as it turns.
+The BMW explorer uses three still photos (front, side, rear) in `assets/build-bmw-<view>-960/1920/3840.webp`. The hotspots are the `build-pin` links in `snippets/build-viewer.liquid`, positioned by `left`/`top` percentages of the photo. To change the car, replace the photos (2:1, same three angles) and adjust those percentages.
 
-To re-render (e.g. after changing hotspot positions in `snippets/build-viewer.liquid`):
+The Golf explorer uses a pre-rendered turntable in `assets/turn-golf-1600-NNN.webp` (desktop) and `-960-NNN.webp` (phones). There are 120 frames, one every 3°. `assets/turn-golf.json` holds where each hotspot sits in every frame, so the hotspots follow the car as it turns.
+
+To re-render the Golf (e.g. after changing hotspot positions in `snippets/golf-build-viewer.liquid`):
 
 ```
-python3 tools/capture/server.py      # then open http://localhost:8766/tools/capture/capture.html?car=bmw
+python3 tools/capture/server.py      # then open http://localhost:8766/tools/capture/capture.html?car=golf
 ```
 In the browser console, run `await captureCar()` for frames and hotspots, or `await captureCar({images:false})` for hotspots only. It needs an internet connection, because it loads the Sketchfab model.
