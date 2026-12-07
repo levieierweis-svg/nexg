@@ -964,3 +964,5 @@ footer { padding:var(--space-7) var(--gutter) var(--space-6) }
 .pick:hover img { opacity:1 }
 .brand-title { display:flex; align-items:center; gap:.3em }
 .brand-title img { flex:none; width:.78em; height:.78em; object-fit:contain }
+header .nav-drop a:has(img) { display:flex; align-items:center; gap:var(--space-3) }
+header .nav-drop img { flex:none; width:20px; height:20px; object-fit:contain }
