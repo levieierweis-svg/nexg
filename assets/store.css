@@ -1045,3 +1045,8 @@ header .nav-drop svg { flex:none; fill:none; stroke:#d6d9d4; stroke-width:2.6; s
 header .nav-drop a.nav-all { justify-content:center; text-align:center; color:#fff; font-weight:700 }
 header .nav-drop a.nav-all::after { content:""; position:absolute; left:var(--space-3); right:var(--space-3); bottom:calc(var(--space-1) * -1); height:1px; background:#ffffff1f }
 header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
+
+/* Logo: the NEXG wordmark image replaces the text wordmark in the header. */
+.wordmark img { display:block; width:auto; height:30px }
+@media (max-width:700px) { .wordmark img { height:22px } }
+@media (max-width:380px) { .wordmark img { height:18px } }
