@@ -221,8 +221,7 @@ def product_page(p):
     for line in p["fitment"]:
         cols = [c.strip() for c in line.split("|")] + ["", "", "", ""]
         rows.append(f'<tr><th scope="row">{e(cols[0])}</th><td data-label="Model">{e(cols[1])}</td><td data-label="Build years">{e(cols[2])}</td><td data-label="Notes">{e(cols[3])}</td></tr>')
-    ack = ('<label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> '
-           'I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>') if offroad else ""
+    ack = ""
     specs = "".join(f"<dt>{e(l.split(':', 1)[0].strip())}</dt><dd>{e(l.split(':', 1)[1].strip())}</dd>" for l in p["specs"])
     notes = "".join(f"<li>{e(n)}</li>" for n in p["install_notes"])
     faq, open_ = "", False
@@ -244,7 +243,7 @@ def product_page(p):
 <div class="pdp-details">
 <section class="pdp-desc"><h2>Overview</h2>{static_links(p["description_html"])}</section>
 <section class="pdp-fitment" id="fitment"><h2>Fitment</h2><div class="table-scroll"><table><thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details in the cart. <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
+<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details at checkout. <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
 <section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
 <section class="pdp-install"><h2>Install notes</h2><ul>{notes}</ul></section>
 <section class="pdp-faq"><h2>FAQ</h2>{faq}</section>
@@ -264,12 +263,18 @@ def collection_page(c, products):
 
 def cart_page():
     trust = convert(read("snippets/trust-strip.liquid"))
-    fields = re.sub(r' value="\{\{[^"]*\}\}"', "", read("snippets/fitment-fields.liquid"))
     body = ('<main id="main" class="cart-page"><h1>Cart</h1><p>This is a static preview. On the live store, the parts in your cart are listed here.</p>'
-            '<form class="cart-form" data-cart-preview="Details look complete. On the live store this goes to secure checkout.">' + convert(fields) +
-            '<div class="cart-actions"><button type="submit" name="checkout">Checkout</button><a class="primary secondary" href="catalogue.html">Browse parts</a></div></form>'
+            '<div class="cart-actions"><a class="primary" href="checkout.html">Checkout</a><a class="primary secondary" href="catalogue.html">Browse parts</a></div>'
             + trust + '</main>')
     return shell("Cart", body)
+
+
+def checkout_page():
+    fields = re.sub(r' value="\{\{[^"]*\}\}"', "", read("snippets/fitment-fields.liquid"))
+    body = ('<main id="main" class="cart-page"><h1>Checkout</h1>'
+            '<form class="cart-form" data-cart-preview="Details look complete. On the live store this goes to secure payment.">' + convert(fields) +
+            '<div class="cart-actions"><button type="submit" name="checkout">Continue to payment</button><a class="primary secondary" href="cart.html">Back to cart</a></div></form></main>')
+    return shell("Checkout", body)
 
 # ---------------------------------------------------------------- CSV
 
@@ -336,6 +341,7 @@ def main():
         write(f'collection-{c["handle"]}.html', collection_page(c, products))
         built.append(f'collection-{c["handle"]}.html')
     write("cart.html", cart_page())
+    write("checkout.html", checkout_page())
     built.append("cart.html")
     leftovers = [f for f in built if re.search(r"\{\{|\{%", read(f))]
     print(f"Wrote shopify/products.csv ({len(products)} products), NEXG-Shopify.zip and {len(built)} preview pages.")

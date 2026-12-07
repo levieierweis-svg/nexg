@@ -10,7 +10,7 @@
     faq            multi-line    "Q: question" line followed by "A: answer" line
     shipping_note  single line   overrides the theme default shipping line
   Tags that change the page:
-    offroad-only     strong off-road notice, required acknowledgement, hidden from homepage/featured
+    offroad-only     strong off-road notice, hidden from homepage/featured
   See SETUP.md for the full guide.
 {%- endcomment -%}
 {%- liquid
@@ -58,9 +58,6 @@
       {%- endif -%}
 
 
-      {%- if offroad -%}
-        <label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>
-      {%- endif -%}
 
       <button type="submit" name="add"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
     {%- endform -%}
@@ -90,7 +87,7 @@
           </tbody>
         </table></div>
         {%- if m.fitment_note != blank -%}<p class="fit-note">{{ m.fitment_note.value | escape }}</p>{%- endif -%}
-        <p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details in the cart. <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
+        <p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details at checkout. <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
       </section>
     {%- endif -%}
 

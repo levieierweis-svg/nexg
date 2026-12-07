@@ -1,0 +1,17 @@
+<main id="main" class="cart-page">
+  <h1>Checkout</h1>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+    {% render 'fitment-fields' %}
+    <p class="cart-total">Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+    <div class="cart-actions">
+      <button type="submit" name="checkout">Continue to payment</button>
+      <a class="primary secondary" href="{{ routes.cart_url }}">Back to cart</a>
+    </div>
+  </form>
+  {%- else -%}
+  <p>Your cart is empty.</p>
+  <a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a>
+  {%- endif -%}
+</main>
+{% schema %}{"name": "Checkout: your car", "settings": []}{% endschema %}

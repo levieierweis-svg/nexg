@@ -241,6 +241,16 @@ const flyToCart = from => {
   ], {duration: 650, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => { dot.remove(); land(); };
 };
 
+const cartPreview = document.querySelector('form.cart-form[data-cart-preview]');
+if (cartPreview) {
+  cartPreview.addEventListener('submit', event => {
+    event.preventDefault();
+    let note = cartPreview.querySelector('.preview-note');
+    if (!note) { note = document.createElement('p'); note.className = 'preview-note'; note.setAttribute('role', 'status'); cartPreview.append(note); }
+    note.textContent = cartPreview.dataset.cartPreview;
+  });
+}
+
 const buyForm = document.querySelector('form.buy-form');
 if (buyForm && cartLink) {
   const button = buyForm.querySelector('button[type="submit"], button:not([type])');
