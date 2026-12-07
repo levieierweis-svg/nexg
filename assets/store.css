@@ -1050,3 +1050,7 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .home-banner > .hero-video { position:absolute; inset:0; z-index:-2; display:block; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none }
 .home-banner::before { background:linear-gradient(90deg, rgba(8,9,8,.86), rgba(8,9,8,.55) 34%, rgba(8,9,8,.22) 70%, rgba(8,9,8,.3)) }
 @media (max-width:700px) { .home-banner > .hero-video { inset:0 0 auto 0; height:330px } .home-banner::before { background:linear-gradient(0deg, #0e100f 0, #0e100f calc(100% - 330px), rgba(14,16,15,.25) calc(100% - 150px), rgba(14,16,15,.15)) } }
+/* Logo: the NEXG wordmark image replaces the text wordmark in the header. */
+.wordmark img { display:block; width:auto; height:30px }
+@media (max-width:700px) { .wordmark img { height:22px } }
+@media (max-width:380px) { .wordmark img { height:18px } }
