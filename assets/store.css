@@ -556,3 +556,11 @@ footer { background:#0a0b0a; border-top:1px solid var(--line) }
 @media (max-width:640px) { .car-viewer.stills .build-pin { width:34px; height:34px }
  .car-viewer.stills .build-pin::before, .car-viewer.stills .build-pin::after { width:8px; height:8px } }
 @media (prefers-reduced-motion:reduce) { .car-viewer.stills .build-pin::after, .car-viewer.stills .build-panel .build-shot > img { animation:none } }
+
+/* Smooth part outlines on the BMW photos: hovering or tapping a part's shape works like its hotspot. */
+.build-shot path { fill:transparent; stroke:transparent; stroke-width:1.5; stroke-linejoin:round; vector-effect:non-scaling-stroke; transition:fill .18s, stroke .18s }
+.build-shot path.is-lit { fill:rgba(247,101,72,.2); stroke:#fff }
+.car-viewer.stills .build-shot path { pointer-events:auto; cursor:pointer }
+/* Keep the arrows on screen while any part of the car is in view. */
+.car-viewer.stills .view-switch { position:sticky; left:auto; transform:none; width:max-content; margin:-62px auto 14px }
+@media (max-width:640px) { .car-viewer.stills .view-switch { bottom:8px; margin:-48px auto 8px } }

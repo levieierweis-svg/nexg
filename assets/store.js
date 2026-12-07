@@ -129,6 +129,12 @@ if (viewer) {
     function highlight(id) {
       elements.forEach(el => el.classList.toggle('is-lit', Boolean(id) && (el.dataset.match || el.dataset.outline) === id));
     }
+    // On the photo viewers the outlined shape itself is a target for its part.
+    scene.querySelectorAll('.stills path[data-outline]').forEach(shape => {
+      shape.addEventListener('pointerenter', () => highlight(shape.dataset.outline));
+      shape.addEventListener('pointerleave', () => highlight(document.activeElement?.dataset.match));
+      shape.addEventListener('click', () => scene.querySelector('.build-pin[data-match="'+shape.dataset.outline+'"]')?.click());
+    });
     scene.querySelectorAll('[data-match]').forEach(link => {
       link.addEventListener('pointerenter', () => highlight(link.dataset.match));
       link.addEventListener('pointerleave', () => highlight(document.activeElement?.dataset.match));
