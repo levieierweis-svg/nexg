@@ -654,8 +654,6 @@ header nav { margin-left:clamp(12px,2.4vw,40px) }
 header .nav-drop a { font-size:14px; font-weight:400; transition:background-color .12s }
 header .nav-drop a:hover, header .nav-drop a:focus-visible { background:#ffffff1f; color:#fff; font-weight:700 }
 .cart-menu { position:relative }
-.cart-menu .nav-drop { left:auto; right:-14px; min-width:150px }
-.cart-menu:hover .nav-drop, .cart-menu:focus-within .nav-drop { opacity:1; visibility:visible; transform:none }
 
 .home-banner { display:flex; flex-direction:column; justify-content:flex-end; min-height:clamp(560px,48vw,780px) }
 .banner-heading { padding-bottom:clamp(20px,2.4vw,36px) }
