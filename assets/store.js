@@ -647,3 +647,13 @@ if (shots.length) {
     key(img, () => pick(img.parentElement));
   });
 }
+
+/* Banner video: hold on the still frame for visitors who ask for less motion */
+(function () {
+  var v = document.querySelector('.hero-video');
+  if (!v) return;
+  var q = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply() { if (q.matches) { v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  apply();
+  if (q.addEventListener) q.addEventListener('change', apply);
+})();
