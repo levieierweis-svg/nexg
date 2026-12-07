@@ -264,10 +264,11 @@ def product_page(p, products=()):
             faq += f"<p>{e(line[2:].strip())}</p>"
     faq += "</details>" if open_ else ""
     trust = convert(read("snippets/trust-strip.liquid"), {"compact": True}).replace('class="trust-strip"', 'class="trust-strip trust-compact"')
+    gallery_mark = brand_logo((tag_values(p, "brand") or [""])[0].lower().replace("volkswagen", "vw")).replace('<img ', '<img class="card-brand" ').replace('width="56" height="56"', 'width="44" height="44"') if p.get("images") else ""
     recent_img = f'assets/{p["images"][0][0]}' if p.get("images") else ""
     body = f'''<main id="main" class="pdp" data-handle="{e(p["handle"])}" data-recent-title="{e(p["title"])}" data-recent-price="{money(p["price"])}" data-recent-image="{e(recent_img)}">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
-<div class="pdp-gallery">{slots}</div>
+<div class="pdp-gallery">{slots}{gallery_mark}</div>
 <div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>{fits_line(p)}
 <p class="price">{money(p["price"])} AUD</p>{notice}
 <form class="buy-form" data-cart-preview="On the live store this adds the part to your cart.">{ack}<button type="submit" name="add">Add to cart</button></form>
