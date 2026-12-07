@@ -463,3 +463,86 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add('rv'); watch.observe(el); }
   });
 }
+
+// Account window: log in or create an account.
+const accountOpen = document.querySelector('.account-open');
+if (accountOpen) {
+  const isPreview = Boolean(document.querySelector('.cart-link[data-preview]'));
+  const layer = document.createElement('div');
+  layer.className = 'search-layer'; layer.hidden = true;
+  const field = (label, attrs) => '<label>' + label + '<input required ' + attrs + '></label>';
+  layer.innerHTML = '<div class="search-panel account-panel" role="dialog" aria-modal="true" aria-label="Account">'
+    + '<div class="account-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="login">Log in</button><button type="button" role="tab" aria-selected="false" data-tab="create">Create account</button></div>'
+    + '<button type="button" class="search-close" aria-label="Close account">✕</button>'
+    + '<form data-form="login" method="post" action="/account/login"><input type="hidden" name="form_type" value="customer_login"><input type="hidden" name="utf8" value="✓">'
+    + field('Email', 'type="email" name="customer[email]" autocomplete="email"') + field('Password', 'type="password" name="customer[password]" autocomplete="current-password"')
+    + '<button type="submit">Log in</button><p class="account-note" role="status"></p></form>'
+    + '<form data-form="create" method="post" action="/account" hidden><input type="hidden" name="form_type" value="create_customer"><input type="hidden" name="utf8" value="✓">'
+    + field('Name', 'name="customer[first_name]" autocomplete="name"') + field('Email', 'type="email" name="customer[email]" autocomplete="email"') + field('Password', 'type="password" name="customer[password]" minlength="8" autocomplete="new-password"')
+    + '<button type="submit">Create account</button><p class="account-note" role="status"></p></form></div>';
+  document.body.append(layer);
+  const tabs = [...layer.querySelectorAll('[data-tab]')];
+  const show = name => {
+    tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+    layer.querySelectorAll('form').forEach(form => { form.hidden = form.dataset.form !== name; });
+  };
+  tabs.forEach(tab => tab.addEventListener('click', () => { show(tab.dataset.tab); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }));
+  const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); accountOpen.focus(); };
+  accountOpen.addEventListener('click', () => { layer.hidden = false; requestAnimationFrame(() => { layer.classList.add('open'); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }); });
+  layer.addEventListener('click', event => { if (event.target === layer || event.target.closest('.search-close')) close(); });
+  layer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { close(); return; }
+    if (event.key !== 'Tab') return;
+    const stops = [...layer.querySelectorAll('button, input:not([type=hidden])')].filter(el => el.offsetParent);
+    const first = stops[0], last = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  if (isPreview) layer.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.querySelector('.account-note').textContent = 'Accounts open when the store launches.';
+  }));
+}
+
+// Form errors: our own messages under each field instead of the browser's pop-ups.
+const fieldName = field => {
+  const label = field.closest('label');
+  const text = label ? [...label.childNodes].filter(node => node.nodeType === 3).map(node => node.textContent).join(' ') : field.getAttribute('aria-label') || '';
+  return text.replace(/\(optional\)/i, '').trim().toLowerCase() || 'this field';
+};
+const fieldMessage = field => {
+  const state = field.validity, name = fieldName(field);
+  if (state.valueMissing) return field.tagName === 'SELECT' ? 'Choose your ' + name : 'Enter your ' + name;
+  if (state.typeMismatch && field.type === 'email') return field.value.includes('@') ? 'That email looks incomplete. Try name@example.com' : 'An email needs an @ sign, like name@example.com';
+  if (state.tooShort) return 'Use at least ' + field.minLength + ' characters';
+  if (state.rangeUnderflow) return 'This can’t be lower than ' + field.min;
+  if (state.rangeOverflow) return 'This can’t be higher than ' + field.max;
+  return 'Check this and try again';
+};
+const clearFieldError = field => {
+  field.removeAttribute('aria-invalid');
+  const id = field.getAttribute('aria-describedby');
+  if (id && id.startsWith('field-error-')) { document.getElementById(id)?.remove(); field.removeAttribute('aria-describedby'); }
+};
+let fieldErrorCount = 0;
+const showFieldError = field => {
+  clearFieldError(field);
+  const note = document.createElement('span');
+  note.className = 'field-error'; note.id = 'field-error-' + (++fieldErrorCount); note.setAttribute('role', 'alert');
+  note.textContent = fieldMessage(field);
+  field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', note.id);
+  field.after(note);
+};
+document.querySelectorAll('form').forEach(form => { form.noValidate = true; });
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  const fields = [...form.elements].filter(field => field.willValidate);
+  fields.forEach(clearFieldError);
+  const bad = fields.filter(field => !field.validity.valid);
+  if (!bad.length) return;
+  event.preventDefault(); event.stopPropagation();
+  bad.forEach(showFieldError);
+  bad[0].focus();
+}, true);
+document.addEventListener('input', event => { if (event.target.getAttribute?.('aria-invalid')) clearFieldError(event.target); });

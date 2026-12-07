@@ -593,16 +593,16 @@ button:disabled, button:disabled:hover { background:#3a3d3a; color:#9a9d97 }
 .cart-form .fitment-check { margin:22px 0 }
 
 /* Header: hover dropdowns and the basket. */
-header nav .nav-menu { position:relative }
-header nav .nav-top, header nav .nav-top:hover { display:inline-flex; align-items:center; gap:7px; padding:6px 0; border:0; background:none; color:#d9dad3; font:inherit; font-size:14px; cursor:pointer }
-header nav .nav-top:hover, .nav-menu:hover .nav-top, .nav-menu.open .nav-top { color:#fff }
+header .nav-menu { position:relative }
+header .nav-top, header .nav-top:hover { display:inline-flex; align-items:center; gap:7px; padding:6px 0; border:0; background:none; color:#d9dad3; font:inherit; font-size:14px; cursor:pointer }
+header .nav-top:hover, .nav-menu:hover .nav-top, .nav-menu.open .nav-top { color:#fff }
 .nav-top::after { content:""; width:6px; height:6px; margin-top:-3px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .2s }
 .nav-menu:hover .nav-top::after, .nav-menu.open .nav-top::after { transform:rotate(225deg); margin-top:3px }
 .nav-drop { position:absolute; top:100%; left:-18px; z-index:40; display:grid; min-width:190px; padding:8px; background:#141715; border:1px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .16s, transform .16s, visibility .16s }
 .nav-drop::before { content:""; position:absolute; inset:-14px 0 auto; height:14px }
 .nav-menu:hover .nav-drop, .nav-menu:focus-within .nav-drop, .nav-menu.open .nav-drop { opacity:1; visibility:visible; transform:none }
-header nav .nav-drop a { padding:9px 12px; white-space:nowrap }
-header nav .nav-drop a:hover { background:#ffffff14 }
+header .nav-drop a { padding:9px 12px; white-space:nowrap }
+header .nav-drop a:hover { background:#ffffff14 }
 .cart-link { position:relative; padding:4px }
 .basket { display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s }
 .cart-link:hover .basket { transform:translateY(-1px) }
@@ -619,7 +619,6 @@ header nav .nav-drop a:hover { background:#ffffff14 }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 @media (max-width:700px) {
   header nav { overflow:visible; justify-content:flex-start; gap:26px }
-  header nav .cart-link { margin-left:auto; margin-right:8px }
 }
 
 /* Use the full page width so content lines up with the header instead of floating in the middle. */
@@ -648,10 +647,10 @@ a, a:hover, a:focus { text-decoration:none !important }
 .fit-note a:hover, .policy a:hover, .info a:hover, article a:hover, .finder-note a:hover, .pdp-desc a:hover, .footer-grid a:hover, .trust-strip a:hover { color:#b9bdb6 }
 
 header { justify-content:flex-start }
-.header-contact { margin-left:clamp(10px,2vw,30px); font-size:14px; color:#d9dad3 }
-header nav { margin-left:auto }
-header nav .nav-drop a { font-weight:400; transition:background-color .12s }
-header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:#ffffff1f; color:#fff; font-weight:700 }
+header nav { margin-left:clamp(12px,2.4vw,40px) }
+.header-tools { display:flex; align-items:center; gap:clamp(10px,1.6vw,22px); margin-left:auto; color:#d9dad3 }
+header .nav-drop a { font-size:14px; font-weight:400; transition:background-color .12s }
+header .nav-drop a:hover, header .nav-drop a:focus-visible { background:#ffffff1f; color:#fff; font-weight:700 }
 .cart-menu { position:relative }
 .cart-menu .nav-drop { left:auto; right:-14px; min-width:150px }
 .cart-menu:hover .nav-drop, .cart-menu:focus-within .nav-drop { opacity:1; visibility:visible; transform:none }
@@ -709,8 +708,7 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
   .hero-featured { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (max-width:700px) {
-  .header-contact { margin-left:auto }
-  header nav { margin-left:0 }
+  header nav { order:3; margin-left:0 }
   .home-banner { min-height:0; padding-top:200px }
   .tiles-cars { grid-template-columns:1fr }
   .tiles-cats { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -720,7 +718,6 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
 }
 .home-banner { align-items:stretch }
 @media (max-width:700px) {
-  header nav .cart-menu { margin-left:auto; margin-right:8px }
   .hero-card strong { font-size:16px }
   .home-banner .hero-card img { width:46px; height:46px }
 }
@@ -740,9 +737,9 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
 .rv.in { opacity:1; transform:none }
 .rv[hidden] { display:none }
 
-.search-open { display:grid; place-items:center; padding:4px; background:none; border:0; color:inherit; cursor:pointer; transition:transform .15s, color .15s }
-.search-open:hover { color:#fff; transform:translateY(-1px) }
-.search-open svg, .search-field svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+.search-open, .tool-link { display:grid; place-items:center; padding:4px; background:none; border:0; color:inherit; cursor:pointer; transition:transform .15s, color .15s }
+.search-open:hover, .tool-link:hover { color:#fff; transform:translateY(-1px) }
+.search-open svg, .tool-link svg, .search-field svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
 .search-layer { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:20px; background:rgba(6,7,6,0); backdrop-filter:blur(0); -webkit-backdrop-filter:blur(0); transition:background-color .22s, backdrop-filter .22s, -webkit-backdrop-filter .22s }
 .search-layer[hidden] { display:none }
 .search-layer.open { background:rgba(6,7,6,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
@@ -837,10 +834,7 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
 .pick { position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:var(--card-pad); background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12); border-radius:14px; color:#fff; transition:background-color .2s, border-color .2s, transform .2s }
 .pick:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3); transform:translateY(-3px) }
 .pick strong { font:700 clamp(22px,1.9vw,30px)/1 'Barlow Condensed',sans-serif }
-.pick span { opacity:.45; transition:opacity .2s, transform .2s }
-.pick:hover span { opacity:1; transform:translateX(4px) }
 .picks-cats .pick { flex-direction:column; align-items:flex-start; gap:clamp(22px,3vw,46px) }
-.picks-cats .pick span { position:absolute; right:18px; bottom:20px }
 .pick svg { fill:none; stroke:#d6d9d4; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
 @media (max-width:1000px) { .picks-cats { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 @media (max-width:640px) { .picks-cars, .picks-cats { grid-template-columns:repeat(2,minmax(0,1fr)) } }
@@ -878,7 +872,7 @@ button, summary, select, .pick, .listing-card, .search-row { cursor:pointer }
 h1, h2, h3 { text-wrap:balance }
 .price, .listing-heading strong, .hero-card small, .search-row span { font-variant-numeric:tabular-nums }
 @media (max-width:700px) {
-  .header-contact, header .nav-top, .search-open, .cart-link { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center }
+  .tool-link, header .nav-top, .search-open, .cart-link { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center }
   .footer-grid nav a, .foot-group summary { min-height:44px; display:flex; align-items:center; padding-block:0 }
   .foot-group a { min-height:44px }
   .parts-directory > a:first-child { display:inline-flex; align-items:center; min-height:44px }
@@ -890,7 +884,7 @@ h1, h2, h3 { text-wrap:balance }
 }
 @media (prefers-reduced-motion:reduce) {
   .rv { opacity:1; transform:none; transition:none }
-  .search-layer, .search-panel, .contact-fields, .contact-done, .pick, .pick span, .filter-drop, .search-open, .contact-fields button { transition:none !important }
+  .search-layer, .search-panel, .contact-fields, .contact-done, .pick, .filter-drop, .search-open, .contact-fields button { transition:none !important }
   .contact-card.is-sent .contact-done circle, .contact-card.is-sent .contact-done path { animation:none; stroke-dashoffset:0 }
   .cart-link.bump .basket, .cart-link.bump .cart-count, .fly-dot { animation:none !important }
 }
@@ -920,3 +914,33 @@ footer { padding:var(--space-7) var(--gutter) var(--space-6) }
   .products-bar .products-count { margin-left:0 }
   .products-bar .products-sort { margin-left:auto }
 }
+
+/* ---- Header tools, account window and form errors ---- */
+.tool-link { background:none; border:0; color:inherit; padding:4px; cursor:pointer; transition:transform .15s, color .15s }
+.tool-link svg { stroke-linejoin:round }
+.account-panel { width:min(440px,100%); padding:var(--space-5) }
+.account-tabs { display:flex; gap:var(--space-1); margin:0 44px var(--space-5) 0; padding:4px; background:rgba(0,0,0,.3); border-radius:11px }
+.account-tabs button { flex:1; padding:10px 12px; background:none; border:0; border-radius:8px; color:#cfd2cb; font:inherit; font-weight:600; cursor:pointer; transition:background-color .15s, color .15s }
+.account-tabs button[aria-selected="true"] { background:rgba(255,255,255,.14); color:#fff }
+.account-panel .search-close { position:absolute; top:var(--space-5); right:var(--space-5); padding:9px 11px }
+.account-panel form { display:grid; gap:var(--space-4) }
+.account-panel form[hidden] { display:none }
+.account-panel label { display:grid; gap:6px; font-size:14px; color:#cfd2cb }
+.account-panel input { width:100%; padding:12px 14px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.16); border-radius:9px; color:#fff; font:inherit; transition:border-color .15s, background-color .15s }
+.account-panel input:focus-visible { outline:2px solid #f2f2ee; outline-offset:2px }
+.account-panel form button { margin-top:var(--space-1); padding:13px 34px; background:#f2f2ee; border:0; border-radius:9px; color:#0e100f; font-weight:700; cursor:pointer; transition:transform .15s, box-shadow .15s }
+.account-panel form button:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(242,242,238,.2) }
+.account-note { margin:0; color:#cfd2cb; font-size:14px }
+.account-note:empty { display:none }
+[aria-invalid="true"]:is(input, select, textarea) { border-color:#ff9c94; background-color:rgba(255,120,110,.07) }
+.field-error { display:flex; align-items:center; gap:8px; color:#ffb1aa; font-size:13px; font-weight:500; line-height:1.35; animation:field-error-in .22s ease-out }
+.field-error::before { content:"!"; flex:none; display:grid; place-items:center; width:16px; height:16px; border-radius:50%; background:#ff9c94; color:#0e100f; font-size:11px; font-weight:700 }
+@keyframes field-error-in { from { opacity:0; transform:translateY(-4px) } }
+@media (max-width:700px) { .account-panel input { font-size:16px } }
+@media (prefers-reduced-motion:reduce) { .field-error { animation:none } }
+.errors { color:#ffb1aa; font-size:14px }
+.errors ul { margin:0; padding:0; list-style:none }
+.account-tabs button { text-align:center; white-space:nowrap }
+@media (max-width:700px) { .header-tools { gap:2px } }
+@media (max-width:480px) { .wordmark small { display:none } .account-tabs button { padding-inline:6px; font-size:14px } }
+.account-panel { max-height:calc(100dvh - 40px); overflow:auto }
