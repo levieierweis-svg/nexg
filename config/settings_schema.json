@@ -10,7 +10,7 @@
       {"type":"text","id":"contact_phone","label":"Contact phone (optional)"},
       {"type":"text","id":"business_address","label":"Business address for warranty claims","info":"Required in warranty documents under the Australian Consumer Law. A PO box is OK."},
       {"type":"text","id":"governing_state","label":"State whose laws apply to the Terms","default":"Victoria"},
-      {"type":"text","id":"shipping_note","label":"Default shipping line on product pages","default":"Ships from our overseas warehouse, tracked, usually 7–10 business days."},
+      {"type":"text","id":"shipping_note","label":"Default shipping line on product pages","default":"8–10 business day tracked shipping."},
       {"type":"text","id":"warranty_title","label":"Warranty badge title","default":"1-year warranty"},
       {"type":"text","id":"warranty_detail","label":"Warranty badge detail","default":"Against manufacturing defects"}
     ]

@@ -1,16 +1,13 @@
 {%- comment -%}
-  Required fitment details, saved on the order as line item properties.
-  chassis_list / model_list: arrays used as typing suggestions (optional).
+  Required fitment details, asked once in the cart and saved on the order as cart attributes.
 {%- endcomment -%}
 <fieldset class="fitment-check">
   <legend>Your car</legend>
   <p class="fit-promise"><strong>We confirm fitment before every order ships.</strong> Your build date is on the sticker in the driver’s door jamb.</p>
   <div class="fit-grid">
-    <label>Model<input name="properties[Model]" required autocomplete="off" list="fit-models" placeholder="e.g. 340i" maxlength="40"></label>
-    <label>Chassis code<input name="properties[Chassis code]" required autocomplete="off" list="fit-chassis" placeholder="e.g. F30" maxlength="10"></label>
-    <label>Build date<input type="month" name="properties[Build date]" required placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></label>
-    <label>VIN <small>optional</small><input name="properties[VIN]" autocomplete="off" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{7}|[A-HJ-NPR-Za-hj-npr-z0-9]{17}" title="Last 7 or all 17 characters of your VIN" placeholder="Last 7 or full 17"></label>
+    <label>Model<input name="attributes[Model]" value="{{ cart.attributes['Model'] | escape }}" required autocomplete="off" placeholder="e.g. 340i" maxlength="40"></label>
+    <label>Chassis code<input name="attributes[Chassis code]" value="{{ cart.attributes['Chassis code'] | escape }}" required autocomplete="off" placeholder="e.g. F30" maxlength="10"></label>
+    <label>Build date<input type="month" name="attributes[Build date]" value="{{ cart.attributes['Build date'] | escape }}" required placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></label>
+    <label>VIN <small>optional</small><input name="attributes[VIN]" value="{{ cart.attributes['VIN'] | escape }}" autocomplete="off" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{7}|[A-HJ-NPR-Za-hj-npr-z0-9]{17}" title="Last 7 or all 17 characters of your VIN" placeholder="Last 7 or full 17"></label>
   </div>
-  <datalist id="fit-models">{% for item in model_list %}<option value="{{ item | escape }}">{% endfor %}</datalist>
-  <datalist id="fit-chassis">{% for item in chassis_list %}<option value="{{ item | escape }}">{% endfor %}</datalist>
 </fieldset>

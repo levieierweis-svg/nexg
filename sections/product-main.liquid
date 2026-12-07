@@ -11,7 +11,6 @@
     shipping_note  single line   overrides the theme default shipping line
   Tags that change the page:
     offroad-only     strong off-road notice, required acknowledgement, hidden from homepage/featured
-    road-legal-note  softer "check your state's rules" note
   See SETUP.md for the full guide.
 {%- endcomment -%}
 {%- liquid
@@ -21,31 +20,9 @@
   if product.tags contains 'offroad-only'
     assign offroad = true
   endif
-  assign road_note = false
-  if product.tags contains 'road-legal-note'
-    assign road_note = true
-  endif
   assign shipping_note = m.shipping_note.value | default: settings.shipping_note
 
   assign fitment_lines = m.fitment.value | newline_to_br | split: '<br />'
-  assign chassis_list = ''
-  assign model_list = ''
-  for line in fitment_lines
-    assign cols = line | split: '|'
-    assign codes = cols[0] | split: '/'
-    for c in codes
-      assign code = c | strip
-      if code != blank
-        assign chassis_list = chassis_list | append: code | append: ','
-      endif
-    endfor
-    assign model = cols[1] | split: '(' | first | strip
-    if model != blank
-      assign model_list = model_list | append: model | append: ','
-    endif
-  endfor
-  assign chassis_list = chassis_list | split: ',' | uniq
-  assign model_list = model_list | split: ',' | uniq
 -%}
 <main id="main" class="pdp">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a>{% else %}<a href="{{ routes.root_url }}?view=catalogue">Catalogue</a>{% endif %}</nav>
@@ -71,7 +48,7 @@
     {%- if m.subtitle != blank -%}<p class="pdp-sub">{{ m.subtitle.value | escape }}</p>{%- endif -%}
     <p class="price">{{ current_variant.price | money_with_currency }}</p>
 
-    {% render 'legal-notice', offroad: offroad, road_note: road_note %}
+    {% render 'legal-notice', offroad: offroad %}
 
     {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}
       {%- if product.has_only_default_variant -%}
@@ -80,7 +57,6 @@
         <label>Option<select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == current_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>{%- endfor -%}</select></label>
       {%- endif -%}
 
-      {% render 'fitment-fields', chassis_list: chassis_list, model_list: model_list %}
 
       {%- if offroad -%}
         <label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>
@@ -114,7 +90,7 @@
           </tbody>
         </table></div>
         {%- if m.fitment_note != blank -%}<p class="fit-note">{{ m.fitment_note.value | escape }}</p>{%- endif -%}
-        <p class="fit-note">Not sure? Enter your details when you order. <strong>We confirm fitment before every order ships.</strong> <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
+        <p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details in the cart. <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
       </section>
     {%- endif -%}
 

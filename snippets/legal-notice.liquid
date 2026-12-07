@@ -1,11 +1,7 @@
-{%- comment -%} offroad: true for products tagged offroad-only. road_note: true for products tagged road-legal-note. {%- endcomment -%}
+{%- comment -%} offroad: true for products tagged offroad-only. {%- endcomment -%}
 {%- if offroad -%}
 <div class="notice notice-offroad" role="note">
   <strong>Off-road and competition use only</strong>
   <p>For off-road and competition use only. Not for use on road-registered vehicles. Removing or modifying emissions equipment on a road vehicle may be illegal in your state.</p>
-</div>
-{%- elsif road_note -%}
-<div class="notice notice-road" role="note">
-  <p><strong>Road use:</strong> whether this part is road legal depends on your state’s rules, and it may need an engineering sign-off. Check with your state transport authority or a licensed vehicle engineer before fitting it to a registered car. <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
 </div>
 {%- endif -%}

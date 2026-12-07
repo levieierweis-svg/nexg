@@ -26,7 +26,7 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-DEFAULT_SHIPPING = "Ships from our overseas warehouse, tracked, usually 7–10 business days."
+DEFAULT_SHIPPING = "8–10 business day tracked shipping."
 SITE_DESC = ("Downpipes, intakes, charge pipes and cooling for BMW B58/B48 and VW Golf GTI and R. "
              "Fitment checked before every order ships, delivered across Australia.")
 
@@ -214,26 +214,14 @@ def product_card(p):
 def product_page(p):
     e = html.escape
     offroad = "offroad-only" in p["tags"]
-    road = "road-legal-note" in p["tags"]
-    notice = convert(read("snippets/legal-notice.liquid"), {"offroad": offroad, "road_note": road})
+    notice = convert(read("snippets/legal-notice.liquid"), {"offroad": offroad})
     slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (
         "Main photo: full pipe, side view", "Close-up: flange and catalyst / pipe end",
         "Close-up: welds and sensor bungs", "Fitted to car, from underneath"))
-    chassis, models = [], []
     rows = []
     for line in p["fitment"]:
         cols = [c.strip() for c in line.split("|")] + ["", "", "", ""]
-        for code in cols[0].split("/"):
-            if code.strip() and code.strip() not in chassis:
-                chassis.append(code.strip())
-        model = cols[1].split("(")[0].strip()
-        if model and model not in models:
-            models.append(model)
         rows.append(f'<tr><th scope="row">{e(cols[0])}</th><td data-label="Model">{e(cols[1])}</td><td data-label="Build years">{e(cols[2])}</td><td data-label="Notes">{e(cols[3])}</td></tr>')
-    fields = read("snippets/fitment-fields.liquid")
-    fields = re.sub(r"\{%\s*for item in model_list\s*%\}.*?\{%\s*endfor\s*%\}", "".join(f'<option value="{e(m)}">' for m in models), fields, flags=re.S)
-    fields = re.sub(r"\{%\s*for item in chassis_list\s*%\}.*?\{%\s*endfor\s*%\}", "".join(f'<option value="{e(c)}">' for c in chassis), fields, flags=re.S)
-    fields = convert(fields)
     ack = ('<label class="ack"><input type="checkbox" name="properties[Off-road use acknowledged]" value="Yes" required> '
            'I understand this part is for off-road and competition use only and is not for a road-registered vehicle.</label>') if offroad else ""
     specs = "".join(f"<dt>{e(l.split(':', 1)[0].strip())}</dt><dd>{e(l.split(':', 1)[1].strip())}</dd>" for l in p["specs"])
@@ -247,18 +235,17 @@ def product_page(p):
             faq += f"<p>{e(line[2:].strip())}</p>"
     faq += "</details>" if open_ else ""
     trust = convert(read("snippets/trust-strip.liquid"), {"compact": True}).replace('class="trust-strip"', 'class="trust-strip trust-compact"')
-    placeholder_flag = ' <small class="badge-offroad">[PRICE TBC]</small>' if p.get("price_is_placeholder") else ""
     body = f'''<main id="main" class="pdp">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
 <div class="pdp-gallery">{slots}</div>
 <div class="pdp-buy"><p class="eyebrow">{e(p.get("platform", ""))}</p><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>
-<p class="price">{money(p["price"])} AUD{placeholder_flag}</p>{notice}
-<form class="buy-form" data-cart-preview>{fields}{ack}<button type="submit" name="add">Add to cart</button></form>
+<p class="price">{money(p["price"])} AUD</p>{notice}
+<form class="buy-form" data-cart-preview="On the live store this adds the part to your cart.">{ack}<button type="submit" name="add">Add to cart</button></form>
 <p class="ship-note">{e(p.get("shipping_note", DEFAULT_SHIPPING))}</p>{trust}</div>
 <div class="pdp-details">
 <section class="pdp-desc"><h2>Overview</h2>{static_links(p["description_html"])}</section>
 <section class="pdp-fitment" id="fitment"><h2>Fitment</h2><div class="table-scroll"><table><thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note">Not sure? Enter your details when you order. <strong>We confirm fitment before every order ships.</strong> <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
+<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details in the cart. <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
 <section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
 <section class="pdp-install"><h2>Install notes</h2><ul>{notes}</ul></section>
 <section class="pdp-faq"><h2>FAQ</h2>{faq}</section>
@@ -278,9 +265,11 @@ def collection_page(c, products):
 
 def cart_page():
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = ('<main id="main" class="cart-page"><h1>Cart</h1><p>This is a static preview. On the live Shopify store, this page lists the parts in your cart, '
-            'with the fitment details you entered, and the Checkout button goes to Shopify’s secure checkout.</p>'
-            '<p><a class="primary" href="catalogue.html">Browse parts</a></p>' + trust + '</main>')
+    fields = re.sub(r' value="\{\{[^"]*\}\}"', "", read("snippets/fitment-fields.liquid"))
+    body = ('<main id="main" class="cart-page"><h1>Cart</h1><p>This is a static preview. On the live store, the parts in your cart are listed here.</p>'
+            '<form class="cart-form" data-cart-preview="Details look complete. On the live store this goes to secure checkout.">' + convert(fields) +
+            '<div class="cart-actions"><button type="submit" name="checkout">Checkout</button><a class="primary secondary" href="catalogue.html">Browse parts</a></div></form>'
+            + trust + '</main>')
     return shell("Cart", body)
 
 # ---------------------------------------------------------------- CSV

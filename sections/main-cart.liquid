@@ -26,11 +26,12 @@
       </li>
       {%- endfor -%}
     </ul>
+    {% render 'fitment-fields' %}
     <p class="cart-total">Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong></p>
-    <p class="cart-small">Shipping calculated at checkout. We confirm fitment before every order ships and contact you if anything doesn’t match.</p>
+    <p class="cart-small">Shipping calculated at checkout.</p>
     <div class="cart-actions">
       <button type="submit" name="checkout">Checkout</button>
-      <button type="submit" name="update" class="secondary">Update cart</button>
+      <button type="submit" name="update" class="secondary" formnovalidate>Update cart</button>
     </div>
   </form>
   {%- else -%}

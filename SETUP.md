@@ -58,7 +58,7 @@ Settings → Policies: paste the text from the Shipping, Returns & Warranty, Ter
 Customize → Home page → NEXG homepage → **Featured products**. Products tagged `offroad-only` are never shown there, even if you select them.
 
 ### h) Leave "Buy it now" buttons off
-The product page doesn't show dynamic checkout buttons on purpose, because they would skip the required fitment fields.
+The product page doesn't show dynamic checkout buttons on purpose, because they would skip the cart, where the required fitment fields are.
 
 ---
 
@@ -70,7 +70,6 @@ The product page doesn't show dynamic checkout buttons on purpose, because they 
    - `title`, `price`, `sku`, `type`
    - `tags`: one `platform:` tag and one `type:` tag from the tables above, plus:
      - `offroad-only`: adds the off-road notice and required acknowledgement, and keeps the product off the homepage and featured sections
-     - `road-legal-note`: adds the softer "road legality depends on your state" note
    - `platform`, `subtitle`, `description_html`
    - `specs`: one `"Label: value"` per line
    - `fitment`: one `"Chassis | Model | Build years | Notes"` per line. Chassis codes split by `/` feed the typing suggestions on the fitment form.
@@ -83,7 +82,7 @@ The product page doesn't show dynamic checkout buttons on purpose, because they 
 You can also skip the JSON and fill everything in directly in Shopify admin. The metafield boxes appear at the bottom of each product, and the page layout is the same.
 
 ## What the customer sees on every product page
-- Price, legal notice (based on tags), a **required fitment check** (model, chassis code, build date, optional VIN) with "We confirm fitment before every order ships."
+- Price, the off-road notice (for `offroad-only` products) and Add to cart. The **required fitment check** (model, chassis code, build date, optional VIN) is asked once in the cart and saved on the order as cart attributes.
 - The fitment details are saved on the order as line-item properties, so you see them in the order in Shopify admin.
 - Overview, fitment table, specs, install notes, FAQ, shipping line and trust badges.
 

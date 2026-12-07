@@ -191,7 +191,7 @@ if (cartPreview) {
     event.preventDefault();
     let note = cartPreview.querySelector('.preview-note');
     if (!note) { note = document.createElement('p'); note.className = 'preview-note'; note.setAttribute('role', 'status'); cartPreview.append(note); }
-    note.textContent = 'Fitment details look complete. On the live store this adds the part to your cart.';
+    note.textContent = cartPreview.dataset.cartPreview;
   });
 }
 
@@ -212,7 +212,7 @@ if (finder) {
   });
 }
 // Prefill the fitment check with the car chosen in the finder.
-const fitModel = document.querySelector('.fitment-check input[name="properties[Model]"]');
+const fitModel = document.querySelector('.fitment-check input[name="attributes[Model]"]');
 if (fitModel && !fitModel.value) {
   try { const car = JSON.parse(localStorage.getItem('nexg-car') || 'null'); if (car && car.model) fitModel.value = car.model; } catch {}
 }
