@@ -223,7 +223,7 @@ def all_parts(products):
     bar = read("snippets/products-bar.liquid")
     dots = "".join(f'<rect x="{x * 5 + 1.5}" y="{y * 5 + 1.5}" width="3" height="3" rx=".8"/>' for y in range(3) for x in range(3))
     bar = re.sub(r"\{% for y in.*?\{% endfor %\}\{% endfor %\}", dots, bar, flags=re.S)
-    return (bar + '<div class="listings" data-product-grid>' + "".join(product_card(p) for p in products) + "</div>"
+    return (bar + '<h2 class="sr-only">All parts</h2><div class="listings" data-product-grid>' + "".join(product_card(p) for p in products) + "</div>"
             '<p class="products-empty" hidden>No parts match. <a href="enquiries.html">Ask us to source it</a>.</p>')
 
 
@@ -277,7 +277,7 @@ def collection_page(c, products):
     cards = "".join(product_card(p) for p in items) or '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
     intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
+    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}<h2 class="sr-only">Parts</h2>'
             f'<section class="listings" aria-label="Parts">{cards}</section>{trust}</main>')
     return shell(c["title"], body)
 

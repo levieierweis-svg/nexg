@@ -443,7 +443,14 @@ if (searchOpen) {
   const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); searchOpen.focus(); };
   searchOpen.addEventListener('click', () => { layer.hidden = false; input.value = ''; showRecent(); requestAnimationFrame(() => { layer.classList.add('open'); input.focus(); }); });
   layer.addEventListener('click', e => { if (e.target === layer || e.target.closest('.search-close')) close(); });
-  layer.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  layer.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    const stops = [...layer.querySelectorAll('input, button, a[href]')];
+    const first = stops[0], last = stops[stops.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 140); });
 }
 

@@ -885,3 +885,33 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
 .contact-card { grid-template-columns:minmax(0,1fr) }
 .contact h1 { font-size:clamp(44px,5vw,76px) }
 main.contact { width:100%; max-width:680px; padding-inline:20px; box-sizing:border-box }
+
+/* ---- Accessibility and touch pass ---- */
+:focus-visible { outline:2px solid #f2f2ee; outline-offset:3px }
+.parts-directory > a.primary, a.primary:not(.secondary) { color:#0e100f }
+.banner-heading a.primary { color:#fff }
+.contact-fields input:focus-visible, .contact-fields textarea:focus-visible { outline:2px solid #f2f2ee; outline-offset:2px }
+.search-panel:focus-within { border-color:rgba(255,255,255,.4) }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state:paused }
+a, button, summary, select, label, input { touch-action:manipulation }
+button, summary, select, .pick, .listing-card, .search-row { cursor:pointer }
+.cart-form label small, label small { font-size:13px }
+h1, h2, h3 { text-wrap:balance }
+.price, .listing-heading strong, .hero-card small, .search-row span { font-variant-numeric:tabular-nums }
+@media (max-width:700px) {
+  .header-contact, header .nav-top, .search-open, .cart-link { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center }
+  .footer-grid nav a, .foot-group summary { min-height:44px; display:flex; align-items:center; padding-block:0 }
+  .foot-group a { min-height:44px }
+  .parts-directory > a:first-child { display:inline-flex; align-items:center; min-height:44px }
+  .filter > button, .filter-clear, .products-sort select { min-height:44px }
+  .grid-toggle button { width:44px; height:44px }
+  .pdp-faq summary, .why summary { min-height:44px }
+  .crumbs a { display:inline-flex; align-items:center; min-height:44px }
+  .contact-fields input, .contact-fields textarea, .search-field input { font-size:16px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rv { opacity:1; transform:none; transition:none }
+  .search-layer, .search-panel, .contact-fields, .contact-done, .pick, .pick span, .filter-drop, .search-open, .contact-fields button { transition:none !important }
+  .contact-card.is-sent .contact-done circle, .contact-card.is-sent .contact-done path { animation:none; stroke-dashoffset:0 }
+  .cart-link.bump .basket, .cart-link.bump .cart-count, .fly-dot { animation:none !important }
+}

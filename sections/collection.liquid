@@ -26,6 +26,7 @@
   {%- endif -%}
 
   {% paginate collection.products by 24 %}
+    <h2 class="sr-only">Parts</h2>
     <section class="listings" aria-label="Parts">
       {% for item in collection.products %}
         <a class="listing-card" href="{{ item.url | within: collection }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{% if item.price_varies %}From {% endif %}{{ item.price_min | money_with_currency }}</strong></div><span>{{ item.metafields.nexg.platform.value | escape }}{% if item.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span></a>

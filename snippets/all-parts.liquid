@@ -4,6 +4,7 @@
   the product tags "brand:<Name>" and "model:<Name>".
 {%- endcomment -%}
 {% render 'products-bar' %}
+<h2 class="sr-only">All parts</h2>
 <div class="listings" data-product-grid>
 {%- paginate collections.all.products by 250 -%}
 {%- for product in collections.all.products -%}
