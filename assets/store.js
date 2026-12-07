@@ -185,13 +185,88 @@ if (partFilter) {
   applyFilter();
 }
 
-const cartPreview = document.querySelector('form[data-cart-preview]');
-if (cartPreview) {
-  cartPreview.addEventListener('submit', event => {
+// Header dropdowns: open on hover (CSS) and on tap or keyboard.
+const navMenus = [...document.querySelectorAll('.nav-menu')];
+const closeMenus = except => navMenus.forEach(menu => {
+  if (menu === except) return;
+  menu.classList.remove('open');
+  menu.querySelector('.nav-top').setAttribute('aria-expanded', 'false');
+});
+navMenus.forEach(menu => {
+  const top = menu.querySelector('.nav-top');
+  top.addEventListener('click', () => {
+    const open = !menu.classList.contains('open');
+    closeMenus(menu);
+    menu.classList.toggle('open', open);
+    top.setAttribute('aria-expanded', String(open));
+    if (!open) top.blur();
+  });
+});
+document.addEventListener('click', event => { if (!event.target.closest('.nav-menu')) closeMenus(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenus(); });
+
+// Basket: count badge, filled icon when it holds something, and a fly-in when a part is added.
+const cartLink = document.querySelector('.cart-link');
+const setCartCount = count => {
+  if (!cartLink) return;
+  const badge = cartLink.querySelector('.cart-count');
+  badge.textContent = count;
+  badge.hidden = count < 1;
+  cartLink.classList.toggle('has-items', count > 0);
+  cartLink.setAttribute('aria-label', count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart');
+};
+const previewCart = cartLink && cartLink.hasAttribute('data-preview');
+if (previewCart) setCartCount(Number(sessionStorage.getItem('nexgCart')) || 0);
+else if (cartLink) setCartCount(Number(cartLink.querySelector('.cart-count').textContent) || 0);
+
+const flyToCart = from => {
+  if (!cartLink) return;
+  const land = () => {
+    cartLink.classList.remove('bump');
+    void cartLink.offsetWidth;
+    cartLink.classList.add('bump');
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return land();
+  const a = from.getBoundingClientRect(), b = cartLink.getBoundingClientRect();
+  const dot = document.createElement('span');
+  dot.className = 'cart-fly';
+  dot.style.left = `${a.left + a.width / 2}px`;
+  dot.style.top = `${a.top + a.height / 2}px`;
+  document.body.append(dot);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  dot.animate([
+    {transform: 'translate(-50%,-50%) scale(1)', opacity: 1},
+    {transform: `translate(calc(-50% + ${dx * .55}px), calc(-50% + ${dy - 70}px)) scale(1.15)`, opacity: 1, offset: .55},
+    {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)`, opacity: .9}
+  ], {duration: 650, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => { dot.remove(); land(); };
+};
+
+const buyForm = document.querySelector('form.buy-form');
+if (buyForm && cartLink) {
+  const button = buyForm.querySelector('button[type="submit"], button:not([type])');
+  const label = button.textContent;
+  let status = buyForm.querySelector('.sr-only');
+  if (!status) { status = document.createElement('p'); status.className = 'sr-only'; status.setAttribute('role', 'status'); buyForm.append(status); }
+  const added = count => {
+    flyToCart(button);
+    setTimeout(() => setCartCount(count), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
+    button.textContent = 'Added ✓';
+    status.textContent = 'Added to cart';
+    setTimeout(() => { button.textContent = label; }, 1600);
+  };
+  buyForm.addEventListener('submit', event => {
     event.preventDefault();
-    let note = cartPreview.querySelector('.preview-note');
-    if (!note) { note = document.createElement('p'); note.className = 'preview-note'; note.setAttribute('role', 'status'); cartPreview.append(note); }
-    note.textContent = cartPreview.dataset.cartPreview;
+    if (previewCart) {
+      const count = (Number(sessionStorage.getItem('nexgCart')) || 0) + 1;
+      sessionStorage.setItem('nexgCart', count);
+      return added(count);
+    }
+    button.disabled = true;
+    fetch('/cart/add.js', {method: 'POST', body: new FormData(buyForm), headers: {Accept: 'application/json'}})
+      .then(r => { if (!r.ok) throw new Error(); return fetch('/cart.js'); })
+      .then(r => r.json())
+      .then(cart => { button.disabled = false; added(cart.item_count); })
+      .catch(() => buyForm.submit());
   });
 }
 
