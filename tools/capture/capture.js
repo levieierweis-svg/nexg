@@ -2,14 +2,21 @@
 // Open http://localhost:8766/tools/capture/capture.html?car=bmw (or golf) with tools/capture/server.py running,
 // then run `await captureCar()` in the console. Writes assets/turn-<car>-1600-NNN.webp, -960-NNN.webp and turn-<car>.json.
 const CARS = {
-  bmw: { uid: 'd4ffe0df9066481fa028eb1e1348c4b0', radius: 6.65, target: [0, 0, .20], side: Math.PI, snippet: 'build-viewer' },
+  // "Guenters_BMW_M2_ Competition" by Alien1974555 (Sketchfab), CC BY 4.0. High-detail widebody with a complete rear.
+  // Earlier models: F22 "Eurofighter" (no boot lid), Car2022 M2 Competition (too low detail).
+  bmw: { uid: '45b826069ccb4b969dc0b979a3163149', radius: 6.2, target: [0, -.013, .727], side: 354 * Math.PI / 180, snippet: 'build-viewer' },
   golf: { uid: '8f5f7258a2c7422f9583cfb51adf5663', radius: 6.0, target: [0, 0, .27], side: 0, snippet: 'golf-build-viewer' },
 };
 const STOPS = { front: 36, side: 90, rear: 150 };
-const FRAMES = 120, STEP = 3, W = 1600, H = 800, SMALL = 960;
+const FRAMES = 120, STEP = 3, W = 3840, H = 1920, SMALL = 960;
+// Every frame is rendered at 4K, then saved at 2560 / 1600 / 960 for rotation. Full 4K is kept only for
+// the frames the viewer comes to rest on (front / side / rear on both sides), to keep the theme under 50 MB.
+const SIZES = [[2560, .8], [1600, .8], [960, .78]];
+const HIRES = [...new Set(Object.values(STOPS).flatMap(a => [a, 360 - a]).map(a => Math.round(a / STEP) % FRAMES))];
 
-const car = new URLSearchParams(location.search).get('car') || 'bmw';
-const cfg = CARS[car];
+const params = new URLSearchParams(location.search);
+const car = params.get('car') || 'bmw';
+const cfg = { ...CARS[car], ...(params.get('uid') ? { uid: params.get('uid') } : {}) };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const call = (fn, ...args) => new Promise((res, rej) => api[fn](...args, (err, v) => err ? rej(err) : res(v)));
 const project = p => new Promise(res => api.getWorldToScreenCoordinates(p, c => res(c && c.canvasCoord ? [c.canvasCoord[0], c.canvasCoord[1]] : null)));
@@ -52,6 +59,8 @@ function finishMaterials(api,car,done) {
     if(error){done();return;}
     for(const m of materials){
       let color,metal=.2,rough=.38;
+      if(car==='bmw'&&m.name==='Car-Color'){color=[.012,.068,.30];metal=.65;rough=.2;}
+      if(car==='bmw'&&m.name==='coloured'){color=[.03,.03,.034];metal=.7;rough=.3;}
       if(car==='bmw'&&m.name.startsWith('remap__prim_env_2_spec') || car==='golf'&&m.name==='int-steer-centre-stripe'){color=[.012,.068,.30];metal=.65;rough=.22;}
       if(car==='golf'){
         if(['AMBIENT_1','AMBIENT_2','kswindscreen'].includes(m.name)){color=[.024,.033,.040];metal=.65;rough=.12;}
@@ -99,6 +108,16 @@ async function readPins() {
 }
 
 window.status = '';
+// Renders the three detent views used as the no-JS fallback images (assets/orbit-<car>-<view>.webp).
+window.captureStops = async function () {
+  await prepare();
+  for (const [view, deg] of Object.entries(STOPS)) {
+    await look(deg, 900);
+    const url = await call('getScreenShot', W, H, 'image/png');
+    await save(`orbit-${car}-${view}.webp`, await encode(url, 960, .85));
+  }
+  return 'ok';
+};
 window.captureCar = async function ({ images = true } = {}) {
   await prepare();
   const frame = document.getElementById('f');
@@ -118,10 +137,11 @@ window.captureCar = async function ({ images = true } = {}) {
     window.status = `frame ${i + 1}/${FRAMES}`;
     await look(i * STEP, images ? 450 : 120);
     if (images) {
+      await wait(350); // let the 4K render settle
       const url = await call('getScreenShot', W, H, 'image/png');
       const n = String(i).padStart(3, '0');
-      await save(`turn-${car}-1600-${n}.webp`, await encode(url, W, .8));
-      await save(`turn-${car}-960-${n}.webp`, await encode(url, SMALL, .78));
+      for (const [width, q] of SIZES) await save(`turn-${car}-${width}-${n}.webp`, await encode(url, width, q));
+      if (HIRES.includes(i)) await save(`turn-${car}-3840-${n}.webp`, await encode(url, W, .86));
     }
     for (const a of anchors) {
       const xy = await project(a.world);
@@ -133,7 +153,7 @@ window.captureCar = async function ({ images = true } = {}) {
       tracks[a.id].push(xy ? [+(xy[0] / cw * 100).toFixed(2), +(xy[1] / ch * 100).toFixed(2), vis] : [0, 0, 0]);
     }
   }
-  const data = { car, frames: FRAMES, step: STEP, stops: STOPS,
+  const data = { car, frames: FRAMES, step: STEP, stops: STOPS, hires: HIRES,
     anchors: anchors.map(({ id, panel, match, part, label, mirror }) => ({ id, panel, match, part, label, mirror: !!mirror })), tracks };
   await save(`turn-${car}.json`, new Blob([JSON.stringify(data)], { type: 'application/json' }));
   window.status = 'done';

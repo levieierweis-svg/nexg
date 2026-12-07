@@ -1,20 +1,101 @@
-<main id="main"><section class="home-banner"><div class="banner-heading"><h1>Performance parts for BMW and VW Golf</h1><p class="banner-sub">Downpipes, intakes, charge pipes and cooling for BMW B58 and B48 and Golf GTI and R. We check fitment before every order ships, with tracked delivery across Australia.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse catalogue →</a><a class="build-cta" href="{{ routes.root_url }}?view=builds">Explore the build</a></div><picture><source media="(max-width:700px)" srcset="{{ 'nexg-bmw-mobile.webp' | asset_url }}"><img src="{{ 'nexg-bmw-garage.webp' | asset_url }}" width="1254" height="438" fetchpriority="high" alt="Modified blue BMW coupe on silver multi-spoke wheels in a workshop"></picture></section>{% render 'trust-strip' %}<div class="browse-home"><section class="featured"><h2>Featured</h2><div class="listings">{%- comment -%} Products tagged offroad-only are never shown here, even if selected. {%- endcomment -%}{% if section.settings.featured_products != blank %}{% for item in section.settings.featured_products %}{% unless item.tags contains 'offroad-only' %}<a class="listing-card" href="{{ item.url }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price | money }}</strong></div>{% if item.metafields.nexg.platform != blank %}<span>{{ item.metafields.nexg.platform.value | escape }}</span>{% endif %}</a>{% endunless %}{% endfor %}{% else %}<a class="listing-card" href="/products/b58-catted-downpipe"><img src="{{ 'b58-catted.webp' | asset_url }}" loading="lazy" alt="Studio reference render of the B58 catted downpipe"><div class="listing-heading"><h3>B58 4.5″ Catted Downpipe, 200-Cell</h3><strong>View</strong></div><span>BMW B58 · F-series M240i, 340i, 440i</span></a>{% endif %}</div></section><section><h2>Shop by car</h2><div class="car-tiles"><a class="photo-link " href="{{ routes.root_url }}?view=bmw">
+<main id="main">
+<section class="home-banner">
+  <div class="banner-heading">
+    <h1>Performance parts for BMW and VW Golf</h1>
+    <p class="banner-sub">Downpipes, intakes, charge pipes and cooling for BMW B58 and B48 and Golf GTI and R. We check fitment before every order ships, with tracked delivery across Australia.</p>
+    <a class="primary" href="{{ routes.root_url }}?view=catalogue">Shop parts →</a><a class="build-cta" href="{{ routes.root_url }}?view=builds">Explore the build</a>
+  </div>
+  <picture><source media="(max-width:700px)" srcset="{{ 'nexg-bmw-mobile.webp' | asset_url }}"><img src="{{ 'nexg-bmw-garage.webp' | asset_url }}" width="1254" height="438" fetchpriority="high" alt="Modified blue BMW coupe on silver multi-spoke wheels in a workshop"></picture>
+</section>
+
+{%- comment -%} Vehicle finder: model → platform collection, optional part type → tag filter. Logic in store.js. {%- endcomment -%}
+<section class="finder" aria-labelledby="finder-title">
+  <p class="kicker">Built for your platform</p>
+  <h2 id="finder-title">Find parts for your car</h2>
+  <p class="finder-sub">Pick your model, then what you’re after.</p>
+  <form class="finder-form" data-finder>
+    <label>Car model
+      <select name="platform" required>
+        <option value="">Select your car</option>
+        <optgroup label="BMW B58">
+          <option value="bmw-b58" data-model="M240i">M240i · F22 / F23</option>
+          <option value="bmw-b58" data-model="340i">340i · F30 / F31</option>
+          <option value="bmw-b58" data-model="440i">440i · F32 / F33 / F36</option>
+        </optgroup>
+        <optgroup label="BMW B48">
+          <option value="bmw-b48" data-model="230i">230i · F22 / F23</option>
+          <option value="bmw-b48" data-model="330i">330i · F30 / F31</option>
+          <option value="bmw-b48" data-model="430i">430i · F32 / F33 / F36</option>
+        </optgroup>
+        <optgroup label="Volkswagen Golf">
+          <option value="vw-golf-mk7" data-model="Golf GTI">Golf GTI · Mk7 / Mk7.5</option>
+          <option value="vw-golf-mk7" data-model="Golf R">Golf R · Mk7 / Mk7.5</option>
+          <option value="vw-golf-mk8" data-model="Golf GTI">Golf GTI · Mk8</option>
+          <option value="vw-golf-mk8" data-model="Golf R">Golf R · Mk8</option>
+        </optgroup>
+      </select>
+    </label>
+    <label>Shop for
+      <select name="type">
+        <option value="">All parts</option>
+        <option value="downpipes">Downpipes</option>
+        <option value="intakes">Intakes</option>
+        <option value="charge-pipes">Charge pipes</option>
+        <option value="intercoolers">Intercoolers</option>
+        <option value="exhausts">Exhausts</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </label>
+    <button type="submit">Show parts <span aria-hidden="true">↗</span></button>
+  </form>
+  <p class="finder-note">Not listed? <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source it</a>. Every order is fitment-checked before it ships.</p>
+</section>
+
+<div class="marquee" aria-label="Why buy from NEXG">
+  <ul class="marquee-track"><li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Fitment checked on every order</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>{{ settings.warranty_title | default: '1-year warranty' }}</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Tracked delivery Australia-wide</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure Shopify checkout</li><li aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Fitment checked on every order</li><li aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>{{ settings.warranty_title | default: '1-year warranty' }}</li><li aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Tracked delivery Australia-wide</li><li aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure Shopify checkout</li></ul>
+</div>
+
+<section class="featured home-section">
+  <div class="section-head"><h2>Featured</h2><a href="{{ routes.root_url }}?view=catalogue">View all →</a></div>
+  <div class="listings">
+    {%- comment -%} Products tagged offroad-only are never shown here, even if selected. {%- endcomment -%}
+    {% if section.settings.featured_products != blank %}{% for item in section.settings.featured_products %}{% unless item.tags contains 'offroad-only' %}<a class="listing-card" href="{{ item.url }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price | money }}</strong></div>{% if item.metafields.nexg.platform != blank %}<span>{{ item.metafields.nexg.platform.value | escape }}</span>{% endif %}</a>{% endunless %}{% endfor %}{% else %}<a class="listing-card" href="/products/b58-catted-downpipe"><img src="{{ 'b58-catted.webp' | asset_url }}" loading="lazy" alt="Studio reference render of the B58 catted downpipe"><div class="listing-heading"><h3>B58 4.5″ Catted Downpipe, 200-Cell</h3><strong>View</strong></div><span>BMW B58 · F-series M240i, 340i, 440i</span></a><a class="listing-card" href="{{ routes.root_url }}?view=b58-intake"><img src="{{ 'b58-intake.webp' | asset_url }}" loading="lazy" alt="Studio reference render of the B58 air intake kit"><div class="listing-heading"><h3>B58 air intake kit</h3><strong>Enquire</strong></div><span>BMW B58</span></a><a class="listing-card" href="{{ routes.root_url }}?view=mk7-intercooler"><img src="{{ 'nexg-intercooler.webp' | asset_url }}" loading="lazy" alt="Studio reference render of the Mk7 EA888 intercooler"><div class="listing-heading"><h3>Mk7 EA888 intercooler</h3><strong>Enquire</strong></div><span>Volkswagen Golf Mk7</span></a>{% endif %}
+  </div>
+</section>
+
+<section class="category-banner">
+  <img src="{{ 'nexg-golf-r.webp' | asset_url }}" loading="lazy" alt="">
+  <div>
+    <h2>Shop by category</h2>
+    {% render 'collection-nav', group: 'types' %}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head"><h2>Shop by car</h2></div>
+  <div class="car-tiles"><a class="photo-link" href="{{ routes.root_url }}?view=bmw">
     <img loading="lazy" decoding="async" src="{{ 'nexg-bmw-coupe.webp' | asset_url }}" alt="Lowered silver BMW coupe with dark alloy wheels">
-    <div class="photo-label"><strong>BMW</strong><span aria-hidden="true">→</span></div>
-  </a><a class="photo-link " href="{{ routes.root_url }}?view=vw">
+    <div class="photo-label"><strong>BMW</strong><small>B58 · B48</small><span aria-hidden="true">→</span></div>
+  </a><a class="photo-link" href="{{ routes.root_url }}?view=vw">
     <img loading="lazy" decoding="async" src="{{ 'nexg-golf-r.webp' | asset_url }}" alt="Modified blue Volkswagen Golf R with quad exhaust tips">
-    <div class="photo-label"><strong>Volkswagen</strong><span aria-hidden="true">→</span></div>
-  </a></div></section>
-<section><h2>Shop by platform</h2>{% render 'collection-nav', group: 'platforms' %}</section><section><h2>Shop by category</h2><div class="category-tiles"><a class="photo-link exhaust-photo" href="{{ routes.root_url }}?view=exhaust">
-    <img loading="lazy" decoding="async" src="{{ 'b58-catted.webp' | asset_url }}" alt="Studio reference render of a catted downpipe">
-    <div class="photo-label"><strong>Exhaust</strong><small>Browse parts</small><span aria-hidden="true">→</span></div>
-  </a><a class="photo-link " href="{{ routes.root_url }}?view=intakes">
-    <img loading="lazy" decoding="async" src="{{ 'nexg-intake.webp' | asset_url }}" alt="Studio reference render of a carbon intake tube, cone filter and heat shield">
-    <div class="photo-label"><strong>Intakes</strong><small>Browse parts</small><span aria-hidden="true">→</span></div>
-  </a><a class="photo-link " href="{{ routes.root_url }}?view=cooling">
-    <img loading="lazy" decoding="async" src="{{ 'nexg-intercooler.webp' | asset_url }}" alt="Studio reference render of an aluminium intercooler with cast end tanks">
-    <div class="photo-label"><strong>Cooling</strong><small>Browse parts</small><span aria-hidden="true">→</span></div>
-  </a>{% for category in section.settings.categories %}<a class="photo-link" href="{{ category.url }}">{% assign photo = category.image | default: category.products.first.featured_image %}{% if photo != blank %}{{ photo | image_url: width: 700 | image_tag: loading: 'lazy' }}{% endif %}<div class="photo-label"><strong>{{ category.title | escape }}</strong><span aria-hidden="true">→</span></div></a>{% endfor %}</div></section>
-<p class="missing-part">Can’t find your part? <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source it</a></p>
-</div></main>
+    <div class="photo-label"><strong>Volkswagen</strong><small>Golf GTI · Golf R</small><span aria-hidden="true">→</span></div>
+  </a></div>
+  {%- if section.settings.categories != blank -%}
+  <div class="category-tiles">{% for category in section.settings.categories %}<a class="photo-link" href="{{ category.url }}">{% assign photo = category.image | default: category.products.first.featured_image %}{% if photo != blank %}{{ photo | image_url: width: 700 | image_tag: loading: 'lazy' }}{% endif %}<div class="photo-label"><strong>{{ category.title | escape }}</strong><span aria-hidden="true">→</span></div></a>{% endfor %}</div>
+  {%- endif -%}
+</section>
+
+<section class="why home-section" aria-labelledby="why-title">
+  <div>
+    <p class="kicker">Why NEXG</p>
+    <h2 id="why-title">The right part, checked before it ships.</h2>
+  </div>
+  <ul>
+    <li><strong>Fitment checked</strong><span>You give us your model, chassis code and build date. We check them against the part before anything leaves the warehouse.</span></li>
+    <li><strong>Covered for a year</strong><span>Parts carry a 1-year warranty against manufacturing defects. Send photos or video and we sort it out, usually with a replacement.</span></li>
+    <li><strong>Straight answers</strong><span>Clear fitment tables, honest install notes and a plain word on road legality. If a part needs a tune, we say so.</span></li>
+    <li><strong>Sorted by platform</strong><span>Parts are grouped by engine and chassis, so you only see what suits your car.</span></li>
+  </ul>
+</section>
+</main>
 {% schema %}{"name": "NEXG homepage", "settings":[{"type":"product_list","id":"featured_products","label":"Featured products","info":"Products tagged offroad-only are never shown here.","limit":4},{"type":"collection_list","id":"categories","label":"Additional categories"}]}{% endschema %}

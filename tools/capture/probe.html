@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>model probe</title>
+<style>body{margin:0;background:#111}iframe{width:1600px;height:800px;border:0;display:block}#out{position:fixed;inset:0;z-index:9;background:#000;display:grid;grid-template-columns:1fr 1fr}#out img{width:100%}</style>
+<iframe id="f" allow="autoplay; fullscreen"></iframe><div id="out" hidden></div>
+<script src="sketchfab-viewer-1.12.1.js"></script>
+<script>
+// Loads any Sketchfab model and shows four framed views, to compare candidate models.
+const uid = new URLSearchParams(location.search).get('uid');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+window.ready = new Promise(res => new Sketchfab(document.getElementById('f')).init(uid, {
+  autostart:1, camera:0, preload:1, ui_controls:0, ui_infos:0, ui_hint:0, ui_stop:0, ui_help:0, ui_watermark:0,
+  success(api){ window.api = api; api.start(); const p=setInterval(()=>api.getCameraLookAt(e=>{ if(!e){clearInterval(p); setTimeout(()=>res(api),6000);} }),1000); }
+}));
+const call = (fn, ...a) => new Promise((res, rej) => api[fn](...a, (e, v) => e ? rej(e) : res(v)));
+window.views = async (scale = .62) => {
+  await ready;
+  await call('setEnableCameraConstraints', false, {preventCameraConstraintsFocus:true});
+  await call('recenterCamera').catch(()=>{}); await wait(1200);
+  const cam = await call('getCameraLookAt');
+  const t = cam.target, d = Math.hypot(...cam.position.map((v,i)=>v-t[i]));
+  await call('setFov', 30); await call('setBackground', {color:[.18,.20,.20]});
+  const shots = [];
+  for (const deg of [30, 120, 210, 300]) {
+    const a = deg * Math.PI / 180, r = d * scale;
+    await call('setCameraLookAt', [t[0]+r*Math.cos(a), t[1]+r*Math.sin(a), t[2]+r*.19], t, 0); await wait(900);
+    shots.push(await call('getScreenShot', 1200, 600, 'image/png'));
+  }
+  const out = document.getElementById('out'); out.hidden = false;
+  out.innerHTML = shots.map(s => `<img src="${s}">`).join('');
+  return {d, t};
+};
+</script>

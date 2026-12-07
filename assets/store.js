@@ -187,3 +187,25 @@ if (cartPreview) {
     note.textContent = 'Fitment details look complete. On the live store this adds the part to your cart.';
   });
 }
+
+// Homepage vehicle finder: platform collection, optionally filtered by part-type tag.
+const finder = document.querySelector('form[data-finder]');
+if (finder) {
+  const isStatic = location.pathname.endsWith('.html') || location.protocol === 'file:';
+  finder.addEventListener('submit', event => {
+    event.preventDefault();
+    const select = finder.elements.platform;
+    const platform = select.value;
+    if (!platform) { select.focus(); return; }
+    const type = finder.elements.type.value;
+    try { localStorage.setItem('nexg-car', JSON.stringify({ model: select.selectedOptions[0].dataset.model || '' })); } catch {}
+    location.href = isStatic
+      ? 'collection-' + platform + '.html'
+      : '/collections/' + platform + (type ? '/type-' + type : '');
+  });
+}
+// Prefill the fitment check with the car chosen in the finder.
+const fitModel = document.querySelector('.fitment-check input[name="properties[Model]"]');
+if (fitModel && !fitModel.value) {
+  try { const car = JSON.parse(localStorage.getItem('nexg-car') || 'null'); if (car && car.model) fitModel.value = car.model; } catch {}
+}

@@ -5,7 +5,7 @@ The `.html` files in this folder are **local previews only**. They're rebuilt fr
 
 ```
 python3 tools/build.py     # rebuilds shopify/products.csv, NEXG-Shopify.zip and the .html previews
-python3 -m http.server     # then open http://localhost:8000 to preview
+python3 tools/serve.py     # then open http://localhost:8765 to preview (no caching)
 ```
 
 ---

@@ -32,12 +32,23 @@ window.createCarOrbit = function(viewer, onDragEnd) {
 
   // ---------- frames
   let size = 0, frames = [];
-  function frameUrl(i) {
-    const base = viewer.dataset['turn' + size];
-    return base.replace(/-000\.webp/, '-' + String(i).padStart(3,'0') + '.webp');
+  function frameUrl(i, sz = size) {
+    const base = viewer.dataset['turn' + sz];
+    return base.replace(/-\d{3}\.webp/, '-' + String(i).padStart(3,'0') + '.webp');
+  }
+  // 4K stills for the frames the car comes to rest on, swapped in once it settles.
+  const hires = new Map();
+  function wantHires() { return canvas.width > 2400 && track && track.hires && viewer.dataset.turn3840; }
+  function loadHires(i) {
+    if (!wantHires() || !track.hires.includes(i) || hires.has(i)) return;
+    const img = new Image();
+    img.decoding = 'async';
+    hires.set(i, null);
+    img.onload = () => { hires.set(i, img); requestPaint(); };
+    img.src = frameUrl(i, 3840);
   }
   function pickSize() {
-    const want = canvas.width > 1100 ? 1600 : 960;
+    const want = canvas.width > 1800 && viewer.dataset.turn2560 ? 2560 : canvas.width > 1100 ? 1600 : 960;
     if (want <= size) return;
     size = want;
     frames = Array.from({length:FRAMES}, () => null);
@@ -114,13 +125,19 @@ window.createCarOrbit = function(viewer, onDragEnd) {
     if (!track) return;
     const w = stage.clientWidth, h = stage.clientHeight;
     const yawNow = wrap(yaw);
+    // Only show the parts that belong to the nearest view, so each view stays uncluttered.
+    const viewNow = nearestExterior(yaw);
     for (const [part, spot] of hotspots) {
+      if (!spot.anchors.some(a => a.panel === viewNow)) { spot.el.style.opacity = 0; spot.el.style.visibility = 'hidden'; spot.pos = null; continue; }
       // Use the anchor whose home view is closest to the current angle.
       let best = null, bestGap = 1e9;
       for (const a of spot.anchors) {
+        if (a.panel !== viewNow) continue;
         const s = sampleTrack(a.id, f);
         if (!s) continue;
-        const gap = Math.min(Math.abs(closestDelta(yawNow, STOPS[a.panel])), Math.abs(closestDelta(yawNow, -STOPS[a.panel])));
+        // Near-side anchors belong to +stop, mirrored (far-side) anchors to -stop.
+        const gap = Math.abs(closestDelta(yawNow, a.mirror ? -STOPS[a.panel] : STOPS[a.panel]));
+        if (gap > 75) continue;
         if (gap < bestGap) { bestGap = gap; best = {s, a}; }
       }
       if (!best) { spot.el.style.opacity = 0; spot.el.style.visibility = 'hidden'; spot.pos = null; continue; }
@@ -167,7 +184,10 @@ window.createCarOrbit = function(viewer, onDragEnd) {
     const i0 = Math.floor(f) % FRAMES, i1 = (i0 + 1) % FRAMES, k = f - Math.floor(f);
     const a = frames[i0], b = frames[i1];
     ctx.imageSmoothingQuality = 'high';
-    if (a && b && k > .02 && k < .98) {
+    const still = !moving && (k < .02 || k > .98) ? hires.get(k < .5 ? i0 : i1) : null;
+    if (still) {
+      ctx.drawImage(still, 0, 0, canvas.width, canvas.height);
+    } else if (a && b && k > .02 && k < .98) {
       ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0, canvas.width, canvas.height);
       ctx.globalAlpha = k; ctx.drawImage(b, 0, 0, canvas.width, canvas.height);
       ctx.globalAlpha = 1;
@@ -177,6 +197,7 @@ window.createCarOrbit = function(viewer, onDragEnd) {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     }
     if (!painted) { painted = true; stage.classList.add('painted'); }
+    if (!moving) loadHires(Math.round(f) % FRAMES);
     placeHotspots(f);
   }
 
