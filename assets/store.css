@@ -1054,3 +1054,16 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .wordmark img { display:block; width:auto; height:30px }
 @media (max-width:700px) { .wordmark img { height:22px } }
 @media (max-width:380px) { .wordmark img { height:18px } }
+
+/* Banner outro: the logo is traced as an outline, filled in, then fades before the film restarts */
+.hero-outro { position:absolute; inset:0; z-index:-1; display:grid; place-items:center; padding-left:44%; padding-right:var(--gutter); padding-bottom:clamp(90px,9vw,130px); background:rgba(8,9,8,0); transition:background-color .7s ease; pointer-events:none }
+.home-banner.outro .hero-outro { background:rgba(8,9,8,.9) }
+.hero-logo { position:relative; width:min(100%,600px); aspect-ratio:1200/197; opacity:0 }
+.home-banner .hero-logo img { position:absolute; inset:0; z-index:auto; width:100%; height:100%; object-fit:contain; object-position:center; clip-path:polygon(0 0, 0 0, -18% 100%, 0 100%) }
+.home-banner.outro .hero-logo { animation:hero-logo 3.6s cubic-bezier(.2,.7,.2,1) both }
+.home-banner.outro .hero-logo-line { animation:hero-wipe 1.25s .35s cubic-bezier(.5,0,.2,1) both }
+.home-banner.outro .hero-logo-fill { animation:hero-wipe .8s 1.35s cubic-bezier(.5,0,.2,1) both }
+@keyframes hero-wipe { from { clip-path:polygon(0 0, 0 0, -18% 100%, 0 100%) } to { clip-path:polygon(0 0, 118% 0, 100% 100%, 0 100%) } }
+@keyframes hero-logo { 0% { opacity:1; transform:scale(1.05) } 60% { opacity:1; transform:scale(1) } 84% { opacity:1; transform:scale(1) } 100% { opacity:0; transform:scale(1) } }
+@media (max-width:700px) { .hero-outro { inset:0 0 auto 0; height:330px; padding:0 var(--gutter) } .hero-logo { width:min(100%,300px) } }
+@media (prefers-reduced-motion:reduce) { .hero-outro { display:none } }

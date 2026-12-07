@@ -648,12 +648,26 @@ if (shots.length) {
   });
 }
 
-/* Banner video: hold on the still frame for visitors who ask for less motion */
+/* Banner video: plays through, shows the logo outro, then starts again.
+   Visitors who ask for less motion get the still frame only. */
 (function () {
   var v = document.querySelector('.hero-video');
   if (!v) return;
+  var banner = v.closest('.home-banner');
   var q = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function apply() { if (q.matches) { v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  var timer = 0;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function restart() { timer = 0; v.currentTime = 0; play(); banner.classList.remove('outro'); }
+  function apply() {
+    if (q.matches) { clearTimeout(timer); timer = 0; banner.classList.remove('outro'); v.pause(); }
+    else if (!timer) play();
+  }
+  v.loop = false;
+  v.addEventListener('ended', function () {
+    if (q.matches) return;
+    banner.classList.add('outro');
+    timer = setTimeout(restart, 3600);
+  });
   apply();
   if (q.addEventListener) q.addEventListener('change', apply);
 })();
