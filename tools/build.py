@@ -27,12 +27,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 DEFAULT_SHIPPING = "8–10 business day tracked shipping."
-SITE_DESC = ("Downpipes, intakes, charge pipes and cooling for BMW B58/B48 and VW Golf GTI and R. "
-             "Fitment checked before every order ships, delivered across Australia.")
+SITE_DESC = ("Downpipes, intakes, charge pipes and cooling. "
+             "Fitment checked before every order ships, with tracked delivery.")
 
 # view name -> (section file, page title)
 PAGES = {
-    "index": ("storefront", "BMW and VW Golf performance parts"),
+    "index": ("storefront", "Performance car parts"),
     "catalogue": ("catalogue", "Parts catalogue"),
     "bmw": ("bmw", "BMW parts"),
     "vw": ("vw", "Volkswagen parts"),
