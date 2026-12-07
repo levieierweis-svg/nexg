@@ -1011,3 +1011,22 @@ header .nav-drop svg { flex:none; fill:none; stroke:#d6d9d4; stroke-width:2.6; s
   .cart-item { grid-template-columns:80px 1fr; gap:var(--space-4) }
   .cart-item img { width:80px; height:80px }
 }
+
+/* ---- Product photos: pick and enlarge ---- */
+.pdp-gallery figure:not(.photo-slot) { cursor:pointer }
+.pdp-gallery figure:not(.photo-slot):first-child { cursor:zoom-in }
+.pdp-gallery figure:not(.photo-slot) img { transition:filter .2s, transform .2s }
+.pdp-gallery figure:not(.photo-slot):not(:first-child):hover img { filter:brightness(1.06); transform:translateY(-2px) }
+.pdp-gallery figure:not(.photo-slot):not(:first-child) img { object-fit:contain; background:var(--tile) }
+.photo-panel { position:relative; display:grid; gap:var(--space-3); width:min(980px,100%); max-height:calc(100dvh - 40px); padding:var(--space-4); background:rgba(34,37,35,.62); border:1px solid rgba(255,255,255,.18); border-radius:18px; box-shadow:0 40px 120px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter:blur(26px) saturate(1.3); -webkit-backdrop-filter:blur(26px) saturate(1.3); opacity:0; transform:translateY(14px) scale(.97); transition:opacity .22s, transform .22s }
+.search-layer.open .photo-panel { opacity:1; transform:none }
+.photo-big { display:block; width:100%; max-height:calc(100dvh - 190px); object-fit:contain; background:var(--tile); border-radius:var(--radius); cursor:pointer }
+.photo-strip { display:flex; justify-content:center; gap:var(--space-2) }
+.photo-strip[hidden] { display:none }
+.photo-strip button, .photo-strip button:hover { padding:0; background:none; border:2px solid transparent; border-radius:11px; opacity:.65; transition:opacity .15s, border-color .15s }
+.photo-strip button:hover, .photo-strip button[aria-current="true"] { opacity:1 }
+.photo-strip button[aria-current="true"] { border-color:#f2f2ee }
+.photo-strip img { display:block; width:64px; height:64px; object-fit:contain; background:var(--tile); border-radius:8px }
+.photo-panel .search-close { position:absolute; top:var(--space-5); right:var(--space-5); z-index:1; padding:9px 12px; background:rgba(14,16,15,.7); color:#fff; border-radius:999px }
+.photo-panel .search-close:hover { background:rgba(14,16,15,.9) }
+@media (prefers-reduced-motion:reduce) { .photo-panel, .pdp-gallery figure img { transition:none } }

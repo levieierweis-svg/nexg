@@ -588,3 +588,62 @@ document.addEventListener('submit', event => {
   bad[0].focus();
 }, true);
 document.addEventListener('input', event => { if (event.target.getAttribute?.('aria-invalid')) clearFieldError(event.target); });
+
+// Product photos: click a small photo to show it large, click the large photo to open it full size.
+const gallery = document.querySelector('.pdp-gallery');
+const shots = gallery ? [...gallery.querySelectorAll('figure:not(.photo-slot) img')] : [];
+if (shots.length) {
+  const figures = shots.map(img => img.parentElement);
+  const mainImg = () => figures[0].querySelector('img');
+  let layer = null, big = null, strip = null, current = 0, order = shots.slice();
+  const key = (el, run) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); run(); } }); };
+  const show = index => {
+    current = (index + order.length) % order.length;
+    big.src = order[current].currentSrc || order[current].src; big.alt = order[current].alt;
+    [...strip.children].forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === current)));
+  };
+  const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); mainImg().focus(); };
+  const open = () => {
+    if (!layer) {
+      layer = document.createElement('div'); layer.className = 'search-layer photo-layer'; layer.hidden = true;
+      layer.innerHTML = '<div class="photo-panel" role="dialog" aria-modal="true" aria-label="Product photos"><button type="button" class="search-close" aria-label="Close photos">✕</button><img class="photo-big" alt=""><div class="photo-strip"></div></div>';
+      document.body.append(layer);
+      big = layer.querySelector('.photo-big'); strip = layer.querySelector('.photo-strip');
+      layer.addEventListener('click', event => {
+        const thumb = event.target.closest('.photo-strip button');
+        if (thumb) show([...strip.children].indexOf(thumb));
+        else if (event.target === big) show(current + 1);
+        else if (event.target === layer || event.target.closest('.search-close')) close();
+      });
+      layer.addEventListener('keydown', event => {
+        if (event.key === 'Escape') close();
+        else if (event.key === 'ArrowRight') show(current + 1);
+        else if (event.key === 'ArrowLeft') show(current - 1);
+        else if (event.key === 'Tab') {
+          const stops = [...layer.querySelectorAll('button')], first = stops[0], last = stops[stops.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+    }
+    order = figures.map(figure => figure.querySelector('img'));
+    strip.textContent = '';
+    order.forEach((img, i) => { const thumb = document.createElement('button'); thumb.type = 'button'; thumb.setAttribute('aria-label', 'Photo ' + (i + 1)); const small = document.createElement('img'); small.src = img.currentSrc || img.src; small.alt = ''; thumb.append(small); strip.append(thumb); });
+    strip.hidden = order.length < 2;
+    show(0);
+    layer.hidden = false;
+    requestAnimationFrame(() => { layer.classList.add('open'); layer.querySelector('.search-close').focus(); });
+  };
+  const pick = figure => {
+    if (figure === figures[0]) return open();
+    const chosen = figure.querySelector('img'), main = mainImg();
+    figures[0].append(chosen); figure.append(main);
+    main.setAttribute('aria-label', 'Show this photo'); chosen.setAttribute('aria-label', 'Enlarge photo');
+  };
+  figures.forEach((figure, i) => {
+    figure.addEventListener('click', () => pick(figure));
+    const img = figure.querySelector('img');
+    img.setAttribute('aria-label', i ? 'Show this photo' : 'Enlarge photo');
+    key(img, () => pick(img.parentElement));
+  });
+}
