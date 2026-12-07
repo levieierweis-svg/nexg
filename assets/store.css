@@ -944,3 +944,23 @@ footer { padding:var(--space-7) var(--gutter) var(--space-6) }
 @media (max-width:700px) { .header-tools { gap:2px } }
 @media (max-width:480px) { .wordmark small { display:none } .account-tabs button { padding-inline:6px; font-size:14px } }
 .account-panel { max-height:calc(100dvh - 40px); overflow:auto }
+
+/* Header: menu text sits on the same baseline as the wordmark; icon buttons keep a clear background. */
+@media (min-width:701px) {
+  header > .wordmark, header > nav { align-self:baseline }
+  header nav { align-items:baseline }
+  header .nav-top, header .nav-top:hover { padding:0; line-height:1 }
+  header .nav-drop { top:calc(100% + 14px) }
+  header .nav-drop::before { inset:-28px 0 auto; height:28px }
+}
+.search-open:hover, .tool-link:hover, .account-tabs button:hover { background:none }
+.account-tabs button[aria-selected="true"]:hover { background:rgba(255,255,255,.14) }
+.account-tabs button:hover { color:#fff }
+/* Hero title: even line spacing and a clear step down to the sentence under it. */
+.banner-heading h1 { line-height:1.02; margin-left:-.04em }
+.banner-sub { margin-top:var(--space-5) }
+/* Brand marks */
+.pick img { flex:none; width:34px; height:34px; object-fit:contain; opacity:.8; transition:opacity .2s }
+.pick:hover img { opacity:1 }
+.brand-title { display:flex; align-items:center; gap:.3em }
+.brand-title img { flex:none; width:.78em; height:.78em; object-fit:contain }
