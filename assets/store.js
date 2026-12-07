@@ -199,7 +199,10 @@ const setCartCount = count => {
   cartLink.setAttribute('aria-label', count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart');
 };
 const previewCart = cartLink && cartLink.hasAttribute('data-preview');
-if (previewCart) setCartCount(Number(sessionStorage.getItem('nexgCart')) || 0);
+// Preview cart: kept in this browser until a real store takes over.
+const readCart = () => { try { return JSON.parse(localStorage.getItem('nexgCartItems')) || []; } catch (error) { return []; } };
+const saveCart = items => { localStorage.setItem('nexgCartItems', JSON.stringify(items)); setCartCount(items.reduce((sum, item) => sum + item.qty, 0)); };
+if (previewCart) setCartCount(readCart().reduce((sum, item) => sum + item.qty, 0));
 else if (cartLink) setCartCount(Number(cartLink.querySelector('.cart-count').textContent) || 0);
 
 const flyToCart = from => {
@@ -223,6 +226,40 @@ const flyToCart = from => {
     {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)`, opacity: .9}
   ], {duration: 650, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => { dot.remove(); land(); };
 };
+
+// Preview cart page: list, change quantity, remove, subtotal.
+const cartBox = document.querySelector('[data-cart]');
+if (cartBox) {
+  const list = cartBox.querySelector('.cart-items'), total = cartBox.querySelector('[data-cart-total]'), empty = document.querySelector('[data-cart-empty]');
+  const money = value => 'A$' + value.toLocaleString('en-AU', {minimumFractionDigits: value % 1 ? 2 : 0});
+  const draw = () => {
+    const items = readCart();
+    cartBox.hidden = !items.length; empty.hidden = Boolean(items.length);
+    list.textContent = '';
+    items.forEach(item => {
+      const row = document.createElement('li'); row.className = 'cart-item';
+      row.innerHTML = '<a class="cart-thumb"><img alt="" width="120" height="120"></a><div class="cart-line"><a><strong></strong></a><div class="cart-qty"><div class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="One more">+</button></div><button type="button" class="cart-remove">Remove</button></div></div><strong class="cart-price"></strong>';
+      row.querySelectorAll('a').forEach(link => { link.href = item.url; });
+      row.querySelector('img').src = item.image;
+      row.querySelector('.cart-line strong').textContent = item.title;
+      row.querySelector('output').textContent = item.qty;
+      row.querySelector('.cart-price').textContent = money(item.price * item.qty);
+      row.querySelector('.cart-remove').setAttribute('aria-label', 'Remove ' + item.title);
+      row.addEventListener('click', event => {
+        const step = event.target.closest('[data-step]'), remove = event.target.closest('.cart-remove');
+        if (!step && !remove) return;
+        const next = readCart(), line = next.find(entry => entry.handle === item.handle);
+        if (!line) return;
+        line.qty = remove ? 0 : line.qty + Number(step.dataset.step);
+        saveCart(next.filter(entry => entry.qty > 0));
+        draw();
+      });
+      list.append(row);
+    });
+    total.textContent = money(items.reduce((sum, item) => sum + item.price * item.qty, 0)) + ' AUD';
+  };
+  draw();
+}
 
 const cartPreview = document.querySelector('form.cart-form[data-cart-preview]');
 if (cartPreview) {
@@ -250,8 +287,13 @@ if (buyForm && cartLink) {
   buyForm.addEventListener('submit', event => {
     event.preventDefault();
     if (previewCart) {
-      const count = (Number(sessionStorage.getItem('nexgCart')) || 0) + 1;
-      sessionStorage.setItem('nexgCart', count);
+      const page = document.querySelector('main[data-handle]');
+      const items = readCart();
+      const line = items.find(item => item.handle === page.dataset.handle);
+      if (line) line.qty += 1;
+      else items.push({handle: page.dataset.handle, title: page.dataset.recentTitle, price: Number(page.dataset.recentPrice.replace(/[^0-9.]/g, '')), image: page.dataset.recentImage, url: location.pathname.split('/').pop(), qty: 1});
+      const count = items.reduce((sum, item) => sum + item.qty, 0);
+      localStorage.setItem('nexgCartItems', JSON.stringify(items));
       return added(count);
     }
     button.disabled = true;

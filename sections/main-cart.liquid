@@ -1,7 +1,7 @@
 <main id="main" class="cart-page">
   <h1>Cart</h1>
   {%- if cart.item_count > 0 -%}
-  <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+  <form action="{{ routes.cart_url }}" method="post" class="cart-form cart-layout">
     <ul class="cart-items">
       {%- for item in cart.items -%}
       <li class="cart-item">
@@ -26,16 +26,17 @@
       </li>
       {%- endfor -%}
     </ul>
+    <aside class="cart-summary">
     <p class="cart-total">Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong></p>
     <p class="cart-small">Shipping calculated at checkout.</p>
     <div class="cart-actions">
       <a class="primary" href="{{ routes.root_url }}?view=checkout">Checkout</a>
       <button type="submit" name="update" class="secondary">Update cart</button>
     </div>
+    </aside>
   </form>
   {%- else -%}
-  <p>Your cart is empty.</p>
-  <a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a>
+  <div class="cart-empty"><p>Your cart is empty.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a></div>
   {%- endif -%}
   {% render 'trust-strip' %}
 </main>
