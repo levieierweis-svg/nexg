@@ -741,3 +741,13 @@ header nav .nav-drop a:hover, header nav .nav-drop a:focus-visible { background:
   .hero-card strong { font-size:16px }
   .home-banner .hero-card img { width:46px; height:46px }
 }
+
+.home-banner img { object-position:center 60% }
+.home-banner::before { background:linear-gradient(90deg, rgba(8,9,8,.82), rgba(8,9,8,.45) 30%, transparent 55%) }
+@media (max-width:700px) { .home-banner > picture img { object-position:center top } .home-banner::before { background:linear-gradient(0deg, rgba(8,9,8,.96), rgba(8,9,8,.75) 45%, transparent 80%) } }
+@media (max-width:700px) {
+  .home-banner > picture { inset:0 0 auto 0; height:330px }
+  .home-banner > picture img { object-position:center center }
+  .home-banner::before { background:linear-gradient(0deg, #0e100f 0, #0e100f calc(100% - 330px), rgba(14,16,15,.2) calc(100% - 150px), transparent) }
+  .home-banner { padding-top:230px }
+}
