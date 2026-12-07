@@ -5,7 +5,7 @@
   font-display: swap;
 }
 /* Corner radii */
-:root { --radius:14px; --radius-sm:9px }
+:root { --tile:radial-gradient(circle at 50% 42%,#f3f3f0 0%,#e3e4e0 55%,#cfd1cc 100%); --radius:14px; --radius-sm:9px }
 :root { --ink:#202421; --paper:#f6f5f0; --signal:#f2f2ee; --line:#cbc9c0; --gutter:clamp(20px,5.5vw,96px);
   /* Spacing scale. Use these instead of one-off values. */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
@@ -634,11 +634,11 @@ header .nav-drop a:hover { background:#ffffff14 }
 @media (prefers-reduced-motion:reduce) { .buy-form button, .buy-form button::after { transition:none } .buy-form button:hover::after { display:none } }
 
 /* Product photos: fixed frame so square supplier shots do not push the page down. */
-.pdp-gallery figure:not(.photo-slot) img { aspect-ratio:3/2; object-fit:contain; background:#fff }
+.pdp-gallery figure:not(.photo-slot) img { aspect-ratio:3/2; object-fit:contain; background:var(--tile) }
 .pdp-gallery figure:not(.photo-slot):not(:first-child) img { object-fit:cover; background:#151816 }
 
 /* Product cards with real photos. */
-.listing-card img.photo { aspect-ratio:4/3; object-fit:contain; background:#fff }
+.listing-card img.photo { aspect-ratio:4/3; object-fit:contain; background:var(--tile) }
 .listing-heading h3 { font-size:clamp(22px,1.7vw,28px) }
 .listings { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:var(--grid-gap) }
 .range-heading { margin-top:clamp(26px,3vw,44px) }
@@ -663,7 +663,7 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:#ffffff1
 .hero-featured { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 var(--gutter) clamp(20px,2.6vw,40px); padding:10px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:14px; backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); box-shadow:0 20px 50px rgba(0,0,0,.35) }
 .hero-card { display:flex; align-items:center; gap:12px; padding:8px; border-radius:9px; color:#fff; transition:background-color .15s }
 .hero-card:hover { background:rgba(255,255,255,.12) }
-.home-banner .hero-card img { position:static; z-index:auto; flex:none; width:58px; height:58px; border-radius:7px; object-fit:cover; object-position:center; background:#fff }
+.home-banner .hero-card img { position:static; z-index:auto; flex:none; width:58px; height:58px; border-radius:7px; object-fit:cover; object-position:center; background:var(--tile) }
 .hero-card span { display:grid; gap:3px; min-width:0 }
 .hero-card strong { font:700 18px/1.1 'Barlow Condensed',sans-serif; letter-spacing:.01em }
 .hero-card small { font-size:13px; color:#cfd2cb }
@@ -762,7 +762,7 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:#ffffff1
 .search-row { display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:14px; padding:8px; border-radius:11px; color:#fff; transition:background-color .12s }
 .search-row:first-child { margin-top:10px }
 .search-row:hover, .search-row:focus-visible { background:rgba(255,255,255,.1) }
-.search-row img, .search-row i { width:52px; height:52px; border-radius:8px; object-fit:cover; background:#fff }
+.search-row img, .search-row i { width:52px; height:52px; border-radius:8px; object-fit:cover; background:var(--tile) }
 .search-row i { background:rgba(255,255,255,.08) }
 .search-row strong { font:700 19px/1.15 'Barlow Condensed',sans-serif; letter-spacing:.01em }
 .search-row span { color:#cfd2cb; font-size:14px }
