@@ -1,0 +1,61 @@
+{
+  "handle": "b58-titanium-charge-pipe",
+  "title": "B58 Titanium Charge Pipe, F-Series",
+  "price": "549.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-B58-TITANIUM-CHARGE-PIPE",
+  "type": "Charge pipe",
+  "tags": [
+    "platform:bmw-b58",
+    "type:charge-pipes"
+  ],
+  "platform": "BMW B58",
+  "subtitle": "A titanium charge pipe that replaces the plastic factory pipe on F-series B58 cars.",
+  "description_html": "<p>A titanium charge pipe that replaces the plastic factory pipe on F-series B58 cars. Factory charge pipes are plastic and can crack as boost goes up. This one is built to hold it.</p><ul><li><strong>Titanium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW B58",
+    "Part type: Charge pipe",
+    "Material: Titanium",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "F20 / F22 / F23 | M140i, M240i | 2016+ | B58 3.0T",
+    "F30 / F31 / F34 | 340i | 2016+ | B58 3.0T",
+    "F32 / F33 / F36 | 440i | 2016+ | B58 3.0T"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Can be fitted with hand tools. Allow one to two hours.",
+    "Check every clamp and seal is seated before driving.",
+    "No tune is needed for the pipe on its own."
+  ],
+  "faq": [
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "B58 Titanium Charge Pipe, F-Series | NEXG",
+  "seo_description": "A titanium charge pipe that replaces the plastic factory pipe on F-series B58 cars. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-b58-titanium-charge-pipe-1.webp",
+      "B58 Titanium Charge Pipe, F-Series, supplier photo 1"
+    ],
+    [
+      "p-b58-titanium-charge-pipe-2.webp",
+      "B58 Titanium Charge Pipe, F-Series, supplier photo 2"
+    ],
+    [
+      "p-b58-titanium-charge-pipe-3.webp",
+      "B58 Titanium Charge Pipe, F-Series, supplier photo 3"
+    ],
+    [
+      "p-b58-titanium-charge-pipe-4.webp",
+      "B58 Titanium Charge Pipe, F-Series, supplier photo 4"
+    ]
+  ]
+}

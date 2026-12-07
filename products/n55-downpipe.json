@@ -1,0 +1,65 @@
+{
+  "handle": "n55-downpipe",
+  "title": "N55 Downpipe with Heat Shield",
+  "price": "449.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-N55-DOWNPIPE",
+  "type": "Downpipe",
+  "tags": [
+    "platform:bmw-n55",
+    "type:downpipes"
+  ],
+  "platform": "BMW N54 / N55",
+  "subtitle": "A stainless downpipe with a heat shield for N55 cars with the electronic wastegate turbo.",
+  "description_html": "<p>A stainless downpipe with a heat shield for N55 cars with the electronic wastegate turbo. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW N54 / N55",
+    "Part type: Downpipe",
+    "Material: SS304 stainless steel",
+    "Catalyst: [CONFIRM WITH SUPPLIER]",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "F22 | M235i, M235i xDrive | 2013+ | N55, electronic wastegate",
+    "F32 / F33 | 435i, 435i xDrive | 2013+ | N55, electronic wastegate",
+    "F87 | M2 | 2016+ | N55"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Professional installation recommended. The car needs to be on a hoist.",
+    "A tune is recommended. A check-engine light may appear without one.",
+    "Re-check all bolts and clamps after the first 200–300 km.",
+    "Keep your factory part. You may need it for an inspection, resale or warranty work."
+  ],
+  "faq": [
+    "Q: Do I need a tune?",
+    "A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.",
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "N55 Downpipe with Heat Shield | NEXG",
+  "seo_description": "A stainless downpipe with a heat shield for N55 cars with the electronic wastegate turbo. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-n55-downpipe-1.webp",
+      "N55 Downpipe with Heat Shield, supplier photo 1"
+    ],
+    [
+      "p-n55-downpipe-2.webp",
+      "N55 Downpipe with Heat Shield, supplier photo 2"
+    ],
+    [
+      "p-n55-downpipe-3.webp",
+      "N55 Downpipe with Heat Shield, supplier photo 3"
+    ],
+    [
+      "p-n55-downpipe-4.webp",
+      "N55 Downpipe with Heat Shield, supplier photo 4"
+    ]
+  ]
+}

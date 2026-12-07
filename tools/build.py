@@ -172,7 +172,7 @@ def asset_version():
 def shell(title, body, view=""):
     v = asset_version()
     header = ('<header><a class="wordmark" href="index.html" aria-label="NEXG Performance home"><i aria-hidden="true"></i>NEXG <small>Performance</small></a>'
-              '<nav aria-label="Main"><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Brands</button><div class="nav-drop"><a href="bmw.html">BMW</a><a href="vw.html">Volkswagen</a></div></div><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Shop</button><div class="nav-drop"><a href="catalogue.html">All parts</a><a href="collection-downpipes.html">Downpipes</a><a href="collection-intakes.html">Intakes</a><a href="collection-charge-pipes.html">Charge pipes</a><a href="collection-intercoolers.html">Intercoolers</a><a href="collection-exhausts.html">Exhausts</a><a href="collection-accessories.html">Accessories</a></div></div><a href="enquiries.html">Contact</a><a class="cart-link" data-preview href="cart.html" aria-label="Cart"><svg class="basket" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path class="basket-handle" d="M8.5 9.5 11 4M15.5 9.5 13 4"/><path class="basket-body" d="M3 9.5h18l-1.8 9.2a1.6 1.6 0 0 1-1.6 1.3H6.4a1.6 1.6 0 0 1-1.6-1.3z"/><path class="basket-slats" d="M9 13v4M12 13v4M15 13v4"/></svg><span class="cart-count" hidden>0</span></a></nav></header>')
+              '<nav aria-label="Main"><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Brands</button><div class="nav-drop"><a href="bmw.html">BMW</a><a href="vw.html">Volkswagen</a></div></div><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Shop</button><div class="nav-drop"><a href="catalogue.html">All parts</a><a href="collection-downpipes.html">Downpipes</a><a href="collection-intakes.html">Intakes</a><a href="collection-charge-pipes.html">Charge pipes</a><a href="collection-intercoolers.html">Intercoolers</a><a href="collection-exhausts.html">Exhausts</a><a href="collection-cooling.html">Cooling</a><a href="collection-turbo-engine.html">Turbo and engine</a><a href="collection-accessories.html">Accessories</a></div></div><a href="enquiries.html">Contact</a><a class="cart-link" data-preview href="cart.html" aria-label="Cart"><svg class="basket" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path class="basket-handle" d="M8.5 9.5 11 4M15.5 9.5 13 4"/><path class="basket-body" d="M3 9.5h18l-1.8 9.2a1.6 1.6 0 0 1-1.6 1.3H6.4a1.6 1.6 0 0 1-1.6-1.3z"/><path class="basket-slats" d="M9 13v4M12 13v4M15 13v4"/></svg><span class="cart-count" hidden>0</span></a></nav></header>')
     footer = "<footer>" + convert(read("snippets/site-footer.liquid")) + "</footer>"
     scripts = (f'<script defer src="assets/car-orbit.js?v={v}"></script>' if view in ORBIT_PAGES else "") + f'<script defer src="assets/store.js?v={v}"></script>'
     t = html.escape(title)
@@ -205,9 +205,22 @@ def platform_label(p):
 def product_card(p):
     badge = ' · <em class="badge-offroad">Off-road only</em>' if "offroad-only" in p["tags"] else ""
     plat = html.escape(p.get("platform", "").replace(" · Off-road only", ""))
-    return (f'<a class="listing-card" href="{p["handle"]}.html"><img src="assets/photo-placeholder.svg" alt="" loading="lazy">'
+    img = (f'<img class="photo" src="assets/{html.escape(p["images"][0][0])}" alt="" loading="lazy">' if p.get("images")
+           else '<img src="assets/photo-placeholder.svg" alt="" loading="lazy">')
+    return (f'<a class="listing-card" data-type="{html.escape(p["type"])}" href="{p["handle"]}.html">{img}'
             f'<div class="listing-heading"><h3>{html.escape(p["title"])}</h3><strong>{money(p["price"])}</strong></div>'
             f'<span>{plat}{badge}</span></a>')
+
+
+def all_parts(products):
+    """Catalogue grid of every product, grouped by part type. Stands in for snippets/all-parts.liquid."""
+    out = []
+    for kind in ("Downpipe", "Exhaust", "Charge pipe", "Intake", "Intercooler", "Cooling", "Turbo and engine"):
+        items = [p for p in products if p["type"] == kind]
+        if items:
+            plural = kind if kind in ("Cooling", "Turbo and engine") else kind + "s"
+            out.append(f'<div class="range-heading"><h2>{plural}</h2></div><div class="listings">' + "".join(product_card(p) for p in items) + "</div>")
+    return "".join(out)
 
 
 def product_page(p):
@@ -333,7 +346,8 @@ def main():
     write_theme_zip()
     built = []
     for view, (section, title) in PAGES.items():
-        body = convert(read(f"sections/{section}.liquid"), {"template.suffix": view})
+        src = read(f"sections/{section}.liquid").replace("{% render 'all-parts' %}", "<!--all-parts-->")
+        body = convert(src, {"template.suffix": view}).replace("<!--all-parts-->", all_parts(products))
         out = "index.html" if view == "index" else f"{view}.html"
         write(out, shell(title, body, view))
         built.append(out)

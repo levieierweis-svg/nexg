@@ -1,0 +1,60 @@
+{
+  "handle": "s55-charge-pipes",
+  "title": "S55 Charge Pipes",
+  "price": "449.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-S55-CHARGE-PIPES",
+  "type": "Charge pipe",
+  "tags": [
+    "platform:bmw-s55",
+    "type:charge-pipes"
+  ],
+  "platform": "BMW S55",
+  "subtitle": "Aluminium charge pipes for the F80 M3 and F82 M4, in place of the plastic factory pipes.",
+  "description_html": "<p>Aluminium charge pipes for the F80 M3 and F82 M4, in place of the plastic factory pipes. Factory charge pipes are plastic and can crack as boost goes up. This one is built to hold it.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW S55",
+    "Part type: Charge pipe",
+    "Material: Aluminium",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "F80 | M3 | 2014–2020 | S55 3.0TT",
+    "F82 | M4 | 2014–2020 | S55 3.0TT"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Can be fitted with hand tools. Allow one to two hours.",
+    "Check every clamp and seal is seated before driving.",
+    "No tune is needed for the pipe on its own."
+  ],
+  "faq": [
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "S55 Charge Pipes | NEXG",
+  "seo_description": "Aluminium charge pipes for the F80 M3 and F82 M4, in place of the plastic factory pipes. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-s55-charge-pipes-1.webp",
+      "S55 Charge Pipes, supplier photo 1"
+    ],
+    [
+      "p-s55-charge-pipes-2.webp",
+      "S55 Charge Pipes, supplier photo 2"
+    ],
+    [
+      "p-s55-charge-pipes-3.webp",
+      "S55 Charge Pipes, supplier photo 3"
+    ],
+    [
+      "p-s55-charge-pipes-4.webp",
+      "S55 Charge Pipes, supplier photo 4"
+    ]
+  ]
+}

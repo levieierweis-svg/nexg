@@ -1,0 +1,62 @@
+{
+  "handle": "b58-gen1-manifold",
+  "title": "B58 Gen 1 Charge Air Cooler Manifold",
+  "price": "1899.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-B58-GEN1-MANIFOLD",
+  "type": "Turbo and engine",
+  "tags": [
+    "platform:bmw-b58",
+    "type:turbo-engine"
+  ],
+  "platform": "BMW B58",
+  "subtitle": "A cast intake manifold with a larger built-in charge air cooler for the first-generation B58.",
+  "description_html": "<p>A cast intake manifold with a larger built-in charge air cooler for the first-generation B58. It is a direct replacement for the factory part, built for higher boost and flow.</p><ul><li><strong>Cast aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW B58",
+    "Part type: Turbo and engine",
+    "Material: Cast aluminium",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "F-series | M140i, M240i, 340i, 440i | 2016+ | Gen 1 B58",
+    "G-series | 540i, 640i GT | | Gen 1 B58"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Professional installation recommended.",
+    "A tune may be needed to get the benefit. Ask us if you are unsure.",
+    "Check the box contents before booking installation."
+  ],
+  "faq": [
+    "Q: Do I need a tune?",
+    "A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.",
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "B58 Gen 1 Charge Air Cooler Manifold | NEXG",
+  "seo_description": "A cast intake manifold with a larger built-in charge air cooler for the first-generation B58. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-b58-gen1-manifold-1.webp",
+      "B58 Gen 1 Charge Air Cooler Manifold, supplier photo 1"
+    ],
+    [
+      "p-b58-gen1-manifold-2.webp",
+      "B58 Gen 1 Charge Air Cooler Manifold, supplier photo 2"
+    ],
+    [
+      "p-b58-gen1-manifold-3.webp",
+      "B58 Gen 1 Charge Air Cooler Manifold, supplier photo 3"
+    ],
+    [
+      "p-b58-gen1-manifold-4.webp",
+      "B58 Gen 1 Charge Air Cooler Manifold, supplier photo 4"
+    ]
+  ]
+}

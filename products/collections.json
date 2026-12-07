@@ -1,16 +1,96 @@
 {
   "platforms": [
-    {"handle": "bmw-b58", "title": "BMW B58", "tag": "platform:bmw-b58", "description": "Parts for the BMW B58 3.0-litre turbo six: M240i, 340i, 440i and more."},
-    {"handle": "bmw-b48", "title": "BMW B48", "tag": "platform:bmw-b48", "description": "Parts for the BMW B48 2.0-litre turbo four."},
-    {"handle": "vw-golf-mk7", "title": "VW Golf Mk7/7.5 GTI & R", "tag": "platform:vw-golf-mk7", "description": "Parts for the EA888 Gen 3 Golf GTI and Golf R, Mk7 and Mk7.5."},
-    {"handle": "vw-golf-mk8", "title": "VW Golf Mk8 GTI & R", "tag": "platform:vw-golf-mk8", "description": "Parts for the EA888 Evo4 Golf GTI and Golf R."}
+    {
+      "handle": "bmw-b58",
+      "title": "BMW B58",
+      "tag": "platform:bmw-b58",
+      "description": "Parts for the BMW B58 3.0-litre turbo six: M240i, 340i, 440i and more."
+    },
+    {
+      "handle": "bmw-b48",
+      "title": "BMW B48",
+      "tag": "platform:bmw-b48",
+      "description": "Parts for the BMW B48 2.0-litre turbo four."
+    },
+    {
+      "handle": "vw-golf-mk7",
+      "title": "VW Golf Mk7/7.5 GTI & R",
+      "tag": "platform:vw-golf-mk7",
+      "description": "Parts for the EA888 Gen 3 Golf GTI and Golf R, Mk7 and Mk7.5."
+    },
+    {
+      "handle": "vw-golf-mk8",
+      "title": "VW Golf Mk8 GTI & R",
+      "tag": "platform:vw-golf-mk8",
+      "description": "Parts for the EA888 Evo4 Golf GTI and Golf R."
+    },
+    {
+      "handle": "bmw-s58",
+      "title": "BMW S58",
+      "tag": "platform:bmw-s58",
+      "description": "Parts for the S58 3.0-litre twin-turbo six: G80 M3, G82 M4 and G87 M2."
+    },
+    {
+      "handle": "bmw-s55",
+      "title": "BMW S55",
+      "tag": "platform:bmw-s55",
+      "description": "Parts for the S55 3.0-litre twin-turbo six: F80 M3 and F82 M4."
+    },
+    {
+      "handle": "bmw-n55",
+      "title": "BMW N54 / N55",
+      "tag": "platform:bmw-n55",
+      "description": "Parts for N54 and N55 cars, including the 135i, 235i, 335i and 435i."
+    }
   ],
   "types": [
-    {"handle": "downpipes", "title": "Downpipes", "tag": "type:downpipes", "description": ""},
-    {"handle": "intakes", "title": "Intakes", "tag": "type:intakes", "description": ""},
-    {"handle": "charge-pipes", "title": "Charge Pipes", "tag": "type:charge-pipes", "description": ""},
-    {"handle": "intercoolers", "title": "Intercoolers", "tag": "type:intercoolers", "description": ""},
-    {"handle": "exhausts", "title": "Exhausts", "tag": "type:exhausts", "description": ""},
-    {"handle": "accessories", "title": "Accessories", "tag": "type:accessories", "description": "Centre caps and other finishing parts."}
+    {
+      "handle": "downpipes",
+      "title": "Downpipes",
+      "tag": "type:downpipes",
+      "description": ""
+    },
+    {
+      "handle": "intakes",
+      "title": "Intakes",
+      "tag": "type:intakes",
+      "description": ""
+    },
+    {
+      "handle": "charge-pipes",
+      "title": "Charge Pipes",
+      "tag": "type:charge-pipes",
+      "description": ""
+    },
+    {
+      "handle": "intercoolers",
+      "title": "Intercoolers",
+      "tag": "type:intercoolers",
+      "description": ""
+    },
+    {
+      "handle": "exhausts",
+      "title": "Exhausts",
+      "tag": "type:exhausts",
+      "description": ""
+    },
+    {
+      "handle": "accessories",
+      "title": "Accessories",
+      "tag": "type:accessories",
+      "description": "Centre caps and other finishing parts."
+    },
+    {
+      "handle": "cooling",
+      "title": "Cooling",
+      "tag": "type:cooling",
+      "description": "Radiators and oil coolers."
+    },
+    {
+      "handle": "turbo-engine",
+      "title": "Turbo and Engine",
+      "tag": "type:turbo-engine",
+      "description": "Turbochargers, inlets, manifolds and valves."
+    }
   ]
 }

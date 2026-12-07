@@ -1,0 +1,52 @@
+{
+  "handle": "b48-opf-downpipe",
+  "title": "B48 Downpipe for OPF Cars",
+  "price": "499.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-B48-OPF-DOWNPIPE",
+  "type": "Downpipe",
+  "tags": [
+    "platform:bmw-b48",
+    "type:downpipes"
+  ],
+  "platform": "BMW B48",
+  "subtitle": "A stainless downpipe for later B48 cars built with a petrol particulate filter.",
+  "description_html": "<p>A stainless downpipe for later B48 cars built with a petrol particulate filter. The factory downpipe is the main restriction after the turbo. This one frees it up, for less backpressure and quicker spool.</p><ul><li><strong>SS304 stainless steel</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW B48",
+    "Part type: Downpipe",
+    "Material: SS304 stainless steel",
+    "Catalyst: [CONFIRM WITH SUPPLIER]",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "F30 / F31 / F34 | 3 Series | 2019+ | Cars with OPF",
+    "G01 / G02 | X3, X4 | 2019+ | Cars with OPF"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Professional installation recommended. The car needs to be on a hoist.",
+    "A tune is recommended. A check-engine light may appear without one.",
+    "Re-check all bolts and clamps after the first 200–300 km.",
+    "Keep your factory part. You may need it for an inspection, resale or warranty work."
+  ],
+  "faq": [
+    "Q: Do I need a tune?",
+    "A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.",
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "B48 Downpipe for OPF Cars | NEXG",
+  "seo_description": "A stainless downpipe for later B48 cars built with a petrol particulate filter. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-b48-opf-downpipe-1.webp",
+      "B48 Downpipe for OPF Cars, supplier photo 1"
+    ]
+  ]
+}

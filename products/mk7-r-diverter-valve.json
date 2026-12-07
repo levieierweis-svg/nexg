@@ -1,0 +1,61 @@
+{
+  "handle": "mk7-r-diverter-valve",
+  "title": "Mk7 Golf R Diverter Valve",
+  "price": "129.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-MK7-R-DIVERTER-VALVE",
+  "type": "Turbo and engine",
+  "tags": [
+    "platform:vw-golf-mk7",
+    "type:turbo-engine"
+  ],
+  "platform": "VW Golf Mk7 / Mk7.5",
+  "subtitle": "A billet diverter valve that replaces the factory unit on the Mk7 Golf R.",
+  "description_html": "<p>A billet diverter valve that replaces the factory unit on the Mk7 Golf R. It is a direct replacement for the factory part, built for higher boost and flow.</p><ul><li><strong>Billet aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: VW Golf Mk7 / Mk7.5",
+    "Part type: Turbo and engine",
+    "Material: Billet aluminium",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "Mk7 | Golf R | | EA888 2.0 TSI"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Professional installation recommended.",
+    "A tune may be needed to get the benefit. Ask us if you are unsure.",
+    "Check the box contents before booking installation."
+  ],
+  "faq": [
+    "Q: Do I need a tune?",
+    "A: A tune is recommended. Without one you may see a check-engine light and you won’t get the full gain.",
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "Mk7 Golf R Diverter Valve | NEXG",
+  "seo_description": "A billet diverter valve that replaces the factory unit on the Mk7 Golf R. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-mk7-r-diverter-valve-1.webp",
+      "Mk7 Golf R Diverter Valve, supplier photo 1"
+    ],
+    [
+      "p-mk7-r-diverter-valve-2.webp",
+      "Mk7 Golf R Diverter Valve, supplier photo 2"
+    ],
+    [
+      "p-mk7-r-diverter-valve-3.webp",
+      "Mk7 Golf R Diverter Valve, supplier photo 3"
+    ],
+    [
+      "p-mk7-r-diverter-valve-4.webp",
+      "Mk7 Golf R Diverter Valve, supplier photo 4"
+    ]
+  ]
+}

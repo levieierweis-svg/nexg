@@ -1,0 +1,11 @@
+{%- comment -%} Every product in the store, as cards. Used on the catalogue page. {%- endcomment -%}
+<div class="range-heading"><h2>All parts</h2></div>
+<div class="listings">
+{%- for product in collections.all.products -%}
+  <a class="listing-card" data-type="{{ product.type | escape }}" href="{{ product.url }}">
+    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: product.title }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
+    <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
+    <span>{{ product.metafields.nexg.platform.value | escape }}</span>
+  </a>
+{%- endfor -%}
+</div>

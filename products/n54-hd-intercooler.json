@@ -1,0 +1,60 @@
+{
+  "handle": "n54-hd-intercooler",
+  "title": "N54 / N55 HD Intercooler, E-Series",
+  "price": "549.00",
+  "price_is_placeholder": true,
+  "sku": "NXG-N54-HD-INTERCOOLER",
+  "type": "Intercooler",
+  "tags": [
+    "platform:bmw-n55",
+    "type:intercoolers"
+  ],
+  "platform": "BMW N54 / N55",
+  "subtitle": "A heavy-duty bolt-in intercooler for the E-series 135i and 335i.",
+  "description_html": "<p>A heavy-duty bolt-in intercooler for the E-series 135i and 335i. A bigger core keeps intake temperatures lower and more consistent, run after run.</p><ul><li><strong>Aluminium</strong> construction.</li><li><strong>Direct fit</strong> for the cars in the fitment table.</li><li><strong>1-year warranty</strong> against manufacturing defects.</li></ul>",
+  "specs": [
+    "Platform: BMW N54 / N55",
+    "Part type: Intercooler",
+    "Material: Aluminium",
+    "Warranty: 1 year",
+    "In the box: [CONFIRM WITH SUPPLIER]"
+  ],
+  "fitment": [
+    "E82 | 135i | | N54 and N55",
+    "E90 / E92 | 335i | | N54 and N55"
+  ],
+  "fitment_note": "Fitment is taken from the supplier listing. We confirm it against your build date and VIN before the order ships.",
+  "install_notes": [
+    "Professional installation recommended. The front bumper usually has to come off.",
+    "Check every hose and clamp is seated before driving.",
+    "A tune gets the most from it, but is not required."
+  ],
+  "faq": [
+    "Q: How do you check fitment?",
+    "A: You enter your model, chassis code and build date at checkout. We check them against the part before it ships, and contact you if anything doesn’t match.",
+    "Q: How long does delivery take?",
+    "A: Tracked shipping, usually 8–10 business days.",
+    "Q: What does the warranty cover?",
+    "A: 12 months against manufacturing defects. Claims need photos or video. A replacement is the standard fix. See Returns & Warranty for details."
+  ],
+  "seo_title": "N54 / N55 HD Intercooler, E-Series | NEXG",
+  "seo_description": "A heavy-duty bolt-in intercooler for the E-series 135i and 335i. 1-year warranty, fitment checked, tracked delivery.",
+  "images": [
+    [
+      "p-n54-hd-intercooler-1.webp",
+      "N54 / N55 HD Intercooler, E-Series, supplier photo 1"
+    ],
+    [
+      "p-n54-hd-intercooler-2.webp",
+      "N54 / N55 HD Intercooler, E-Series, supplier photo 2"
+    ],
+    [
+      "p-n54-hd-intercooler-3.webp",
+      "N54 / N55 HD Intercooler, E-Series, supplier photo 3"
+    ],
+    [
+      "p-n54-hd-intercooler-4.webp",
+      "N54 / N55 HD Intercooler, E-Series, supplier photo 4"
+    ]
+  ]
+}

@@ -100,3 +100,7 @@ To re-render the Golf (e.g. after changing hotspot positions in `snippets/golf-b
 python3 tools/capture/server.py      # then open http://localhost:8766/tools/capture/capture.html?car=golf
 ```
 In the browser console, run `await captureCar()` for frames and hotspots, or `await captureCar({images:false})` for hotspots only. It needs an internet connection, because it loads the Sketchfab model.
+
+## Supplier parts added in bulk
+
+The 46 parts with `"price_is_placeholder": true` in `products/*.json` were added from the FY MOTO range. Their prices are estimates and their fitment comes from the supplier's listing titles, so confirm both before launch. Their photos (`assets/p-*.webp`) are the supplier's own and carry its watermark. `tools/build.py` shows a product's `images` in its gallery and on its card; products without `images` show the "photo needed" slots.
