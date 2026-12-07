@@ -666,7 +666,7 @@ if (shots.length) {
   v.addEventListener('ended', function () {
     if (q.matches) return;
     banner.classList.add('outro');
-    timer = setTimeout(restart, 3600);
+    timer = setTimeout(restart, 5800);
   });
   apply();
   if (q.addEventListener) q.addEventListener('change', apply);

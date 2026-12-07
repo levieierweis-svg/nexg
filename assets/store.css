@@ -1056,18 +1056,20 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 @media (max-width:380px) { .wordmark img { height:18px } }
 
 /* Banner outro: the logo is drawn stroke by stroke, filled in, then fades before the film restarts */
-.hero-outro { position:absolute; inset:0; z-index:-1; display:grid; place-items:center; padding-left:44%; padding-right:var(--gutter); padding-bottom:clamp(90px,9vw,130px); background:rgba(8,9,8,0); transition:background-color .7s ease; pointer-events:none }
+.hero-outro { position:absolute; inset:0; z-index:-1; display:grid; place-items:center; padding-inline:var(--gutter); padding-bottom:clamp(90px,9vw,130px); background:rgba(8,9,8,0); transition:background-color .7s ease; pointer-events:none }
 .home-banner.outro .hero-outro { background:rgba(8,9,8,.9) }
 .hero-logo { position:relative; width:min(100%,600px); aspect-ratio:1738/284; opacity:0 }
 .hero-logo svg { position:absolute; inset:0; display:block; width:100%; height:100%; overflow:visible }
 .hero-logo-line path { fill:none; stroke:#fff; stroke-width:1.5px; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1 }
 .hero-logo-line path.r { stroke:#FD0B0F }
 .hero-logo-fill { clip-path:polygon(0 0, 0 0, -18% 100%, 0 100%) }
-.home-banner.outro .hero-logo { animation:hero-logo 3.6s cubic-bezier(.2,.7,.2,1) both }
+.home-banner.outro .hero-logo { animation:hero-logo 5.8s cubic-bezier(.2,.7,.2,1) both }
 .home-banner.outro .hero-logo-line path { animation:hero-draw 1s var(--d,.3s) cubic-bezier(.6,0,.2,1) forwards }
 .home-banner.outro .hero-logo-fill { animation:hero-wipe .75s 1.55s cubic-bezier(.5,0,.2,1) both }
 @keyframes hero-draw { to { stroke-dashoffset:0 } }
 @keyframes hero-wipe { from { clip-path:polygon(0 0, 0 0, -18% 100%, 0 100%) } to { clip-path:polygon(0 0, 118% 0, 100% 100%, 0 100%) } }
-@keyframes hero-logo { 0% { opacity:1; transform:scale(1.05) } 60% { opacity:1; transform:scale(1) } 84% { opacity:1; transform:scale(1) } 100% { opacity:0; transform:scale(1) } }
+@keyframes hero-logo { 0% { opacity:1; transform:scale(1.05) } 40% { opacity:1; transform:scale(1) } 90% { opacity:1; transform:scale(1) } 100% { opacity:0; transform:scale(1) } }
 @media (max-width:700px) { .hero-outro { inset:0 0 auto 0; height:330px; padding:0 var(--gutter) } .hero-logo { width:min(100%,300px) } }
 @media (prefers-reduced-motion:reduce) { .hero-outro { display:none } }
+/* On wide screens the centred logo takes the headline's place for the outro; the button stays */
+@media (min-width:701px) { .banner-heading h1, .banner-heading .banner-sub { transition:opacity .6s ease } .home-banner.outro .banner-heading h1, .home-banner.outro .banner-heading .banner-sub { opacity:0 } }
