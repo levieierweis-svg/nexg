@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:audi",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Audi",
+    "model:RS3 / TT RS"
   ],
   "platform": "Audi",
   "subtitle": "A larger front-mount intercooler for the RS3 8V and TT RS 8S.",

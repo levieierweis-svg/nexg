@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:nissan",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Nissan",
+    "model:370Z"
   ],
   "platform": "Nissan",
   "subtitle": "A stainless mid-pipe for the 370Z and Infiniti G37 / Q50 3.7.",

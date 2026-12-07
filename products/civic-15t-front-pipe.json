@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:honda",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Honda",
+    "model:Civic 1.5T"
   ],
   "platform": "Honda",
   "subtitle": "An upgraded stainless front pipe for the 11th-generation Civic 1.5T and Acura Integra.",

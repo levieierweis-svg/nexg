@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:ford",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Ford",
+    "model:Focus ST"
   ],
   "platform": "Ford",
   "subtitle": "A 3″ stainless downpipe with a 200-cell catalyst for the Focus ST.",

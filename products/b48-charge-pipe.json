@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:bmw-b48",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:BMW",
+    "model:B48"
   ],
   "platform": "BMW B48",
   "subtitle": "An aluminium charge pipe that replaces the plastic factory pipe on the F30 320i and 330i.",

@@ -18,23 +18,6 @@ if (topic) {
   topic.addEventListener('change', showFields);
   showFields();
 }
-const preview = document.querySelector('form[data-preview]');
-if (preview) {
-  preview.addEventListener('submit', event => {
-    event.preventDefault();
-    const enquiry = Array.from(new FormData(preview), ([field, value]) =>
-      field.replace(/^contact\[(.*)\]$/, '$1') + ': ' + value
-    ).join('\n');
-    const url = URL.createObjectURL(new Blob(['NEXG enquiry\n' + enquiry], {type: 'text/plain'}));
-    const download = document.createElement('a');
-    download.href = url;
-    download.download = 'NEXG-enquiry.txt';
-    download.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    document.querySelector('#status').textContent = 'Enquiry saved to your downloads. This preview keeps your details on your device.';
-  });
-}
-
 const viewer = document.querySelector('.car-viewer');
 if (viewer) {
   const scenes = [...viewer.querySelectorAll('.build-panel')];
@@ -300,4 +283,176 @@ if (finder) {
 const fitModel = document.querySelector('.fitment-check input[name="attributes[Model]"]');
 if (fitModel && !fitModel.value) {
   try { const car = JSON.parse(localStorage.getItem('nexg-car') || 'null'); if (car && car.model) fitModel.value = car.model; } catch {}
+}
+
+// Contact form: send, then swap the fields for a tick.
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const card = contactForm.querySelector('.contact-card');
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const done = () => { card.classList.add('is-sending'); setTimeout(() => { card.classList.add('is-sent'); card.querySelector('.contact-done').focus?.(); }, 420); };
+    if (contactForm.hasAttribute('data-contact-preview')) { done(); return; }
+    const button = contactForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    fetch(contactForm.action, {method: 'POST', body: new FormData(contactForm)})
+      .then(r => { if (!r.ok) throw new Error(); done(); })
+      .catch(() => contactForm.submit());
+  });
+}
+
+// Products page: brand and platform filters, sort, grid size.
+const productsBar = document.querySelector('[data-products-bar]');
+const productGrid = document.querySelector('[data-product-grid]');
+if (productsBar && productGrid) {
+  const cards = [...productGrid.children];
+  cards.forEach((card, i) => { card.dataset.order = i; });
+  const split = v => (v || '').split('|').filter(Boolean);
+  const picked = { brand: new Set(), model: new Set() };
+  const params = new URLSearchParams(location.search);
+  split(params.get('brand')).forEach(v => picked.brand.add(v));
+  split(params.get('model')).forEach(v => picked.model.add(v));
+  const count = productsBar.querySelector('.products-count');
+  const clear = productsBar.querySelector('.filter-clear');
+  const empty = document.querySelector('.products-empty');
+  const sort = productsBar.querySelector('.products-sort select');
+  const drops = { brand: productsBar.querySelector('[data-filter="brand"]'), model: productsBar.querySelector('[data-filter="model"]') };
+  const brands = [...new Set(cards.flatMap(c => split(c.dataset.brand)))].sort();
+  const modelsOf = brand => [...new Set(cards.filter(c => split(c.dataset.brand).includes(brand)).flatMap(c => split(c.dataset.model)))].sort();
+  const option = (group, value) => {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox'; box.value = value; box.checked = picked[group].has(value);
+    box.addEventListener('change', () => { box.checked ? picked[group].add(value) : picked[group].delete(value); if (group === 'brand') drawModels(); apply(); });
+    label.append(box, value);
+    return label;
+  };
+  function drawModels() {
+    const list = drops.model.querySelector('.filter-drop');
+    list.textContent = '';
+    const shown = picked.brand.size ? brands.filter(b => picked.brand.has(b)) : brands;
+    const valid = new Set();
+    shown.forEach(brand => {
+      const head = document.createElement('strong'); head.textContent = brand; list.append(head);
+      modelsOf(brand).forEach(m => { valid.add(m); list.append(option('model', m)); });
+    });
+    [...picked.model].forEach(m => { if (!valid.has(m)) picked.model.delete(m); });
+  }
+  function apply() {
+    let shown = 0;
+    cards.forEach(card => {
+      const ok = (!picked.brand.size || split(card.dataset.brand).some(b => picked.brand.has(b))) &&
+                 (!picked.model.size || split(card.dataset.model).some(m => picked.model.has(m)));
+      card.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = shown + (shown === 1 ? ' item' : ' items');
+    empty.hidden = shown !== 0;
+    clear.hidden = !picked.brand.size && !picked.model.size;
+    Object.keys(drops).forEach(g => { drops[g].querySelector('button').dataset.count = picked[g].size || ''; });
+    const url = new URL(location.href);
+    ['brand', 'model'].forEach(g => picked[g].size ? url.searchParams.set(g, [...picked[g]].join('|')) : url.searchParams.delete(g));
+    history.replaceState(null, '', url);
+  }
+  brands.forEach(b => drops.brand.querySelector('.filter-drop').append(option('brand', b)));
+  drawModels(); apply();
+  Object.values(drops).forEach(drop => {
+    const button = drop.querySelector('button');
+    button.addEventListener('click', () => {
+      const open = !drop.classList.contains('open');
+      Object.values(drops).forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      drop.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.filter')) Object.values(drops).forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') Object.values(drops).forEach(d => d.classList.remove('open')); });
+  clear.addEventListener('click', () => { picked.brand.clear(); picked.model.clear(); drops.brand.querySelectorAll('input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
+  sort.addEventListener('change', () => {
+    const by = { 'price-asc': (a, b) => a.dataset.price - b.dataset.price, 'price-desc': (a, b) => b.dataset.price - a.dataset.price,
+      az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[sort.value] || ((a, b) => a.dataset.order - b.dataset.order);
+    [...cards].sort(by).forEach(card => productGrid.append(card));
+  });
+  const toggles = [...productsBar.querySelectorAll('[data-grid]')];
+  const setGrid = size => { productGrid.classList.toggle('grid-small', size === 'small'); toggles.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.grid === size))); try { localStorage.setItem('nexgGrid', size); } catch {} };
+  toggles.forEach(t => t.addEventListener('click', () => setGrid(t.dataset.grid)));
+  try { if (localStorage.getItem('nexgGrid') === 'small') setGrid('small'); } catch {}
+}
+
+// Recently viewed products, kept on this device.
+const recentKey = 'nexgRecent';
+const readRecent = () => { try { return JSON.parse(localStorage.getItem(recentKey) || '[]'); } catch { return []; } };
+const pdpMain = document.querySelector('main[data-recent-title]');
+if (pdpMain) {
+  const item = { title: pdpMain.dataset.recentTitle, price: pdpMain.dataset.recentPrice, image: pdpMain.dataset.recentImage, url: location.pathname };
+  try { localStorage.setItem(recentKey, JSON.stringify([item, ...readRecent().filter(r => r.url !== item.url)].slice(0, 6))); } catch {}
+}
+
+// Product search window.
+const searchOpen = document.querySelector('.search-open');
+if (searchOpen) {
+  const isPreview = Boolean(document.querySelector('.cart-link[data-preview]'));
+  const layer = document.createElement('div');
+  layer.className = 'search-layer'; layer.hidden = true;
+  layer.innerHTML = '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search products"><div class="search-field"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Search products" aria-label="Search products" autocomplete="off"><button type="button" class="search-close" aria-label="Close search">✕</button></div><div class="search-body"></div></div>';
+  document.body.append(layer);
+  const input = layer.querySelector('input');
+  const body = layer.querySelector('.search-body');
+  let index = null, timer = 0, run = 0;
+  const row = item => {
+    const a = document.createElement('a'); a.className = 'search-row'; a.href = item.url;
+    if (item.image) { const img = document.createElement('img'); img.src = item.image; img.alt = ''; a.append(img); } else a.append(document.createElement('i'));
+    const name = document.createElement('strong'); name.textContent = item.title;
+    const price = document.createElement('span'); price.textContent = item.price || '';
+    a.append(name, price); return a;
+  };
+  const list = (title, items, onClear) => {
+    body.textContent = '';
+    if (title) {
+      const head = document.createElement('div'); head.className = 'search-head';
+      const h = document.createElement('strong'); h.textContent = title; head.append(h);
+      if (onClear) { const c = document.createElement('button'); c.type = 'button'; c.textContent = 'Clear'; c.addEventListener('click', onClear); head.append(c); }
+      body.append(head);
+    }
+    items.forEach(item => body.append(row(item)));
+  };
+  const showRecent = () => {
+    const recent = readRecent();
+    if (!recent.length) { body.textContent = ''; return; }
+    list('Recently viewed', recent, () => { try { localStorage.removeItem(recentKey); } catch {} body.textContent = ''; input.focus(); });
+  };
+  const noMatch = () => { body.innerHTML = '<p class="search-none">No matches. <a href="' + (isPreview ? 'enquiries.html' : '/?view=enquiries') + '">Ask us to source it</a>.</p>'; };
+  function search() {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { showRecent(); return; }
+    const mine = ++run;
+    if (isPreview) {
+      (index ? Promise.resolve(index) : fetch('search.json').then(r => r.json()).then(d => (index = d))).then(data => {
+        if (mine !== run) return;
+        const flat = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+        const words = flat(q).split(/\s+/).filter(Boolean);
+        const hits = data.filter(p => { const text = flat(p.title + ' ' + p.terms); return words.every(w => text.includes(w)); }).slice(0, 8);
+        hits.length ? list('', hits) : noMatch();
+      }).catch(noMatch);
+    } else {
+      fetch('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product&resources[limit]=8').then(r => r.json()).then(d => {
+        if (mine !== run) return;
+        const hits = (d.resources.results.products || []).map(p => ({ title: p.title, url: p.url, image: p.image, price: p.price ? 'A$' + Number(p.price).toLocaleString() : '' }));
+        hits.length ? list('', hits) : noMatch();
+      }).catch(noMatch);
+    }
+  }
+  const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); searchOpen.focus(); };
+  searchOpen.addEventListener('click', () => { layer.hidden = false; input.value = ''; showRecent(); requestAnimationFrame(() => { layer.classList.add('open'); input.focus(); }); });
+  layer.addEventListener('click', e => { if (e.target === layer || e.target.closest('.search-close')) close(); });
+  layer.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 140); });
+}
+
+// Fade sections and cards in as they scroll into view.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watch = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); watch.unobserve(entry.target); }
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('main > section:not(.home-banner), main > .trust-strip, .pdp-details > section, .listing-card, .pick, .why details, .footer-grid > *').forEach(el => {
+    if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add('rv'); watch.observe(el); }
+  });
 }

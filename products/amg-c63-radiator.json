@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:mercedes-amg",
-    "type:cooling"
+    "type:cooling",
+    "brand:Mercedes-AMG",
+    "model:C63"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "An aluminium radiator for the W205 C63 AMG.",

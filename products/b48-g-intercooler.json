@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:bmw-b48",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:BMW",
+    "model:B48"
   ],
   "platform": "BMW B48",
   "subtitle": "An upgraded intercooler for G-series B48 3 Series, 4 Series and Z4.",

@@ -8,7 +8,10 @@
   "tags": [
     "platform:bmw-b58",
     "platform:bmw-b48",
-    "type:cooling"
+    "type:cooling",
+    "brand:BMW",
+    "model:B58",
+    "model:B48"
   ],
   "platform": "BMW B58 · BMW B48",
   "subtitle": "An aluminium engine radiator for F-series B48 and B58 cars.",

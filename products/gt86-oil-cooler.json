@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:toyota",
-    "type:cooling"
+    "type:cooling",
+    "brand:Toyota",
+    "model:GT86 / BRZ"
   ],
   "platform": "Toyota",
   "subtitle": "An engine oil cooler kit for the Toyota GT86 and Subaru BRZ.",

@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:bmw-b58",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58",
   "subtitle": "A stainless mid-pipe for G-series B58 cars, between the downpipe and the rear section.",

@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A 2.5″ aluminium turbo outlet pipe kit that replaces the restrictive factory outlet on the Mk7 Golf.",

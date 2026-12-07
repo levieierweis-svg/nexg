@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:audi",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Audi",
+    "model:RS6 / RS7"
   ],
   "platform": "Audi",
   "subtitle": "Catted stainless downpipes for RS6 and RS7 C8 cars without a particulate filter.",

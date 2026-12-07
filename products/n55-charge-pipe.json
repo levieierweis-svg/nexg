@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:bmw-n55",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:BMW",
+    "model:N54 / N55"
   ],
   "platform": "BMW N54 / N55",
   "subtitle": "An aluminium charge pipe for F-series N55 cars, including xDrive.",

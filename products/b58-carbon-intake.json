@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:bmw-b58",
-    "type:intakes"
+    "type:intakes",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58",
   "subtitle": "A carbon fibre intake kit for the F30 340i and F32 440i.",

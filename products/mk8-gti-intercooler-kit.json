@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:vw-golf-mk8",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Volkswagen",
+    "model:Golf Mk8"
   ],
   "platform": "VW Golf Mk8",
   "subtitle": "A tube-and-fin intercooler kit for the Mk8 Golf GTI.",

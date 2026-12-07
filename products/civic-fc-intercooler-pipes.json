@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:honda",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:Honda",
+    "model:Civic 1.5T"
   ],
   "platform": "Honda",
   "subtitle": "An aluminium intercooler pipe kit for the 10th-generation Civic 1.5T.",

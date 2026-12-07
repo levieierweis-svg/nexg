@@ -7,7 +7,9 @@
   "type": "Turbo and engine",
   "tags": [
     "platform:bmw-b58",
-    "type:turbo-engine"
+    "type:turbo-engine",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58",
   "subtitle": "An upgraded bolt-on turbocharger for the first-generation B58.",

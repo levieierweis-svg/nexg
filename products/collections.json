@@ -127,6 +127,18 @@
       "title": "Turbo and Engine",
       "tag": "type:turbo-engine",
       "description": "Turbochargers, inlets, manifolds and valves."
+    },
+    {
+      "handle": "body-kits",
+      "title": "Body kits",
+      "tag": "type:body-kits",
+      "description": ""
+    },
+    {
+      "handle": "carbon",
+      "title": "Carbon",
+      "tag": "type:carbon",
+      "description": ""
     }
   ]
 }

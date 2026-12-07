@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:honda",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Honda",
+    "model:Civic Type R"
   ],
   "platform": "Honda",
   "subtitle": "A stainless downpipe for the FK8 Civic Type R.",

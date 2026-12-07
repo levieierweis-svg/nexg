@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:toyota",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Toyota",
+    "model:GR Yaris"
   ],
   "platform": "Toyota",
   "subtitle": "An upgraded intercooler kit for the GR Yaris.",

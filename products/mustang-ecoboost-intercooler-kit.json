@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:ford",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Ford",
+    "model:Mustang EcoBoost"
   ],
   "platform": "Ford",
   "subtitle": "A front-mount intercooler kit for the Mustang 2.3 EcoBoost.",

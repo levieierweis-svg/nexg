@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:nissan",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Nissan",
+    "model:GT-R R35"
   ],
   "platform": "Nissan",
   "subtitle": "A pair of stainless downpipes for the R35 GT-R.",

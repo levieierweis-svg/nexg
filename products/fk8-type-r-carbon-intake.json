@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:honda",
-    "type:intakes"
+    "type:intakes",
+    "brand:Honda",
+    "model:Civic Type R"
   ],
   "platform": "Honda",
   "subtitle": "A carbon fibre cold air intake for the FK8 Civic Type R.",

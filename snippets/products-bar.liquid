@@ -1,0 +1,8 @@
+<div class="products-bar" data-products-bar>
+  <div class="filter" data-filter="brand"><button type="button" aria-expanded="false">Brand<i aria-hidden="true"></i></button><div class="filter-drop"></div></div>
+  <div class="filter" data-filter="model"><button type="button" aria-expanded="false">Platform<i aria-hidden="true"></i></button><div class="filter-drop"></div></div>
+  <button type="button" class="filter-clear" hidden>Clear</button>
+  <span class="products-count" role="status"></span>
+  <label class="products-sort"><span class="sr-only">Sort</span><select aria-label="Sort"><option value="">Sort</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="az">Name, A to Z</option></select></label>
+  <div class="grid-toggle" role="group" aria-label="Grid size"><button type="button" data-grid="large" aria-label="Large grid" aria-pressed="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button><button type="button" data-grid="small" aria-label="Small grid" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g>{% for y in (0..2) %}{% for x in (0..2) %}<rect x="{{ x | times: 5 | plus: 1.5 }}" y="{{ y | times: 5 | plus: 1.5 }}" width="3" height="3" rx=".8"/>{% endfor %}{% endfor %}</g></svg></button></div>
+</div>

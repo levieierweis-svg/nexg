@@ -7,7 +7,10 @@
   "type": "Exhaust",
   "tags": [
     "platform:nissan",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Nissan",
+    "model:350Z",
+    "model:370Z"
   ],
   "platform": "Nissan",
   "subtitle": "Stainless long-tube headers for VQ35 and VQ37 cars, including the 350Z and 370Z.",

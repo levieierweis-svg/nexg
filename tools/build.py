@@ -33,7 +33,7 @@ SITE_DESC = ("Downpipes, intakes, charge pipes and cooling. "
 # view name -> (section file, page title)
 PAGES = {
     "index": ("storefront", "Performance car parts"),
-    "catalogue": ("catalogue", "Parts catalogue"),
+    "catalogue": ("catalogue", "Products"),
     "bmw": ("bmw", "BMW parts"),
     "vw": ("vw", "Volkswagen parts"),
     "builds": ("builds", "Choose your build"),
@@ -141,7 +141,7 @@ def convert(src, ctx=None):
         prev = s
         s = BLOCK_RE.sub(lambda m: resolve_block(m, ctx), s)
     s = re.sub(TAG + r"form\b(?:(?!%\}).)*?" + END,
-               '<form data-preview><p class="preview-note">Local preview saves a copy of your enquiry on this device.</p>', s)
+               '<form class="contact-form" data-contact-preview>', s)
     s = re.sub(TAG + r"endform" + END, "</form>", s)
     s = re.sub(r"\{\{-?\s*'([^']+)'\s*\|\s*asset_url\s*-?\}\}", r"assets/\1", s)
     s = re.sub(r"\{\{-?\s*settings\.\w+\s*\|\s*default:\s*'((?:[^'\\]|\\.)*)'\s*-?\}\}",
@@ -172,7 +172,7 @@ def asset_version():
 def shell(title, body, view=""):
     v = asset_version()
     header = ('<header><a class="wordmark" href="index.html" aria-label="NEXG Performance home"><i aria-hidden="true"></i>NEXG <small>Performance</small></a>'
-              '<a class="header-contact" href="enquiries.html">Contact</a><nav aria-label="Main"><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Brands</button><div class="nav-drop"><a href="bmw.html">BMW</a><a href="vw.html">Volkswagen</a><a href="collection-honda.html">Honda</a><a href="collection-nissan.html">Nissan</a><a href="collection-audi.html">Audi</a><a href="collection-mercedes-amg.html">Mercedes-AMG</a><a href="collection-ford.html">Ford</a><a href="collection-toyota.html">Toyota</a></div></div><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Shop</button><div class="nav-drop"><a href="catalogue.html">All parts</a><a href="collection-downpipes.html">Downpipes</a><a href="collection-intakes.html">Intakes</a><a href="collection-charge-pipes.html">Charge pipes</a><a href="collection-intercoolers.html">Intercoolers</a><a href="collection-exhausts.html">Exhausts</a><a href="collection-cooling.html">Cooling</a><a href="collection-turbo-engine.html">Turbo and engine</a><a href="collection-accessories.html">Accessories</a></div></div><div class="cart-menu"><a class="cart-link" data-preview href="cart.html" aria-label="Cart"><svg class="basket" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path class="basket-handle" d="M8.5 9.5 11 4M15.5 9.5 13 4"/><path class="basket-body" d="M3 9.5h18l-1.8 9.2a1.6 1.6 0 0 1-1.6 1.3H6.4a1.6 1.6 0 0 1-1.6-1.3z"/><path class="basket-slats" d="M9 13v4M12 13v4M15 13v4"/></svg><span class="cart-count" hidden>0</span></a><div class="nav-drop"><a href="cart.html">View cart</a><a href="checkout.html">Checkout</a></div></div></nav></header>')
+              '<a class="header-contact" href="enquiries.html">Contact</a><nav aria-label="Main"><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Brands</button><div class="nav-drop"><a href="bmw.html">BMW</a><a href="vw.html">Volkswagen</a><a href="collection-honda.html">Honda</a><a href="collection-nissan.html">Nissan</a><a href="collection-audi.html">Audi</a><a href="collection-mercedes-amg.html">Mercedes-AMG</a><a href="collection-ford.html">Ford</a><a href="collection-toyota.html">Toyota</a></div></div><div class="nav-menu"><button type="button" class="nav-top" aria-expanded="false">Shop</button><div class="nav-drop"><a href="catalogue.html">All parts</a><a href="collection-downpipes.html">Downpipes</a><a href="collection-intakes.html">Intakes</a><a href="collection-charge-pipes.html">Charge pipes</a><a href="collection-intercoolers.html">Intercoolers</a><a href="collection-exhausts.html">Exhausts</a><a href="collection-cooling.html">Cooling</a><a href="collection-turbo-engine.html">Turbo and engine</a><a href="collection-accessories.html">Accessories</a></div></div><button type="button" class="search-open" aria-label="Search products"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><div class="cart-menu"><a class="cart-link" data-preview href="cart.html" aria-label="Cart"><svg class="basket" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path class="basket-handle" d="M8.5 9.5 11 4M15.5 9.5 13 4"/><path class="basket-body" d="M3 9.5h18l-1.8 9.2a1.6 1.6 0 0 1-1.6 1.3H6.4a1.6 1.6 0 0 1-1.6-1.3z"/><path class="basket-slats" d="M9 13v4M12 13v4M15 13v4"/></svg><span class="cart-count" hidden>0</span></a><div class="nav-drop"><a href="cart.html">View cart</a><a href="checkout.html">Checkout</a></div></div></nav></header>')
     footer = "<footer>" + convert(read("snippets/site-footer.liquid")) + "</footer>"
     scripts = (f'<script defer src="assets/car-orbit.js?v={v}"></script>' if view in ORBIT_PAGES else "") + f'<script defer src="assets/store.js?v={v}"></script>'
     t = html.escape(title)
@@ -202,25 +202,29 @@ def platform_label(p):
     return p.get("platform", "")
 
 
+def tag_values(p, prefix):
+    return [t.split(":", 1)[1] for t in p["tags"] if t.startswith(prefix + ":")]
+
+
 def product_card(p):
     badge = ' · <em class="badge-offroad">Off-road only</em>' if "offroad-only" in p["tags"] else ""
     plat = html.escape(p.get("platform", "").replace(" · Off-road only", ""))
     img = (f'<img class="photo" src="assets/{html.escape(p["images"][0][0])}" alt="" loading="lazy">' if p.get("images")
            else '<img src="assets/photo-placeholder.svg" alt="" loading="lazy">')
-    return (f'<a class="listing-card" data-type="{html.escape(p["type"])}" href="{p["handle"]}.html">{img}'
+    data = (f' data-brand="{html.escape("|".join(tag_values(p, "brand")))}" data-model="{html.escape("|".join(tag_values(p, "model")))}"'
+            f' data-price="{float(p["price"]):g}"')
+    return (f'<a class="listing-card" data-type="{html.escape(p["type"])}"{data} href="{p["handle"]}.html">{img}'
             f'<div class="listing-heading"><h3>{html.escape(p["title"])}</h3><strong>{money(p["price"])}</strong></div>'
             f'<span>{plat}{badge}</span></a>')
 
 
 def all_parts(products):
-    """Catalogue grid of every product, grouped by part type. Stands in for snippets/all-parts.liquid."""
-    out = []
-    for kind in ("Downpipe", "Exhaust", "Charge pipe", "Intake", "Intercooler", "Cooling", "Turbo and engine"):
-        items = [p for p in products if p["type"] == kind]
-        if items:
-            plural = kind if kind in ("Cooling", "Turbo and engine") else kind + "s"
-            out.append(f'<div class="range-heading"><h2>{plural}</h2></div><div class="listings">' + "".join(product_card(p) for p in items) + "</div>")
-    return "".join(out)
+    """Products page: toolbar plus every product. Stands in for snippets/all-parts.liquid."""
+    bar = read("snippets/products-bar.liquid")
+    dots = "".join(f'<rect x="{x * 5 + 1.5}" y="{y * 5 + 1.5}" width="3" height="3" rx=".8"/>' for y in range(3) for x in range(3))
+    bar = re.sub(r"\{% for y in.*?\{% endfor %\}\{% endfor %\}", dots, bar, flags=re.S)
+    return (bar + '<div class="listings" data-product-grid>' + "".join(product_card(p) for p in products) + "</div>"
+            '<p class="products-empty" hidden>No parts match. <a href="enquiries.html">Ask us to source it</a>.</p>')
 
 
 def product_page(p):
@@ -249,7 +253,8 @@ def product_page(p):
             faq += f"<p>{e(line[2:].strip())}</p>"
     faq += "</details>" if open_ else ""
     trust = convert(read("snippets/trust-strip.liquid"), {"compact": True}).replace('class="trust-strip"', 'class="trust-strip trust-compact"')
-    body = f'''<main id="main" class="pdp">
+    recent_img = f'assets/{p["images"][0][0]}' if p.get("images") else ""
+    body = f'''<main id="main" class="pdp" data-recent-title="{e(p["title"])}" data-recent-price="{money(p["price"])}" data-recent-image="{e(recent_img)}">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
 <div class="pdp-gallery">{slots}</div>
 <div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>
@@ -272,7 +277,7 @@ def collection_page(c, products):
     cards = "".join(product_card(p) for p in items) or '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
     intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← Parts catalogue</a><h1>{html.escape(c["title"])}</h1>{intro}'
+    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
             f'<section class="listings" aria-label="Parts">{cards}</section>{trust}</main>')
     return shell(c["title"], body)
 
@@ -357,6 +362,10 @@ def main():
     for c in collections["platforms"] + collections["types"]:
         write(f'collection-{c["handle"]}.html', collection_page(c, products))
         built.append(f'collection-{c["handle"]}.html')
+    write("search.json", json.dumps([{"title": p["title"], "url": p["handle"] + ".html", "price": money(p["price"]),
+                                      "image": "assets/" + p["images"][0][0] if p.get("images") else "",
+                                      "terms": " ".join([p.get("platform", ""), p.get("type", "")] + tag_values(p, "model") + tag_values(p, "brand"))} for p in products],
+                                    ensure_ascii=False))
     write("cart.html", cart_page())
     write("checkout.html", checkout_page())
     built.append("cart.html")

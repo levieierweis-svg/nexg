@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:bmw-s58",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "A pair of catted stainless downpipes with flex sections for the G80 M3 and G82 M4.",

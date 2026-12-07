@@ -7,7 +7,9 @@
   "type": "Turbo and engine",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:turbo-engine"
+    "type:turbo-engine",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A billet diverter valve that replaces the factory unit on the Mk7 Golf R.",

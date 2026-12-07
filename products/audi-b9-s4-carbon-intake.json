@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:audi",
-    "type:intakes"
+    "type:intakes",
+    "brand:Audi",
+    "model:S4 / S5 B9"
   ],
   "platform": "Audi",
   "subtitle": "A carbon fibre intake system for the B9 S4 3.0 TFSI.",

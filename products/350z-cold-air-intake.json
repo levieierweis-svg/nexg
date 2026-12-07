@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:nissan",
-    "type:intakes"
+    "type:intakes",
+    "brand:Nissan",
+    "model:350Z"
   ],
   "platform": "Nissan",
   "subtitle": "A cold air intake pipe kit for the 350Z and Infiniti G35.",

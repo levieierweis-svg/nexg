@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:ford",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Ford",
+    "model:Fiesta ST"
   ],
   "platform": "Ford",
   "subtitle": "A front-mount intercooler kit for the Mk8 Fiesta ST 1.5 EcoBoost.",

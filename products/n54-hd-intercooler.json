@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:bmw-n55",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:BMW",
+    "model:N54 / N55"
   ],
   "platform": "BMW N54 / N55",
   "subtitle": "A heavy-duty bolt-in intercooler for the E-series 135i and 335i.",

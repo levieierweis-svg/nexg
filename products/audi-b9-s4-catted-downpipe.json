@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:audi",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Audi",
+    "model:S4 / S5 B9"
   ],
   "platform": "Audi",
   "subtitle": "A catted stainless downpipe for B9 S4 and S5 cars built with a petrol particulate filter.",

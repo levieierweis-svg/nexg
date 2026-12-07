@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:ford",
-    "type:intakes"
+    "type:intakes",
+    "brand:Ford",
+    "model:Focus RS"
   ],
   "platform": "Ford",
   "subtitle": "A wide-mouth ram air intake for the Focus RS.",

@@ -1,11 +1,24 @@
-{%- comment -%} Every product in the store, as cards. Used on the catalogue page. {%- endcomment -%}
-<div class="range-heading"><h2>All parts</h2></div>
-<div class="listings">
+{%- comment -%}
+  Every product in the store, with the Brand / Platform filters, sort and grid-size toggle.
+  Filter options are built by store.js from each card's data-brand and data-model, which come from
+  the product tags "brand:<Name>" and "model:<Name>".
+{%- endcomment -%}
+{% render 'products-bar' %}
+<div class="listings" data-product-grid>
+{%- paginate collections.all.products by 250 -%}
 {%- for product in collections.all.products -%}
-  <a class="listing-card" data-type="{{ product.type | escape }}" href="{{ product.url }}">
-    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: product.title }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
+  {%- assign brands = '' -%}{%- assign models = '' -%}
+  {%- for tag in product.tags -%}
+    {%- assign prefix = tag | split: ':' | first -%}
+    {%- if prefix == 'brand' -%}{%- assign brands = brands | append: '|' | append: tag | remove_first: 'brand:' -%}{%- endif -%}
+    {%- if prefix == 'model' -%}{%- assign models = models | append: '|' | append: tag | remove_first: 'model:' -%}{%- endif -%}
+  {%- endfor -%}
+  <a class="listing-card" data-type="{{ product.type | escape }}" data-brand="{{ brands | remove_first: '|' | escape }}" data-model="{{ models | remove_first: '|' | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" href="{{ product.url }}">
+    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: '' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
     <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
     <span>{{ product.metafields.nexg.platform.value | escape }}</span>
   </a>
 {%- endfor -%}
+{%- endpaginate -%}
 </div>
+<p class="products-empty" hidden>No parts match. <a href="{{ routes.root_url }}?view=enquiries">Ask us to source it</a>.</p>

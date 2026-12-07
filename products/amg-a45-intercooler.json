@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:mercedes-amg",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Mercedes-AMG",
+    "model:A45 / CLA45"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "An upgraded intercooler for the first-generation A45, CLA45 and GLA45 AMG.",

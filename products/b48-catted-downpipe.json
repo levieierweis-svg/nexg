@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:bmw-b48",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:BMW",
+    "model:B48"
   ],
   "platform": "BMW B48",
   "subtitle": "A stainless downpipe with a high-flow catalyst for B48 F-series and G-series cars.",

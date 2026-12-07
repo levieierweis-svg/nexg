@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:bmw-b48",
-    "type:cooling"
+    "type:cooling",
+    "brand:BMW",
+    "model:B48"
   ],
   "platform": "BMW B48",
   "subtitle": "An engine oil cooler kit with lines and fittings for B38, B46 and B48 engines.",

@@ -14,7 +14,9 @@
     "chassis:f32",
     "chassis:f33",
     "chassis:f36",
-    "offroad-only"
+    "offroad-only",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58 · F-series · Off-road only",
   "subtitle": "A straight 4.5″ stainless downpipe with no catalyst, for track and competition B58 builds.",
@@ -61,10 +63,6 @@
     [
       "downpipe.webp",
       "B58 catless downpipe, supplier photo"
-    ],
-    [
-      "b58-catless.webp",
-      "B58 catless downpipe"
     ]
   ]
 }

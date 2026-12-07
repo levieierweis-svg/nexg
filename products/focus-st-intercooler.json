@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:ford",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Ford",
+    "model:Focus ST"
   ],
   "platform": "Ford",
   "subtitle": "An upgraded front-mount intercooler for the Focus ST.",

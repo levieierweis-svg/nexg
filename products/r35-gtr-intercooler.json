@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:nissan",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Nissan",
+    "model:GT-R R35"
   ],
   "platform": "Nissan",
   "subtitle": "An upgraded front-mount intercooler for the R35 GT-R.",

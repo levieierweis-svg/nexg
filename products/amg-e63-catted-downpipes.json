@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:mercedes-amg",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Mercedes-AMG",
+    "model:E63"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "Catted stainless downpipes with heat shields for 2020+ E63 AMG and GT 63 4-Door cars built with a particulate filter.",

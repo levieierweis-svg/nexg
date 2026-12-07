@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A 3.5″ stainless downpipe with a high-flow catalyst for the Mk7 Golf GTI and Golf R.",

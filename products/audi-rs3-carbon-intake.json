@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:audi",
-    "type:intakes"
+    "type:intakes",
+    "brand:Audi",
+    "model:RS3 / TT RS"
   ],
   "platform": "Audi",
   "subtitle": "A carbon fibre intake system for the 2.5 TFSI in the RS3 and TT RS.",

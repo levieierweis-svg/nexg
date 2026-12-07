@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:audi",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Audi",
+    "model:A4 / A5 B9"
   ],
   "platform": "Audi",
   "subtitle": "A catted stainless downpipe with a heat shield for the B9 A4 and A5 2.0 TFSI.",

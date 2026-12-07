@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:vw-golf-mk8",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Volkswagen",
+    "model:Golf Mk8"
   ],
   "platform": "VW Golf Mk8",
   "subtitle": "A two-piece catted stainless downpipe for Mk8 Golf GTI cars built with a petrol particulate filter.",

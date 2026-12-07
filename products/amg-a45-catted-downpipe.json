@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:mercedes-amg",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Mercedes-AMG",
+    "model:A45 / CLA45"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "A catted stainless downpipe with a heat shield for the 2019+ A45 and CLA45 AMG.",

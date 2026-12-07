@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:toyota",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Toyota",
+    "model:GR Yaris"
   ],
   "platform": "Toyota",
   "subtitle": "A stainless cat-back exhaust for the GR Yaris.",

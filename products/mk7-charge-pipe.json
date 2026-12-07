@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A 6061 aluminium charge pipe for the Mk7 Golf GTI and Golf R.",

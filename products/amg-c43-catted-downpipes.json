@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:mercedes-amg",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Mercedes-AMG",
+    "model:C43"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "Catted stainless downpipes for right-hand-drive C43 AMG and C400 cars with the M276 V6.",

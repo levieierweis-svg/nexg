@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:bmw-s58",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "Stainless downpipes with a black ceramic coating to keep heat in the pipe, for the G80 M3 and G82 M4.",

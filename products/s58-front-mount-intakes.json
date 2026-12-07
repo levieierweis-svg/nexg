@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:bmw-s58",
-    "type:intakes"
+    "type:intakes",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "Front-mount intakes for the G80 M3 and G82 M4, with wire-reinforced silicone couplers.",

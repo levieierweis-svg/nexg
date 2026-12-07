@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:intakes"
+    "type:intakes",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "An intake kit for Mk7 Golfs with the EA211 1.2 or 1.4 TSI engine.",

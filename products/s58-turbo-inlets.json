@@ -7,7 +7,9 @@
   "type": "Turbo and engine",
   "tags": [
     "platform:bmw-s58",
-    "type:turbo-engine"
+    "type:turbo-engine",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "Aluminium turbo inlet pipes for the G80 M3 and G82 M4, with factory-position PCV and sensor ports.",

@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:nissan",
-    "type:cooling"
+    "type:cooling",
+    "brand:Nissan",
+    "model:GT-R R35"
   ],
   "platform": "Nissan",
   "subtitle": "An oil cooler kit with lines and fittings for the R35 GT-R.",

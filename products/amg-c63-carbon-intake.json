@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:mercedes-amg",
-    "type:intakes"
+    "type:intakes",
+    "brand:Mercedes-AMG",
+    "model:C63"
   ],
   "platform": "Mercedes-AMG",
   "subtitle": "A carbon fibre intake for the W205 C63 AMG.",

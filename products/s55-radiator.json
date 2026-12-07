@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:bmw-s55",
-    "type:cooling"
+    "type:cooling",
+    "brand:BMW",
+    "model:S55"
   ],
   "platform": "BMW S55",
   "subtitle": "A black aluminium radiator for the F80 M3 and F82 M4.",

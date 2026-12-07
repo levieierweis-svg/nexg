@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:vw-golf-mk8",
-    "type:intakes"
+    "type:intakes",
+    "brand:Volkswagen",
+    "model:Golf Mk8"
   ],
   "platform": "VW Golf Mk8",
   "subtitle": "A carbon fibre intake for the Mk8 Golf R.",

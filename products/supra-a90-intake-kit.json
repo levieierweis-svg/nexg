@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:toyota",
-    "type:intakes"
+    "type:intakes",
+    "brand:Toyota",
+    "model:GR Supra"
   ],
   "platform": "Toyota",
   "subtitle": "An intake pipe kit for the B58 GR Supra, also fitting the BMW Z4 M40i.",

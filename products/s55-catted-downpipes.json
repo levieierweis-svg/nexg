@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:bmw-s55",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:BMW",
+    "model:S55"
   ],
   "platform": "BMW S55",
   "subtitle": "A pair of catted stainless downpipes with heat shields for the F80 M3 and F82 M4.",

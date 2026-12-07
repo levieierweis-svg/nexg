@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:bmw-s58",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "A full stainless cat-back exhaust for the G87 M2.",

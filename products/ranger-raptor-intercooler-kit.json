@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:ford",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Ford",
+    "model:Ranger Raptor"
   ],
   "platform": "Ford",
   "subtitle": "An upgraded intercooler kit for the Ranger Raptor 3.0 EcoBoost V6.",

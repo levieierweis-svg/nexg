@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:bmw-s58",
-    "type:cooling"
+    "type:cooling",
+    "brand:BMW",
+    "model:S58"
   ],
   "platform": "BMW S58",
   "subtitle": "An upgraded engine oil cooler for the G80 M3 and G82 M4.",

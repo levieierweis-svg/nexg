@@ -7,7 +7,9 @@
   "type": "Charge pipe",
   "tags": [
     "platform:bmw-b58",
-    "type:charge-pipes"
+    "type:charge-pipes",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58",
   "subtitle": "A titanium charge pipe that replaces the plastic factory pipe on F-series B58 cars.",

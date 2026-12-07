@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:bmw-n55",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:BMW",
+    "model:N54 / N55"
   ],
   "platform": "BMW N54 / N55",
   "subtitle": "A stainless downpipe with a heat shield for N55 cars with the electronic wastegate turbo.",

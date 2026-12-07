@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:audi",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Audi",
+    "model:RS3 / TT RS"
   ],
   "platform": "Audi",
   "subtitle": "A 3.5″ stainless downpipe for the RS3 8V and TT RS 8S with the EA855 Evo 2.5 TFSI.",

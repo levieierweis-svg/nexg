@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:bmw-n55",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:BMW",
+    "model:N54 / N55"
   ],
   "platform": "BMW N54 / N55",
   "subtitle": "A larger front-mount intercooler for F-series N13, N20 and N55 cars.",

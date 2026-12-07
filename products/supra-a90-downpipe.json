@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:toyota",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Toyota",
+    "model:GR Supra"
   ],
   "platform": "Toyota",
   "subtitle": "A stainless downpipe with a heat shield for the B58 GR Supra.",

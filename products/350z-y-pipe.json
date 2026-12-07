@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:nissan",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Nissan",
+    "model:350Z"
   ],
   "platform": "Nissan",
   "subtitle": "A stainless Y-pipe for the 350Z and Infiniti G35.",

@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:audi",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Audi",
+    "model:RS4 / RS5"
   ],
   "platform": "Audi",
   "subtitle": "Catted stainless downpipes with heat shields for left-hand-drive RS4 B9 and RS5 F5 cars without a particulate filter.",

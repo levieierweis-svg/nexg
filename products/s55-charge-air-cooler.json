@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:bmw-s55",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:BMW",
+    "model:S55"
   ],
   "platform": "BMW S55",
   "subtitle": "An upgraded top-mount charge air cooler with charge pipe for the F80 M3 and F82 / F83 M4.",

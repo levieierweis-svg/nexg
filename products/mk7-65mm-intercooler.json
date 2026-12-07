@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A front-mount intercooler with a 65 mm core and 70 mm inlet and outlet for the Mk7 Golf GTI and Golf R.",

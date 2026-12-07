@@ -7,7 +7,9 @@
   "type": "Downpipe",
   "tags": [
     "platform:ford",
-    "type:downpipes"
+    "type:downpipes",
+    "brand:Ford",
+    "model:Fiesta ST"
   ],
   "platform": "Ford",
   "subtitle": "A stainless downpipe for the Fiesta ST 1.6 EcoBoost.",

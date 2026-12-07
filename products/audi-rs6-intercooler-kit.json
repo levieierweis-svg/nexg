@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:audi",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Audi",
+    "model:RS6 / RS7"
   ],
   "platform": "Audi",
   "subtitle": "An upgraded intercooler kit for the twin-turbo V8 in the RS6 and RS7 C8.",

@@ -7,7 +7,9 @@
   "type": "Exhaust",
   "tags": [
     "platform:audi",
-    "type:exhausts"
+    "type:exhausts",
+    "brand:Audi",
+    "model:S3 8V"
   ],
   "platform": "Audi",
   "subtitle": "A stainless cat-back exhaust for the S3 8V.",

@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:toyota",
-    "type:intakes"
+    "type:intakes",
+    "brand:Toyota",
+    "model:GR Yaris"
   ],
   "platform": "Toyota",
   "subtitle": "An intake kit for the GR Yaris 1.6 turbo.",

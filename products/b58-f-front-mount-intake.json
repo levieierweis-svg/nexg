@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:bmw-b58",
-    "type:intakes"
+    "type:intakes",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58",
   "subtitle": "A front-mount cold air intake for F-series B58 cars.",

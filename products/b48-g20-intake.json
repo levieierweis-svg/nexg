@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:bmw-b48",
-    "type:intakes"
+    "type:intakes",
+    "brand:BMW",
+    "model:B48"
   ],
   "platform": "BMW B48",
   "subtitle": "An aluminium intake kit with an 89 mm filter for the G20 320i and 330i.",

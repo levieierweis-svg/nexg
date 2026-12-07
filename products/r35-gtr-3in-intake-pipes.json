@@ -7,7 +7,9 @@
   "type": "Intake",
   "tags": [
     "platform:nissan",
-    "type:intakes"
+    "type:intakes",
+    "brand:Nissan",
+    "model:GT-R R35"
   ],
   "platform": "Nissan",
   "subtitle": "A 3″ aluminium intake pipe kit for the R35 GT-R.",

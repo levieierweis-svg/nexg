@@ -7,7 +7,9 @@
   "type": "Intercooler",
   "tags": [
     "platform:honda",
-    "type:intercoolers"
+    "type:intercoolers",
+    "brand:Honda",
+    "model:Civic Type R"
   ],
   "platform": "Honda",
   "subtitle": "A larger front-mount intercooler kit for the FK8 Civic Type R.",

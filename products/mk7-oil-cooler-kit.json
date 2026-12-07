@@ -7,7 +7,9 @@
   "type": "Cooling",
   "tags": [
     "platform:vw-golf-mk7",
-    "type:cooling"
+    "type:cooling",
+    "brand:Volkswagen",
+    "model:Golf Mk7"
   ],
   "platform": "VW Golf Mk7 / Mk7.5",
   "subtitle": "A 10-row oil cooler with a sandwich-plate adapter for the Mk7 Golf.",

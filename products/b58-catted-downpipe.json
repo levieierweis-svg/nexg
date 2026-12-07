@@ -14,7 +14,9 @@
     "chassis:f32",
     "chassis:f33",
     "chassis:f36",
-    "road-legal-note"
+    "road-legal-note",
+    "brand:BMW",
+    "model:B58"
   ],
   "platform": "BMW B58 · F-series",
   "subtitle": "A full 4.5″ stainless downpipe with a high-flow cat still in the system. For F-series M240i, 340i and 440i.",
@@ -64,10 +66,6 @@
     [
       "fymoto-catted.webp",
       "B58 catted downpipe, supplier photo"
-    ],
-    [
-      "b58-catted.webp",
-      "B58 catted downpipe"
     ]
   ]
 }
