@@ -4,6 +4,8 @@
   font-weight: 700;
   font-display: swap;
 }
+/* Corner radii */
+:root { --radius:14px; --radius-sm:9px }
 :root { --ink:#202421; --paper:#f6f5f0; --signal:#f2f2ee; --line:#cbc9c0; --gutter:clamp(20px,5.5vw,96px);
   /* Spacing scale. Use these instead of one-off values. */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
@@ -966,3 +968,21 @@ footer { padding:var(--space-7) var(--gutter) var(--space-6) }
 .brand-title img { flex:none; width:.78em; height:.78em; object-fit:contain }
 header .nav-drop a:has(img) { display:flex; align-items:center; gap:var(--space-3) }
 header .nav-drop img { flex:none; width:20px; height:20px; object-fit:contain }
+
+/* ---- One corner style everywhere: rounded, soft glass ---- */
+.primary, button, input, select, textarea { border-radius:var(--radius-sm) }
+.listing-card, .pdp-details section, .trust-strip, .why details, .fitment-check, .pdp-gallery img, .cart-item img, .pdp-fitment table { border-radius:var(--radius) }
+.listing-card { overflow:hidden }
+.nav-drop { padding:var(--space-2); background:rgba(26,29,27,.82); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); backdrop-filter:blur(22px) saturate(1.3); -webkit-backdrop-filter:blur(22px) saturate(1.3) }
+header .nav-drop a { border-radius:var(--radius-sm) }
+header .nav-drop a:has(svg) { display:flex; align-items:center; gap:var(--space-3) }
+header .nav-drop svg { flex:none; fill:none; stroke:#d6d9d4; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
+/* Product page: fits line and related parts */
+.pdp-fits { display:inline-flex; align-items:center; gap:var(--space-2); margin-top:var(--space-3); padding:8px 14px 8px 10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:999px; font-size:14px; color:#cfd2cb; transition:background-color .15s, border-color .15s }
+.pdp-fits:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3) }
+.pdp-fits img { flex:none; width:22px; height:22px; object-fit:contain }
+.pdp-fits strong { color:#fff }
+.pdp-related { grid-column:1/-1; margin-top:var(--section-gap) }
+.pdp-related h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }
+.pdp-related .listings { grid-template-columns:repeat(4,minmax(0,1fr)) }
+@media (max-width:900px) { .pdp-related .listings { grid-template-columns:repeat(2,minmax(0,1fr)) } }

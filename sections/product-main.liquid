@@ -45,6 +45,26 @@
   <div class="pdp-buy">
     <h1>{{ product.title | escape }}</h1>
     {%- if m.subtitle != blank -%}<p class="pdp-sub">{{ m.subtitle.value | escape }}</p>{%- endif -%}
+    {%- liquid
+      assign fit_brand = ''
+      assign fit_models = ''
+      assign fit_platform = ''
+      for tag in product.tags
+        assign tag_kind = tag | split: ':' | first
+        assign tag_value = tag | split: ':' | last
+        if tag_kind == 'brand'
+          assign fit_brand = tag_value
+        elsif tag_kind == 'model'
+          assign fit_models = fit_models | append: tag_value | append: ', '
+        elsif tag_kind == 'platform'
+          assign fit_platform = tag_value
+        endif
+      endfor
+      assign fit_models = fit_models | split: ', ' | join: ', '
+      assign fit_logo = fit_brand | downcase | split: '-' | first
+      assign fit_logos = 'bmw,volkswagen,audi,mercedes,honda,nissan,ford,toyota' | split: ','
+    -%}
+    {%- if fit_models != blank -%}<a class="pdp-fits" href="#fitment">{% if fit_logos contains fit_logo %}<img src="{{ 'brand-' | append: fit_logo | append: '.svg' | asset_url }}" alt="" width="22" height="22">{% endif %}<span>Fits <strong>{{ fit_brand | escape }} {{ fit_models | escape }}</strong></span></a>{%- endif -%}
     <p class="price">{{ current_variant.price | money_with_currency }}</p>
 
     {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}
@@ -135,6 +155,17 @@
       </section>
     {%- endif -%}
   </div>
+  {%- assign related = collections[fit_platform].products -%}
+  {%- if related.size > 1 -%}
+  <section class="pdp-related"><h2>Related parts</h2><div class="listings">
+    {%- assign shown = 0 -%}
+    {%- for item in related -%}
+      {%- if item.handle == product.handle or shown >= 4 -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <a class="listing-card" href="{{ item.url }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price_min | money_with_currency }}</strong></div></a>
+    {%- endfor -%}
+  </div></section>
+  {%- endif -%}
 </main>
 
 <script type="application/ld+json">
