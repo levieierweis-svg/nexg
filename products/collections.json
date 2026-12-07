@@ -1,6 +1,18 @@
 {
   "platforms": [
     {
+      "handle": "bmw",
+      "title": "BMW",
+      "tag": "brand:BMW",
+      "description": "Parts for BMW B58, B48, S58, S55, N54 and N55 engines."
+    },
+    {
+      "handle": "volkswagen",
+      "title": "Volkswagen",
+      "tag": "brand:Volkswagen",
+      "description": "Parts for the Golf Mk7, Mk7.5 and Mk8."
+    },
+    {
       "handle": "bmw-b58",
       "title": "BMW B58",
       "tag": "platform:bmw-b58",
