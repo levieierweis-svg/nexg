@@ -1290,3 +1290,12 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .hero-track.is-driven { overflow-x:hidden; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; scroll-snap-type:none; scroll-behavior:auto }
 .hero-track.is-driven.is-dragging { cursor:grabbing }
 .hero-track.is-driven.is-dragging a { pointer-events:none }
+
+/* Loading skeletons: a slow photo or search shows a shimmering block in its place. store.js adds .js to <html> and .ld to each image once it has loaded. */
+@keyframes sk { to { background-position:-200% 0 } }
+.sk, .js :is(.listing-card, .pdp-gallery, .hero-card, .search-row, .cart-item) img:not(.ld):not(.card-brand) { background:linear-gradient(100deg, #1c1f1d 35%, #2c302d 50%, #1c1f1d 65%) 0 0 / 200% 100%; animation:sk 1.4s linear infinite; color:transparent }
+.search-skel { pointer-events:none }
+.search-skel .sk { background-image:linear-gradient(100deg, rgba(255,255,255,.08) 35%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.08) 65%) }
+.search-skel b.sk { height:16px; border-radius:5px }
+.search-skel b.sk:last-child { width:54px }
+@media (prefers-reduced-motion:reduce) { .sk, .js img:not(.ld) { animation:none } }

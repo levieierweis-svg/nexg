@@ -1,3 +1,11 @@
+// Loading skeletons: photos shimmer until they arrive (see .js img:not(.ld) in store.css).
+document.documentElement.classList.add('js');
+{
+  const arrived = event => { if (event.target.tagName === 'IMG') event.target.classList.add('ld'); };
+  document.addEventListener('load', arrived, true);
+  document.addEventListener('error', arrived, true);
+  document.querySelectorAll('img').forEach(img => { if (img.complete) img.classList.add('ld'); });
+}
 const topic = document.querySelector('#topic');
 if (topic) {
   const params = new URLSearchParams(location.search);
@@ -341,10 +349,17 @@ if (finder) {
     const platform = select.value;
     if (!platform) { select.glass ? select.glass.open() : select.focus(); return; }
     const type = finder.elements.type.value;
-    try { localStorage.setItem('nexg-car', JSON.stringify({ model: select.selectedOptions[0].dataset.model || '' })); } catch {}
+    const car = select.selectedOptions[0].dataset;
+    try { localStorage.setItem('nexg-car', JSON.stringify({ model: car.model || '' })); } catch {}
+    // Brand collections hold several cars, so the chosen one is passed to the listing's own filters.
+    const query = new URLSearchParams();
+    if (car.filter) query.set('model', car.filter);
+    const partType = finder.elements.type.selectedOptions[0].dataset.type;
+    if (isStatic && partType) query.set('type', partType);
+    const suffix = query.toString() ? '?' + query : '';
     location.href = isStatic
-      ? 'collection-' + platform + '.html'
-      : '/collections/' + platform + (type ? '/type-' + type : '');
+      ? 'collection-' + platform + '.html' + suffix
+      : '/collections/' + platform + (type ? '/type-' + type : '') + suffix;
   });
 }
 // Prefill the fitment check with the car chosen in the finder.
@@ -514,6 +529,8 @@ if (searchOpen) {
     const q = input.value.trim().toLowerCase();
     if (!q) { showRecent(); return; }
     const mine = ++run;
+    // Placeholder rows while the first results are on their way.
+    if (!body.querySelector('.search-row:not(.search-skel)') || body.querySelector('.search-head')) body.innerHTML = '<div class="search-row search-skel" aria-hidden="true"><i class="sk"></i><b class="sk"></b><b class="sk"></b></div>'.repeat(4);
     if (isPreview) {
       (index ? Promise.resolve(index) : fetch('search.json').then(r => r.json()).then(d => (index = d))).then(data => {
         if (mine !== run) return;

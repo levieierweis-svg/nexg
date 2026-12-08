@@ -21,31 +21,103 @@
       <select name="platform" required data-glass>
         <option value="">Select your car</option>
         <optgroup label="BMW B58">
+          <option value="bmw-b58" data-model="M140i">M140i · F20 / F21</option>
           <option value="bmw-b58" data-model="M240i">M240i · F22 / F23</option>
+          <option value="bmw-b58" data-model="M240i">M240i · G42</option>
           <option value="bmw-b58" data-model="340i">340i · F30 / F31</option>
+          <option value="bmw-b58" data-model="M340i">M340i · G20</option>
           <option value="bmw-b58" data-model="440i">440i · F32 / F33 / F36</option>
+          <option value="bmw-b58" data-model="M440i">M440i · G22</option>
+          <option value="bmw-b58" data-model="540i">540i · G30</option>
+          <option value="bmw-b58" data-model="Z4 M40i">Z4 M40i · G29</option>
         </optgroup>
         <optgroup label="BMW B48">
           <option value="bmw-b48" data-model="230i">230i · F22 / F23</option>
           <option value="bmw-b48" data-model="330i">330i · F30 / F31</option>
+          <option value="bmw-b48" data-model="330i">330i · G20</option>
           <option value="bmw-b48" data-model="430i">430i · F32 / F33 / F36</option>
+          <option value="bmw-b48" data-model="430i">430i · G22</option>
+          <option value="bmw-b48" data-model="X3 / X4">X3 / X4 · G01 / G02</option>
+          <option value="bmw-b48" data-model="Z4">Z4 · G29</option>
         </optgroup>
-        <optgroup label="Volkswagen Golf">
+        <optgroup label="BMW N54 / N55">
+          <option value="bmw-n55" data-model="135i">135i · E82</option>
+          <option value="bmw-n55" data-model="335i">335i · E90 / E92</option>
+          <option value="bmw-n55" data-model="M135i">M135i · F20 / F21</option>
+          <option value="bmw-n55" data-model="M235i">M235i · F22</option>
+          <option value="bmw-n55" data-model="335i">335i · F30 / F31</option>
+          <option value="bmw-n55" data-model="435i">435i · F32 / F33</option>
+          <option value="bmw-n55" data-model="M2">M2 · F87</option>
+        </optgroup>
+        <optgroup label="BMW M">
+          <option value="bmw-s55" data-model="M3">M3 · F80</option>
+          <option value="bmw-s55" data-model="M4">M4 · F82 / F83</option>
+          <option value="bmw-s58" data-model="M2">M2 · G87</option>
+          <option value="bmw-s58" data-model="M3">M3 · G80</option>
+          <option value="bmw-s58" data-model="M4">M4 · G82</option>
+        </optgroup>
+        <optgroup label="Volkswagen">
           <option value="vw-golf-mk7" data-model="Golf GTI">Golf GTI · Mk7 / Mk7.5</option>
           <option value="vw-golf-mk7" data-model="Golf R">Golf R · Mk7 / Mk7.5</option>
           <option value="vw-golf-mk8" data-model="Golf GTI">Golf GTI · Mk8</option>
           <option value="vw-golf-mk8" data-model="Golf R">Golf R · Mk8</option>
+        </optgroup>
+        <optgroup label="Audi">
+          <option value="audi" data-model="A4" data-filter="A4 / A5 B9">A4 · B9</option>
+          <option value="audi" data-model="A5" data-filter="A4 / A5 B9">A5 · F5</option>
+          <option value="audi" data-model="S3" data-filter="S3 8V">S3 · 8V</option>
+          <option value="audi" data-model="S4" data-filter="S4 / S5 B9">S4 · B9</option>
+          <option value="audi" data-model="S5" data-filter="S4 / S5 B9">S5 · F5</option>
+          <option value="audi" data-model="RS3" data-filter="RS3 / TT RS">RS3 · 8V</option>
+          <option value="audi" data-model="TT RS" data-filter="RS3 / TT RS">TT RS · 8S</option>
+          <option value="audi" data-model="RS4" data-filter="RS4 / RS5">RS4 · B9</option>
+          <option value="audi" data-model="RS5" data-filter="RS4 / RS5">RS5 · F5</option>
+          <option value="audi" data-model="RS6" data-filter="RS6 / RS7">RS6 · C8</option>
+          <option value="audi" data-model="RS7" data-filter="RS6 / RS7">RS7 · C8</option>
+        </optgroup>
+        <optgroup label="Mercedes-AMG">
+          <option value="mercedes-amg" data-model="A35" data-filter="A35">A35 · W177</option>
+          <option value="mercedes-amg" data-model="A45" data-filter="A45 / CLA45">A45 · W176 / W177</option>
+          <option value="mercedes-amg" data-model="CLA45" data-filter="A45 / CLA45">CLA45 · C117 / C118</option>
+          <option value="mercedes-amg" data-model="GLA45" data-filter="A45 / CLA45">GLA45 · X156</option>
+          <option value="mercedes-amg" data-model="C43" data-filter="C43">C43 · W205</option>
+          <option value="mercedes-amg" data-model="C63" data-filter="C63">C63 · W205</option>
+          <option value="mercedes-amg" data-model="E63" data-filter="E63">E63 · W213</option>
+        </optgroup>
+        <optgroup label="Honda">
+          <option value="honda" data-model="Civic Type R" data-filter="Civic Type R">Civic Type R · FK8</option>
+          <option value="honda" data-model="Civic Type R" data-filter="Civic Type R">Civic Type R · FL5</option>
+          <option value="honda" data-model="Civic 1.5T" data-filter="Civic 1.5T">Civic 1.5T · FC / FK</option>
+          <option value="honda" data-model="Civic 1.5T" data-filter="Civic 1.5T">Civic 1.5T · FE / FL</option>
+        </optgroup>
+        <optgroup label="Nissan">
+          <option value="nissan" data-model="350Z" data-filter="350Z">350Z · Z33</option>
+          <option value="nissan" data-model="370Z" data-filter="370Z">370Z · Z34</option>
+          <option value="nissan" data-model="GT-R" data-filter="GT-R R35">GT-R · R35</option>
+        </optgroup>
+        <optgroup label="Ford">
+          <option value="ford" data-model="Fiesta ST" data-filter="Fiesta ST">Fiesta ST · Mk7 / Mk8</option>
+          <option value="ford" data-model="Focus ST" data-filter="Focus ST">Focus ST · Mk3</option>
+          <option value="ford" data-model="Focus RS" data-filter="Focus RS">Focus RS · Mk3</option>
+          <option value="ford" data-model="Mustang EcoBoost" data-filter="Mustang EcoBoost">Mustang EcoBoost · S550</option>
+          <option value="ford" data-model="Ranger Raptor" data-filter="Ranger Raptor">Ranger Raptor</option>
+        </optgroup>
+        <optgroup label="Toyota">
+          <option value="toyota" data-model="GR Supra" data-filter="GR Supra">GR Supra · A90</option>
+          <option value="toyota" data-model="GR Yaris" data-filter="GR Yaris">GR Yaris</option>
+          <option value="toyota" data-model="GR Corolla" data-filter="GR Corolla">GR Corolla</option>
+          <option value="toyota" data-model="GT86 / BRZ" data-filter="GT86 / BRZ">GT86 / BRZ</option>
         </optgroup>
       </select>
     </label>
     <label>Shop for
       <select name="type" data-glass>
         <option value="">All parts</option>
-        <option value="downpipes">Downpipes</option>
-        <option value="intakes">Intakes</option>
-        <option value="charge-pipes">Charge pipes</option>
-        <option value="intercoolers">Intercoolers</option>
-        <option value="exhausts">Exhausts</option>
+        <option value="downpipes" data-type="Downpipe">Downpipes</option>
+        <option value="intakes" data-type="Intake">Intakes</option>
+        <option value="charge-pipes" data-type="Charge pipe">Charge pipes</option>
+        <option value="intercoolers" data-type="Intercooler">Intercoolers</option>
+        <option value="exhausts" data-type="Exhaust">Exhausts</option>
         <option value="accessories">Accessories</option>
       </select>
     </label>
