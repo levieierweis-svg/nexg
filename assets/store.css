@@ -1219,3 +1219,6 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .search-more { display:block; margin-top:var(--space-2); padding:12px; border-radius:9px; color:#fff; font-size:14px; font-weight:700; text-align:center }
 .search-more:hover { background:rgba(255,255,255,.1) }
 .listing-card > span:empty { display:none }
+
+/* ---- Footer sub-links: no side line, underline only as wide as the words ---- */
+.foot-group a { border-left:0; width:fit-content; padding-left:0; margin-left:14px }
