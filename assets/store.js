@@ -683,3 +683,13 @@ if (shots.length) {
   apply();
   if (q.addEventListener) q.addEventListener('change', apply);
 })();
+
+// Footer groups open while the pointer is over them; tapping still toggles on touch screens.
+if (window.matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('.foot-group').forEach(group => {
+    let timer;
+    group.addEventListener('mouseenter', () => { clearTimeout(timer); group.open = true; });
+    group.addEventListener('mouseleave', () => { timer = setTimeout(() => { if (!group.contains(document.activeElement)) group.open = false; }, 180); });
+    group.querySelector('summary').addEventListener('click', event => { if (group.matches(':hover') && group.open) event.preventDefault(); });
+  });
+}

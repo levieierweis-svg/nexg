@@ -1117,3 +1117,11 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .parts-directory > a:not(.primary):hover, .crumbs a:hover, .footer-grid a:not(.wordmark):not(:has(img)):hover, .footer-legal a:hover, .fit-note a:hover, .policy a:hover, .info a:not(.primary):hover, .finder-note a:hover, .pdp-desc a:hover, .trust-strip a:hover, .cart-line a:hover, .products-empty a:hover, .search-none a:hover, .section-head a:hover, .cart-empty a:not(.primary):hover, .ship-note a:hover, .filter-clear:hover,
 .parts-directory > a:not(.primary):focus-visible, .crumbs a:focus-visible, .footer-grid a:focus-visible, .section-head a:focus-visible { background-size:100% 1px }
 @media (prefers-reduced-motion:reduce) { .parts-directory > a, .crumbs a, .footer-grid a, .section-head a { transition:none } }
+
+/* ---- Footer groups: no arrows, open on hover, underline like the other links ---- */
+.foot-group summary::after { content:none }
+.foot-group summary { width:fit-content; background:linear-gradient(currentColor,currentColor) left calc(100% - 1px)/0 1px no-repeat; transition:background-size .28s cubic-bezier(.2,.7,.2,1) }
+.foot-group summary:hover, .foot-group[open] summary { color:#fff; background-size:100% 1px }
+.foot-group[open] a { animation:foot-in .25s ease both }
+@keyframes foot-in { from { opacity:0; transform:translateY(-4px) } }
+@media (prefers-reduced-motion:reduce) { .foot-group[open] a { animation:none } .foot-group summary { transition:none } }
