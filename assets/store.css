@@ -6,7 +6,7 @@
 }
 /* Corner radii */
 :root { --tile:radial-gradient(circle at 50% 42%,#f3f3f0 0%,#e3e4e0 55%,#cfd1cc 100%); --radius:14px; --radius-sm:9px }
-:root { --ink:#202421; --paper:#f6f5f0; --signal:#f2f2ee; --line:#cbc9c0; --gutter:clamp(20px,5.5vw,96px);
+:root { --ink:#202421; --paper:#f6f5f0; --signal:#f2f2ee; --line:#cbc9c0; --gutter:clamp(20px,2.72vw,56px);
   /* Spacing scale. Use these instead of one-off values. */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
   --page-top:clamp(28px,3.6vw,56px);      /* header to page title */
@@ -1073,3 +1073,12 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 @media (prefers-reduced-motion:reduce) { .hero-outro { display:none } }
 /* On wide screens the centred logo takes the headline's place for the outro; the button stays */
 @media (min-width:701px) { .banner-heading h1, .banner-heading .banner-sub { transition:opacity .6s ease } .home-banner.outro .banner-heading h1, .home-banner.outro .banner-heading .banner-sub { opacity:0 } }
+
+/* Header metrics: 56px bar, 120px wordmark, 24px to Products, 20px between menus (40px side margin at 1470px comes from --gutter) */
+.wordmark img { width:120px; height:auto }
+@media (max-width:380px) { .wordmark img { width:104px; height:auto } }
+@media (min-width:701px) {
+  header { box-sizing:border-box; height:56px; padding-block:0; gap:24px }
+  header > .wordmark, header > nav { align-self:center }
+  header nav { margin-left:0; gap:20px; align-items:center }
+}
