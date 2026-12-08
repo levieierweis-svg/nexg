@@ -581,6 +581,7 @@ if (accountOpen) {
   const tabs = [...layer.querySelectorAll('[data-tab]')];
   const show = name => {
     tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+    layer.querySelector('.account-tabs').dataset.active = name;
     layer.querySelectorAll('form').forEach(form => { form.hidden = form.dataset.form !== name; });
   };
   tabs.forEach(tab => tab.addEventListener('click', () => { show(tab.dataset.tab); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }));

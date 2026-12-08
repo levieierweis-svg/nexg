@@ -1276,3 +1276,12 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
   .pdp-details { display:block; columns:2; column-gap:var(--grid-gap) }
   .pdp-details > section { break-inside:avoid; margin:0 0 var(--grid-gap) }
 }
+
+/* ---- Account toggle: one pill, the highlight flows between the two sides ---- */
+.account-tabs { position:relative; gap:0; padding:4px; background:rgba(0,0,0,.38); border:1px solid rgba(255,255,255,.12); border-radius:999px; isolation:isolate }
+.account-tabs::before { content:""; position:absolute; z-index:-1; top:4px; bottom:4px; left:4px; right:50%; border-radius:999px; background:#f2f2ee; box-shadow:0 4px 14px rgba(0,0,0,.35);
+  transition:left .34s cubic-bezier(.5,0,.15,1), right .34s cubic-bezier(.5,0,.15,1) .11s }
+.account-tabs[data-active="create"]::before { left:50%; right:4px; transition:right .34s cubic-bezier(.5,0,.15,1), left .34s cubic-bezier(.5,0,.15,1) .11s }
+.account-tabs button, .account-tabs button:hover { flex:1 1 0; padding:10px 12px; background:none; border-radius:999px; color:#cfd2cb; transition:color .2s .08s; transform:none; box-shadow:none }
+.account-tabs button[aria-selected="true"], .account-tabs button[aria-selected="true"]:hover { background:none; color:#0e100f }
+@media (prefers-reduced-motion:reduce) { .account-tabs::before, .account-tabs[data-active="create"]::before { transition:none } }
