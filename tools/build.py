@@ -245,9 +245,9 @@ def product_page(p, products=()):
     if p.get("images"):
         slots = "".join(f'<figure><img src="assets/{e(src)}" alt="{e(alt)}" loading="lazy"></figure>' for src, alt in p["images"])
     else:
-        slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (
+        slots = "".join(convert(read("snippets/photo-slot.liquid").replace("{{ label }}", label)) for label in (p.get("photo_slots") or (
             "Main photo: full pipe, side view", "Close-up: flange and catalyst / pipe end",
-            "Close-up: welds and sensor bungs", "Fitted to car, from underneath"))
+            "Close-up: welds and sensor bungs", "Fitted to car, from underneath")))
     rows = []
     for line in p["fitment"]:
         cols = [c.strip() for c in line.split("|")] + ["", "", "", ""]

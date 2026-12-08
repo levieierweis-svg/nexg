@@ -1,0 +1,48 @@
+{
+  "handle": "bmw-valve-stem-caps",
+  "title": "Genuine BMW valve stem caps (set of 4)",
+  "price": 49,
+  "price_is_placeholder": true,
+  "sku": "NXG-BMW-VALVE-STEM-CAPS",
+  "vendor": "Genuine BMW",
+  "type": "Valve caps",
+  "tags": [
+    "type:accessories",
+    "brand:BMW",
+    "genuine-bmw"
+  ],
+  "platform": "BMW",
+  "subtitle": "Valve caps with the BMW roundel.",
+  "description_html": "<p>Genuine BMW valve stem caps with the roundel on the end.</p><ul><li><strong>Set of four.</strong></li></ul>",
+  "specs": [
+    "BMW part number: 36122447401 (superseded by 36115BBDF94)",
+    "Part type: Valve caps",
+    "In the box: 4 valve caps",
+    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+  ],
+  "fitment": [
+    "All BMW | Models with standard Schrader valve stems | All years | Set of 4"
+  ],
+  "fitment_note": "Fitment is taken from the BMW parts catalogue. We check the part number against your VIN before the order ships.",
+  "install_notes": [
+    "Unscrew the old valve cap by hand.",
+    "Screw the new cap on finger-tight. Do not use tools.",
+    "Remove and refit the caps a few times a year so they do not seize on the stem."
+  ],
+  "faq": [
+    "Q: Is this a genuine BMW part?",
+    "A: Yes. It is supplied new under the BMW part number shown.",
+    "Q: How do I know it fits?",
+    "A: Add your VIN at checkout and we check the part number before it ships.",
+    "Q: How long does shipping take?",
+    "A: Tracked shipping, usually 8–10 business days."
+  ],
+  "photo_slots": [
+    "Main photo: set of four caps",
+    "Close-up: logo",
+    "In BMW packaging with part number",
+    "Fitted to valve stem"
+  ],
+  "seo_title": "Genuine BMW valve stem caps (set of 4) | NEXG",
+  "seo_description": "Valve caps with the BMW roundel. BMW part number 36122447401. Fitment checked against your VIN."
+}

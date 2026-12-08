@@ -1,0 +1,52 @@
+{
+  "handle": "bmw-m3-competition-badge-gloss-black",
+  "title": "Genuine BMW M3 Competition badge, gloss black",
+  "price": 129,
+  "price_is_placeholder": true,
+  "sku": "NXG-BMW-M3-COMPETITION-BADGE-GLOSS-BLACK",
+  "vendor": "Genuine BMW",
+  "type": "Badges",
+  "tags": [
+    "type:accessories",
+    "brand:BMW",
+    "platform:bmw-s58",
+    "model:G80",
+    "genuine-bmw"
+  ],
+  "platform": "BMW G80 M3",
+  "subtitle": "Gloss black M3 Competition boot badge.",
+  "description_html": "<p>Genuine BMW gloss black M3 Competition badge, as fitted to cars with the factory black exterior trim.</p><ul><li><strong>Self-adhesive.</strong> Replaces the chrome badge in the same position.</li></ul>",
+  "specs": [
+    "BMW part number: 51148084161 (LCI: 51147907774)",
+    "Part type: Badges",
+    "Finish: Gloss black",
+    "In the box: 1 badge",
+    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+  ],
+  "fitment": [
+    "G80 | M3 Competition | 2021+ | Boot lid. LCI cars use 51147907774",
+    "G81 | M3 Competition Touring | 2022+ | Tailgate"
+  ],
+  "fitment_note": "Fitment is taken from the BMW parts catalogue. We check the part number against your VIN before the order ships.",
+  "install_notes": [
+    "Warm the old badge and cut the adhesive with fishing line or dental floss.",
+    "Clean off all adhesive residue and wipe with isopropyl alcohol.",
+    "Mark the position with tape, peel the backing and press on firmly for 30 seconds."
+  ],
+  "faq": [
+    "Q: Is this a genuine BMW part?",
+    "A: Yes. It is supplied new under the BMW part number shown.",
+    "Q: How do I know it fits?",
+    "A: Add your VIN at checkout and we check the part number before it ships.",
+    "Q: How long does shipping take?",
+    "A: Tracked shipping, usually 8–10 business days."
+  ],
+  "photo_slots": [
+    "Main photo: badge face",
+    "Back of badge showing part number",
+    "In BMW packaging",
+    "Fitted to boot lid"
+  ],
+  "seo_title": "Genuine BMW M3 Competition badge, gloss black | NEXG",
+  "seo_description": "Gloss black M3 Competition boot badge. BMW part number 51148084161. Fitment checked against your VIN."
+}
