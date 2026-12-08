@@ -1,11 +1,11 @@
 <div class="footer-grid">
   <div>
-    <strong class="footer-brand">NEXG Performance</strong>
+    <img class="footer-logo" src="{{ 'nexg-logo.svg' | asset_url }}" alt="NEXG Performance" width="184" height="30" loading="lazy">
     <p><a href="mailto:{{ settings.contact_email | default: '[CONTACT EMAIL]' }}">{{ settings.contact_email | default: '[CONTACT EMAIL]' }}</a></p>
     <p class="footer-legal">{{ settings.business_name | default: '[LEGAL BUSINESS NAME]' }} · ABN {{ settings.abn | default: '[ABN]' }}</p>
   </div>
-  <nav aria-label="Shop by platform">
-    <strong>Platforms</strong>
+  <nav aria-label="Shop by brand">
+    <strong>Brands</strong>
     <details class="foot-group"><summary>BMW</summary><a href="/collections/bmw-b58">B58</a><a href="/collections/bmw-b48">B48</a><a href="/collections/bmw-s58">S58</a><a href="/collections/bmw-s55">S55</a><a href="/collections/bmw-n55">N54 / N55</a></details>
     <details class="foot-group"><summary>Volkswagen</summary><a href="/collections/vw-golf-mk7">Golf Mk7 / Mk7.5</a><a href="/collections/vw-golf-mk8">Golf Mk8</a></details>
     <a href="/collections/audi">Audi</a>

@@ -25,7 +25,7 @@
   assign fitment_lines = m.fitment.value | newline_to_br | split: '<br />'
 -%}
 <main id="main" class="pdp" data-recent-title="{{ product.title | escape }}" data-recent-price="{{ product.price | money }}" data-recent-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 }}{% endif %}">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a>{% else %}<a href="{{ routes.root_url }}?view=catalogue">Catalogue</a>{% endif %}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a>{% else %}<a href="{{ routes.root_url }}?view=catalogue">Products</a>{% endif %}</nav>
 
   <div class="pdp-gallery">
     {%- if product.media.size > 0 -%}
@@ -105,7 +105,7 @@
           </tbody>
         </table></div>
         {%- if m.fitment_note != blank -%}<p class="fit-note">{{ m.fitment_note.value | escape }}</p>{%- endif -%}
-        <p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details at checkout. <a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
+        <p class="fit-note"><a href="{{ routes.root_url }}?view=fitment-policy">Fitment disclaimer</a></p>
       </section>
     {%- endif -%}
 

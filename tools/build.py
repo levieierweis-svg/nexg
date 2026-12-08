@@ -267,7 +267,7 @@ def product_page(p, products=()):
     gallery_mark = brand_logo((tag_values(p, "brand") or [""])[0].lower().replace("volkswagen", "vw")).replace('<img ', '<img class="card-brand" ').replace('width="56" height="56"', 'width="44" height="44"') if p.get("images") else ""
     recent_img = f'assets/{p["images"][0][0]}' if p.get("images") else ""
     body = f'''<main id="main" class="pdp" data-handle="{e(p["handle"])}" data-recent-title="{e(p["title"])}" data-recent-price="{money(p["price"])}" data-recent-image="{e(recent_img)}">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Catalogue</a></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Products</a></nav>
 <div class="pdp-gallery">{slots}{gallery_mark}</div>
 <div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>{fits_line(p)}
 <p class="price">{money(p["price"])} AUD</p>{notice}
@@ -276,7 +276,7 @@ def product_page(p, products=()):
 <div class="pdp-details">
 <section class="pdp-desc"><h2>Overview</h2>{static_links(p["description_html"])}</section>
 <section class="pdp-fitment" id="fitment"><h2>Fitment</h2><div class="table-scroll"><table><thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><strong>We confirm fitment before every order ships.</strong> You add your car’s details at checkout. <a href="fitment-policy.html">Fitment disclaimer</a></p></section>
+<p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><a href="fitment-policy.html">Fitment disclaimer</a></p></section>
 <section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
 <section class="pdp-install"><h2>Install notes</h2><ul>{notes}</ul></section>
 <section class="pdp-faq"><h2>FAQ</h2>{faq}</section>
