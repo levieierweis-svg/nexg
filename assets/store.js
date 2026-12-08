@@ -358,7 +358,7 @@ if (productsBar && productGrid) {
   const count = productsBar.querySelector('.products-count');
   const clear = productsBar.querySelector('.filter-clear');
   const empty = document.querySelector('.products-empty');
-  const sort = productsBar.querySelector('.products-sort select');
+  const sort = productsBar.querySelector('[data-sort]');
   const drops = { brand: productsBar.querySelector('[data-filter="brand"]'), type: productsBar.querySelector('[data-filter="type"]'), model: productsBar.querySelector('[data-filter="model"]') };
   const types = [...new Set(cards.map(c => c.dataset.type).filter(Boolean))].sort();
   const brands = [...new Set(cards.flatMap(c => split(c.dataset.brand)))].sort();
@@ -403,22 +403,28 @@ if (productsBar && productGrid) {
   // A filter with only one choice (Brand on a brand page) is hidden.
   drops.brand.hidden = brands.length < 2; drops.type.hidden = types.length < 2;
   drawModels(); apply();
-  Object.values(drops).forEach(drop => {
+  const menus = [...Object.values(drops), sort];
+  const closeMenus = () => menus.forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  menus.forEach(drop => {
     const button = drop.querySelector('button');
     button.addEventListener('click', () => {
       const open = !drop.classList.contains('open');
-      Object.values(drops).forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      closeMenus();
       drop.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open));
     });
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.filter')) Object.values(drops).forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') Object.values(drops).forEach(d => d.classList.remove('open')); });
+  document.addEventListener('click', e => { if (!e.target.closest('.filter')) closeMenus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
   clear.addEventListener('click', () => { picked.brand.clear(); picked.model.clear(); picked.type.clear(); productsBar.querySelectorAll('.filter-drop input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
-  sort.addEventListener('change', () => {
+  const sorts = [...sort.querySelectorAll('[data-value]')];
+  sorts.forEach(choice => choice.addEventListener('click', () => {
     const by = { 'price-asc': (a, b) => a.dataset.price - b.dataset.price, 'price-desc': (a, b) => b.dataset.price - a.dataset.price,
-      az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[sort.value] || ((a, b) => a.dataset.order - b.dataset.order);
+      az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[choice.dataset.value] || ((a, b) => a.dataset.order - b.dataset.order);
     [...cards].sort(by).forEach(card => productGrid.append(card));
-  });
+    sorts.forEach(c => c.setAttribute('aria-pressed', String(c === choice)));
+    sort.querySelector('span').textContent = choice.dataset.value ? choice.textContent : 'Sort';
+    closeMenus(); sort.querySelector('button').focus();
+  }));
   const toggles = [...productsBar.querySelectorAll('[data-grid]')];
   const setGrid = size => { productGrid.classList.toggle('grid-small', size === 'small'); toggles.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.grid === size))); try { localStorage.setItem('nexgGrid', size); } catch {} };
   toggles.forEach(t => t.addEventListener('click', () => setGrid(t.dataset.grid)));

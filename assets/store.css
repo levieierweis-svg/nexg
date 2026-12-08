@@ -1101,3 +1101,12 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .info > h1, .contact > h1 { max-width:none }
 .filter[hidden] { display:none }
 .products-page .collection-intro { margin-bottom:var(--space-5) }
+
+/* ---- Sort menu and grid toggle ---- */
+.products-sort .filter-drop { left:auto; right:-14px; min-width:200px }
+.products-sort .filter-drop button { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; min-height:0; padding:9px 12px; background:none; border:0; border-radius:7px; color:#fff; font:inherit; font-size:14px; font-weight:400; line-height:1.2; text-align:left; white-space:nowrap; cursor:pointer }
+.products-sort .filter-drop button:hover { background:rgba(255,255,255,.1) }
+.products-sort .filter-drop button[aria-pressed="true"]::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--red) }
+.grid-toggle { align-items:center }
+.grid-toggle button { flex:none; box-sizing:border-box; min-height:0; padding:0; line-height:0 }
+.grid-toggle svg { display:block; margin:0 }
