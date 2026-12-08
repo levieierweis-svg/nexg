@@ -13,7 +13,7 @@
   --page-bottom:clamp(48px,6vw,88px);     /* last content to footer */
   --section-gap:clamp(36px,4.4vw,64px);   /* between sections on a page */
   --band-pad:clamp(28px,3.4vw,48px);      /* top and bottom of a tinted band */
-  --title-gap:clamp(20px,2.2vw,32px);     /* page title to content */
+  --title-gap:clamp(14px,1.8vw,26px);     /* page title to content */
   --head-gap:clamp(16px,1.6vw,24px);      /* section heading to content */
   --grid-gap:clamp(12px,1.4vw,20px);      /* between cards and tiles */
   --card-pad:clamp(16px,1.8vw,28px);      /* inside cards and panels */
@@ -893,15 +893,17 @@ h1, h2, h3 { text-wrap:balance }
 .cart-page, .info { max-width:calc(var(--narrow) + 2 * var(--gutter)) }
 .contact { max-width:calc(var(--form) + 2 * var(--gutter)) }
 /* Page titles: one size, one gap to the content below. */
-.parts-directory h1, .build-selection h1, .cart-page h1, .info h1, .contact h1 { font-size:var(--h1); margin:0 0 var(--title-gap) }
+.parts-directory h1, .build-selection h1, .cart-page h1, .info h1, .contact h1 { font-size:var(--h1); margin:0 0 var(--title-gap) -.04em }  /* -.04em lines the first stem up with the text above and below */
 .info h1 + * { margin-top:0 }
-.parts-directory > a:first-child { display:inline-block; margin-bottom:var(--space-4) }
+.parts-directory > a:first-child { display:inline-block; margin-bottom:var(--space-1) }
 /* Trust strip under page content lines up with that content. */
 main > .trust-strip { margin-top:var(--section-gap); padding-inline:var(--space-5) }
 footer { padding:var(--space-7) var(--gutter) var(--space-6) }
 @media (max-width:700px) {
   footer { padding-block:var(--space-6) var(--space-5) }
-  .parts-directory > a:first-child { margin-bottom:var(--space-1) }
+  /* the back link and filters keep 44px tap areas; pull the spare height out of the gaps around the title */
+  .parts-directory > a:first-child { margin:-10px 0 -8px }
+  .parts-directory h1 + .products-bar { margin-top:-6px }
 }
 @media (max-width:640px) {
   .products-bar::after { content:""; flex-basis:100%; order:2 }
