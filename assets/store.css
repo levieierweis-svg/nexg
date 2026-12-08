@@ -1314,3 +1314,4 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .tool-drop button[aria-pressed="true"] span { color:var(--accent) }
 .tool-drop .account-row { margin-bottom:6px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.12); border-radius:9px 9px 0 0; font-weight:700; color:#fff }
 @media (prefers-reduced-motion:reduce) { .tool-drop { transition:none } }
+.tool-head { padding:8px 12px 6px; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase }
