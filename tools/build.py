@@ -325,7 +325,7 @@ def cart_page(products):
             '<p class="cart-small">Shipping calculated at checkout.</p>'
             '<div class="cart-actions"><a class="primary" href="checkout.html">Checkout</a><a class="primary secondary" href="catalogue.html">Keep shopping</a></div></aside></div>'
             '<div class="cart-empty" data-cart-empty><p>Your cart is empty.</p><a class="primary" href="catalogue.html">Browse parts</a></div>'
-            f'<div class="cart-picks products-page" data-cart-picks><div class="listings">{picks}</div></div>'
+            f'<div class="cart-picks products-page" data-cart-picks><h2>Suggested parts</h2><div class="listings">{picks}</div></div>'
             '</main>')
     return shell("Cart", body)
 

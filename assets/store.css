@@ -1178,3 +1178,4 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .fit-grid label { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; align-content:flex-start }
 .fit-grid label input { flex:0 0 100% }
 .finder, .fitment-check { position:relative; z-index:6 }
+.cart-picks h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }

@@ -38,7 +38,7 @@
   {%- else -%}
   <div class="cart-empty"><p>Your cart is empty.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a></div>
   {%- comment -%} Same four picks as the homepage. Off-road-only parts are never shown here. {%- endcomment -%}
-  <div class="cart-picks products-page"><div class="listings">
+  <div class="cart-picks products-page"><h2>Suggested parts</h2><div class="listings">
   {%- assign picks = 'b58-catted-downpipe,b58-titanium-charge-pipe,s58-front-mount-intakes,mk7-65mm-intercooler' | split: ',' -%}
   {%- for handle in picks -%}{%- assign product = all_products[handle] -%}
     {%- if product.id and product.available -%}{%- unless product.tags contains 'offroad-only' -%}
