@@ -1,5 +1,5 @@
 <main id="main" class="cart-page">
-  <h1>Cart</h1>
+  <h1>Cart{% if cart.item_count > 0 %} <small class="cart-size">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</small>{% endif %}</h1>
   {%- if cart.item_count > 0 -%}
   <form action="{{ routes.cart_url }}" method="post" class="cart-form cart-layout">
     <ul class="cart-items">
@@ -8,6 +8,7 @@
         {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" width="1200" height="800">{%- endif -%}
         <div class="cart-line">
           <a href="{{ item.url }}"><strong>{{ item.product.title | escape }}</strong></a>
+          {%- if item.product.metafields.nexg.platform.value != blank -%}<p class="cart-fits">Fits {{ item.product.metafields.nexg.platform.value | remove: ' · Off-road only' | escape }}</p>{%- endif -%}
           {%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title | escape }}</p>{%- endunless -%}
           {%- if item.properties.size > 0 -%}
           <dl class="cart-props">
@@ -22,17 +23,16 @@
             <a href="{{ item.url_to_remove }}">Remove</a>
           </div>
         </div>
-        <strong class="cart-price">{{ item.final_line_price | money }}</strong>
+        <div class="cart-price"><strong>{{ item.final_line_price | money }}</strong>{% if item.quantity > 1 %}<small>{{ item.final_price | money }} each</small>{% endif %}</div>
       </li>
       {%- endfor -%}
     </ul>
     <aside class="cart-summary">
-    <p class="cart-total">Subtotal <strong>{{ cart.total_price | money }}</strong></p>
+    <dl class="cart-rows"><div><dt>Subtotal</dt><dd>{{ cart.total_price | money }}</dd></div>
+    <div><dt>Delivery</dt><dd>Tracked, 8–10 business days</dd></div></dl>
     <p class="cart-small">Shipping calculated at checkout.</p>
-    <div class="cart-actions">
-      <a class="primary" href="{{ routes.root_url }}?view=checkout">Checkout</a>
-      <button type="submit" name="update" class="secondary">Update cart</button>
-    </div>
+    <a class="primary" href="{{ routes.root_url }}?view=checkout">Checkout</a>
+    <button type="submit" name="update" class="cart-back">Update cart</button>
     </aside>
   </form>
   <div class="cart-picks products-page" data-cart-recs="{{ cart.items.first.product_id }}" hidden><h2>Suggested parts</h2><div class="listings"></div></div>

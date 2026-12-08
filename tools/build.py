@@ -324,11 +324,12 @@ def collection_page(c, products):
 def cart_page(products):
     by = {p["handle"]: p for p in products}
     picks = "".join(product_card(by[h]) for h in FEATURED if h in by and "offroad-only" not in by[h]["tags"])
-    body = ('<main id="main" class="cart-page"><h1>Cart</h1>'
+    body = ('<main id="main" class="cart-page"><h1>Cart <small class="cart-size" data-cart-size></small></h1>'
             '<div class="cart-layout" data-cart hidden><ul class="cart-items"></ul>'
-            '<aside class="cart-summary"><p class="cart-total">Subtotal <strong data-cart-total></strong></p>'
+            '<aside class="cart-summary"><dl class="cart-rows"><div><dt>Subtotal</dt><dd data-cart-total></dd></div>'
+            '<div><dt>Delivery</dt><dd>Tracked, 8–10 business days</dd></div></dl>'
             '<p class="cart-small">Shipping calculated at checkout.</p>'
-            '<div class="cart-actions"><a class="primary" href="checkout.html">Checkout</a><a class="primary secondary" href="catalogue.html">Keep shopping</a></div></aside></div>'
+            '<a class="primary" href="checkout.html">Checkout</a><a class="cart-back" href="catalogue.html">Keep shopping</a></aside></div>'
             '<div class="cart-empty" data-cart-empty><p>Your cart is empty.</p><a class="primary" href="catalogue.html">Browse parts</a></div>'
             f'<div class="cart-picks products-page" data-cart-picks data-featured="{",".join(FEATURED)}"><h2>Suggested parts</h2><div class="listings">{picks}</div></div>'
             '</main>')

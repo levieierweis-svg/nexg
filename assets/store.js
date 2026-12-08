@@ -244,20 +244,25 @@ if (cartBox) {
       const score = (handle, p) => (mine.some(m => m.platform && m.platform === p.platform) ? 4 : 0) + (mine.some(m => m.brand.some(b => p.brand.includes(b))) ? 2 : 0) + (featured.includes(handle) ? 1 : 0);
       const ranked = Object.entries(data).filter(([h, p]) => !inCart.has(h) && !p.offroad).map(([h, p], i) => [score(h, p), i, p]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 4);
       picksBox.querySelector('.listings').innerHTML = ranked.map(r => r[2].card).join('');
+      fits();
     }).catch(() => {});
   };
+  // "Fits BMW S58" under each cart line, from the same data as the suggestions.
+  const fits = () => { if (!cards) return; list.querySelectorAll('.cart-item').forEach(row => { const p = cards[row.dataset.handle], line = row.querySelector('.cart-fits'); if (p && p.platform && line) { line.textContent = 'Fits ' + p.platform; line.hidden = false; } }); };
   const draw = () => {
     const items = readCart();
     cartBox.hidden = !items.length; empty.hidden = Boolean(items.length); suggest(items);
     list.textContent = '';
     items.forEach(item => {
       const row = document.createElement('li'); row.className = 'cart-item';
-      row.innerHTML = '<a class="cart-thumb"><img alt="" width="120" height="120"></a><div class="cart-line"><a><strong></strong></a><div class="cart-qty"><div class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="One more">+</button></div><button type="button" class="cart-remove">Remove</button></div></div><strong class="cart-price"></strong>';
+      row.innerHTML = '<a class="cart-thumb"><img alt="" width="120" height="120"></a><div class="cart-line"><a><strong></strong></a><p class="cart-fits" hidden></p><div class="cart-qty"><div class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="One more">+</button></div><button type="button" class="cart-remove">Remove</button></div></div><div class="cart-price"><strong></strong><small hidden></small></div>';
       row.querySelectorAll('a').forEach(link => { link.href = item.url; });
       row.querySelector('img').src = item.image;
       row.querySelector('.cart-line strong').textContent = item.title;
       row.querySelector('output').textContent = item.qty;
-      row.querySelector('.cart-price').textContent = money(item.price * item.qty);
+      row.querySelector('.cart-price strong').textContent = money(item.price * item.qty);
+      if (item.qty > 1) { const each = row.querySelector('.cart-price small'); each.textContent = money(item.price) + ' each'; each.hidden = false; }
+      row.dataset.handle = item.handle;
       row.querySelector('.cart-remove').setAttribute('aria-label', 'Remove ' + item.title);
       row.addEventListener('click', event => {
         const step = event.target.closest('[data-step]'), remove = event.target.closest('.cart-remove');
@@ -271,6 +276,9 @@ if (cartBox) {
       list.append(row);
     });
     total.textContent = money(items.reduce((sum, item) => sum + item.price * item.qty, 0));
+    const size = document.querySelector('[data-cart-size]'), n = items.reduce((sum, item) => sum + item.qty, 0);
+    if (size) size.textContent = n ? n + (n === 1 ? ' item' : ' items') : '';
+    fits();
   };
   draw();
 }
@@ -719,13 +727,19 @@ if (shots.length) {
   if (q.addEventListener) q.addEventListener('change', apply);
 })();
 
-// Footer groups open while the pointer is over them; tapping still toggles on touch screens.
+// Footer groups open on hover and stay open while the pointer is anywhere in their column,
+// so the list doesn't jump as you move down it. Tapping still toggles on touch screens.
 if (window.matchMedia('(hover:hover)').matches) {
-  document.querySelectorAll('.foot-group').forEach(group => {
+  document.querySelectorAll('.footer-grid nav').forEach(column => {
+    const groups = [...column.querySelectorAll('.foot-group')];
+    if (!groups.length) return;
     let timer;
-    group.addEventListener('mouseenter', () => { clearTimeout(timer); group.open = true; });
-    group.addEventListener('mouseleave', () => { timer = setTimeout(() => { if (!group.contains(document.activeElement)) group.open = false; }, 180); });
-    group.querySelector('summary').addEventListener('click', event => { if (group.matches(':hover') && group.open) event.preventDefault(); });
+    groups.forEach(group => {
+      group.addEventListener('mouseenter', () => { clearTimeout(timer); group.open = true; });
+      group.querySelector('summary').addEventListener('click', event => { if (group.matches(':hover') && group.open) event.preventDefault(); });
+    });
+    column.addEventListener('mouseenter', () => clearTimeout(timer));
+    column.addEventListener('mouseleave', () => { timer = setTimeout(() => groups.forEach(group => { if (!group.contains(document.activeElement)) group.open = false; }), 220); });
   });
 }
 
