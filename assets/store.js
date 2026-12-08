@@ -812,32 +812,63 @@ document.querySelectorAll('[data-build-date]').forEach(box => {
 document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
   const originals = [...track.children];
   if (originals.length < 2) return;
-  originals.forEach(card => { const copy = card.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1; track.append(copy); });
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos = 1, paused = false, drag = null, last = 0, resume;
-  const loop = () => originals.length ? track.children[originals.length].offsetLeft - originals[0].offsetLeft : 0;
-  const wrap = () => { const w = loop(); if (w > 0) { if (track.scrollLeft >= w + 1) { track.scrollLeft -= w; pos = track.scrollLeft; } else if (track.scrollLeft < 1) { track.scrollLeft += w; pos = track.scrollLeft; } } };
-  const hold = on => { clearTimeout(resume); if (on) paused = true; else resume = setTimeout(() => { paused = false; pos = track.scrollLeft; }, 900); };
-  track.addEventListener('mouseenter', () => hold(true));
-  track.addEventListener('mouseleave', () => { if (!drag) hold(false); });
-  track.addEventListener('focusin', () => hold(true));
-  track.addEventListener('focusout', () => hold(false));
-  track.addEventListener('touchstart', () => hold(true), {passive: true});
-  track.addEventListener('touchend', () => hold(false));
-  track.addEventListener('scroll', wrap, {passive: true});
-  // Mouse drag (touch screens scroll natively).
-  track.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' || event.button) return; drag = {x: event.clientX, left: track.scrollLeft, moved: false}; });
-  window.addEventListener('pointermove', event => {
-    if (!drag) return;
-    const dx = event.clientX - drag.x;
-    if (Math.abs(dx) > 4) { drag.moved = true; track.classList.add('is-dragging'); }
-    if (drag.moved) { const w = loop(); track.scrollLeft = ((drag.left - dx) % w + w) % w; }
+  const copy = () => originals.forEach(card => { const c = card.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.append(c); });
+  copy();
+  const loop = () => track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+  for (let i = 0; i < 3 && track.scrollWidth < loop() + track.clientWidth + 8; i++) copy();
+  track.classList.add('is-driven');
+  const cruise = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.032;   // px per ms
+  let pos = 0, vel = cruise, drag = null, hover = false, idleUntil = 0, last = 0, set = 0;
+  const touch = ms => { idleUntil = performance.now() + ms; };
+  const place = () => { const w = loop(); if (w > 0) pos = (pos % w + w) % w; set = pos; track.scrollLeft = pos; };
+  track.addEventListener('mouseenter', () => { hover = true; });
+  track.addEventListener('mouseleave', () => { hover = false; touch(700); });
+  track.addEventListener('focusin', () => { hover = true; });
+  track.addEventListener('focusout', () => { hover = false; touch(700); });
+  // Keyboard focus can scroll the row natively: follow it.
+  track.addEventListener('scroll', () => { if (Math.abs(track.scrollLeft - set) > 2) { pos = track.scrollLeft; set = pos; } }, {passive: true});
+  track.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault(); pos += event.deltaX; vel = 0; touch(1800); place();
+  }, {passive: false});
+  track.addEventListener('dragstart', event => event.preventDefault());
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button) return;
+    drag = {id: event.pointerId, x: event.clientX, start: pos, moved: false, t: performance.now(), px: event.clientX, v: 0};
+    vel = 0;
   });
-  window.addEventListener('pointerup', () => { if (!drag) return; const moved = drag.moved; drag = null; setTimeout(() => track.classList.remove('is-dragging'), 0); if (moved) track.addEventListener('click', e => e.preventDefault(), {once: true, capture: true}); if (!track.matches(':hover')) hold(false); });
-  if (still) return;
+  window.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.classList.add('is-dragging'); }
+    if (!drag.moved) return;
+    const now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = drag.v * 0.6 + ((drag.px - event.clientX) / dt) * 0.4;
+    drag.t = now; drag.px = event.clientX;
+    pos = drag.start - dx; place();
+  });
+  const release = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    setTimeout(() => track.classList.remove('is-dragging'), 0);
+    if (d.moved) {
+      track.addEventListener('click', e => e.preventDefault(), {once: true, capture: true});
+      vel = performance.now() - d.t > 90 ? 0 : Math.max(-4, Math.min(4, d.v));   // fling carries on
+    }
+    touch(1800);
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
   const tick = now => {
     const dt = Math.min(64, now - (last || now)); last = now;
-    if (!paused && !drag && !document.hidden) { pos += dt * 0.032; const w = loop(); if (w > 0 && pos >= w + 1) pos -= w; track.scrollLeft = pos; }
+    if (!drag && !document.hidden) {
+      // A fling coasts to a stop; once left alone for a moment the glide eases back in.
+      const resting = hover || now < idleUntil;
+      const target = resting ? 0 : cruise;
+      const tau = resting ? 420 : 900;
+      vel += (target - vel) * (1 - Math.exp(-dt / tau));
+      if (Math.abs(vel) > 0.0005) { pos += vel * dt; place(); }
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

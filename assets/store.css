@@ -1285,3 +1285,8 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .account-tabs button, .account-tabs button:hover { flex:1 1 0; padding:10px 12px; background:none; border-radius:999px; color:#cfd2cb; transition:color .2s .08s; transform:none; box-shadow:none }
 .account-tabs button[aria-selected="true"], .account-tabs button[aria-selected="true"]:hover { background:none; color:#0e100f }
 @media (prefers-reduced-motion:reduce) { .account-tabs::before, .account-tabs[data-active="create"]::before { transition:none } }
+
+/* ---- Carousel driven by script: free spin, no native scroll snagging ---- */
+.hero-track.is-driven { overflow-x:hidden; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; scroll-snap-type:none; scroll-behavior:auto }
+.hero-track.is-driven.is-dragging { cursor:grabbing }
+.hero-track.is-driven.is-dragging a { pointer-events:none }
