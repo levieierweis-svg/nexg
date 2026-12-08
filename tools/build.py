@@ -319,11 +319,15 @@ def product_page(p, products=()):
 <form class="buy-form" data-cart-preview="On the live store this adds the part to your cart.">{ack}<button type="submit" name="add">Add to cart</button></form>
 <p class="ship-note">{e(p.get("shipping_note", DEFAULT_SHIPPING))}</p>{trust}</div>
 <div class="pdp-details">
+<div class="pdp-row">
 <section class="pdp-desc"><h2>Overview</h2>{static_links(p["description_html"])}</section>
+<section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
+</div>
+<div class="pdp-row">
 <section class="pdp-fitment" id="fitment"><h2>Fitment</h2><div class="table-scroll"><table><thead><tr><th scope="col">Chassis</th><th scope="col">Model</th><th scope="col">Build years</th><th scope="col">Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="fit-note">{e(p.get("fitment_note", ""))}</p><p class="fit-note"><a href="fitment-policy.html">Fitment disclaimer</a></p></section>
-<section class="pdp-specs"><h2>Specifications</h2><dl>{specs}</dl></section>
 <section class="pdp-install"><h2>Install notes</h2><ul>{notes}</ul></section>
+</div>
 <section class="pdp-faq"><h2>FAQ</h2>{faq}</section>
 </div>{related_parts(p, products)}</main>'''
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["title"],

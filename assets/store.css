@@ -328,7 +328,6 @@ button:disabled { background:#8d8f88; cursor:not-allowed }
 .pdp-details { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap) }
 .pdp-details section { background:var(--panel); padding:var(--card-pad); min-width:0 }
 .pdp-details h2 { font-size:clamp(30px,2.6vw,40px); margin-bottom:14px }
-.pdp-desc, .pdp-fitment { grid-column:1/-1 }
 .pdp-desc p, .pdp-desc li { max-width:72ch }
 .pdp-desc p + p, .pdp-desc ul { margin-top:12px }
 .pdp-desc li + li, .pdp-install li + li { margin-top:6px }
@@ -350,7 +349,6 @@ button:disabled { background:#8d8f88; cursor:not-allowed }
   .pdp-buy { position:static }
   .pdp-gallery { grid-template-columns:repeat(4,minmax(0,1fr)) }
   .pdp-details { grid-template-columns:1fr }
-  .pdp-details > section { grid-column:1 }
   .pdp-specs dl { grid-template-columns:1fr; gap:2px }
   .pdp-specs dd { margin-bottom:8px }
 }
@@ -585,8 +583,6 @@ button:disabled, button:disabled:hover { background:#3a3d3a; color:#9a9d97 }
   .pdp-gallery .photo-slot:not(:first-child) figcaption { display:none }
   .pdp-buy { grid-column:2; grid-row:2; position:static }
   .pdp-details { grid-column:1/-1; grid-row:3; grid-template-columns:repeat(6,minmax(0,1fr)) }
-  .pdp-desc, .pdp-fitment { grid-column:span 3 }
-  .pdp-specs, .pdp-install, .pdp-faq { grid-column:span 2 }
 }
 
 /* Tighter vertical rhythm across the site. */
@@ -1271,10 +1267,16 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .pdp-gallery figure.zoomable.zooming img { transform:scale(1.7) }
 @media (prefers-reduced-motion:reduce) { .pdp-gallery img.swap-in { animation:none } }
 
-/* ---- Product panels: two columns that pack to their own heights, so short text leaves no empty box ---- */
+/* ---- Product panels: what it is (overview + specs), then fitting it (fitment + install), then the FAQ alone and centred ---- */
+.pdp-details { display:flex; flex-direction:column; gap:var(--grid-gap) }
+.pdp-row { display:flex; flex-direction:column; gap:var(--grid-gap) }
+.pdp-row:empty { display:none }
+.pdp-details .pdp-faq { align-self:center; width:min(100%,820px); margin-top:calc(var(--section-gap) - var(--grid-gap)); padding:clamp(24px,3.4vw,44px) }
+.pdp-details .pdp-faq h2 { text-align:center; margin-bottom:22px }
 @media (min-width:900px) {
-  .pdp-details { display:block; columns:2; column-gap:var(--grid-gap) }
-  .pdp-details > section { break-inside:avoid; margin:0 0 var(--grid-gap) }
+  .pdp-row { flex-direction:row }
+  .pdp-row > section { flex:5 1 0 }
+  .pdp-row > section:first-child { flex:7 1 0 }
 }
 
 /* ---- Account toggle: one pill, the highlight flows between the two sides ---- */

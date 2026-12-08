@@ -86,10 +86,30 @@
   </div>
 
   <div class="pdp-details">
+    <div class="pdp-row">
     {%- if product.description != blank -%}
       <section class="pdp-desc"><h2>Overview</h2>{{ product.description }}</section>
     {%- endif -%}
 
+    {%- if m.specs != blank -%}
+      <section class="pdp-specs">
+        <h2>Specifications</h2>
+        <dl>
+          {%- assign spec_lines = m.specs.value | newline_to_br | split: '<br />' -%}
+          {%- for line in spec_lines -%}
+            {%- assign clean = line | strip -%}
+            {%- if clean != blank -%}
+              {%- assign label = clean | split: ':' | first -%}
+              {%- assign value = clean | remove_first: label | remove_first: ':' | strip -%}
+              <dt>{{ label | strip | escape }}</dt><dd>{{ value | escape }}</dd>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </section>
+    {%- endif -%}
+    </div>
+
+    <div class="pdp-row">
     {%- if m.fitment != blank -%}
       <section class="pdp-fitment" id="fitment">
         <h2>Fitment</h2>
@@ -110,23 +130,6 @@
       </section>
     {%- endif -%}
 
-    {%- if m.specs != blank -%}
-      <section class="pdp-specs">
-        <h2>Specifications</h2>
-        <dl>
-          {%- assign spec_lines = m.specs.value | newline_to_br | split: '<br />' -%}
-          {%- for line in spec_lines -%}
-            {%- assign clean = line | strip -%}
-            {%- if clean != blank -%}
-              {%- assign label = clean | split: ':' | first -%}
-              {%- assign value = clean | remove_first: label | remove_first: ':' | strip -%}
-              <dt>{{ label | strip | escape }}</dt><dd>{{ value | escape }}</dd>
-            {%- endif -%}
-          {%- endfor -%}
-        </dl>
-      </section>
-    {%- endif -%}
-
     {%- if m.install_notes != blank -%}
       <section class="pdp-install">
         <h2>Install notes</h2>
@@ -136,6 +139,7 @@
         </ul>
       </section>
     {%- endif -%}
+    </div>
 
     {%- if m.faq != blank -%}
       <section class="pdp-faq">
