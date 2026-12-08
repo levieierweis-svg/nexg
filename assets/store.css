@@ -1302,7 +1302,7 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 
 /* Account icon menu: country and currency on hover or keyboard focus; on touch the icon opens it. */
 .tool-menu { position:relative; display:flex }
-.tool-drop { position:absolute; top:calc(100% + 12px); right:-8px; z-index:40; display:grid; gap:2px; min-width:230px; max-height:min(70vh,460px); overflow:auto; padding:8px; background:rgba(28,31,29,.97); border:1px solid rgba(255,255,255,.16); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .16s, transform .16s, visibility .16s }
+.tool-drop { position:absolute; top:calc(100% + 12px); right:-8px; z-index:40; display:grid; gap:2px; min-width:230px; max-height:calc(100dvh - 80px); overflow:auto; padding:8px; background:rgba(28,31,29,.97); border:1px solid rgba(255,255,255,.16); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .16s, transform .16s, visibility .16s }
 .tool-drop::before { content:""; position:absolute; inset:-14px 0 auto; height:14px }
 .tool-menu.open .tool-drop, .tool-menu:focus-within .tool-drop { opacity:1; visibility:visible; transform:none }
 @media (hover:hover) { .tool-menu:hover .tool-drop { opacity:1; visibility:visible; transform:none } .tool-drop .account-row { display:none } }
@@ -1315,3 +1315,27 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .tool-drop .account-row { margin-bottom:6px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.12); border-radius:9px 9px 0 0; font-weight:700; color:#fff }
 @media (prefers-reduced-motion:reduce) { .tool-drop { transition:none } }
 .tool-head { padding:8px 12px 6px; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase }
+
+/* Account page and the links to it in the account icon menu */
+.tool-links { display:grid; gap:2px; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.12) }
+header .tool-links a { display:block; padding:10px 12px; border-radius:9px; color:#d9dad3; font-size:14px; font-weight:400; white-space:nowrap; transition:background-color .12s, color .12s }
+header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba(255,255,255,.12); color:#fff }
+.tool-drop .account-row { margin-bottom:0; padding-bottom:8px; border-bottom:0; border-radius:9px }
+.account-page { width:100%; margin-inline:auto; padding:var(--page-top) var(--gutter) var(--page-bottom); display:grid; gap:clamp(28px,3.4vw,48px); max-width:1100px }
+.account-card { display:grid; gap:var(--space-4); scroll-margin-top:90px }
+.account-card > p, .order-list li { color:var(--muted) }
+.account-card .contact-fields { max-width:560px }
+.account-card .listings:empty { display:none }
+.field-pair { display:grid; grid-template-columns:minmax(0,1fr) 140px; gap:var(--space-4) }
+.order-list { display:grid; gap:8px; padding:0; list-style:none }
+.order-list a { display:grid; grid-template-columns:1fr repeat(3,auto); gap:18px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); color:var(--text) }
+.account-details { display:grid; gap:10px; max-width:560px }
+.account-details div { display:grid; grid-template-columns:110px 1fr; gap:12px }
+.account-details dt { color:var(--muted) }
+.saved-item { display:grid; gap:8px; align-content:start }
+.saved-remove { justify-self:start; padding:4px 0; background:none; border:0; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.saved-remove:hover { color:#fff; background:none; transform:none; box-shadow:none }
+.save-part { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin-top:10px; padding:12px 18px; background:none; border:1px solid var(--line); border-radius:var(--radius-sm); color:var(--text); font:inherit; font-weight:600; cursor:pointer; transition:border-color .15s, background-color .15s }
+.save-part:hover { background:rgba(255,255,255,.06); border-color:#fff; transform:none; box-shadow:none }
+.save-part svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
+.save-part[aria-pressed="true"] svg { fill:var(--accent); stroke:var(--accent) }

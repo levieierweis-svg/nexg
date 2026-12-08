@@ -365,7 +365,12 @@ if (finder) {
 // Prefill the fitment check with the car chosen in the finder.
 const fitModel = document.querySelector('.fitment-check input[name="attributes[Model]"]');
 if (fitModel && !fitModel.value) {
-  try { const car = JSON.parse(localStorage.getItem('nexg-car') || 'null'); if (car && car.model) fitModel.value = car.model; } catch {}
+  try {
+    const car = JSON.parse(localStorage.getItem('nexg-car') || 'null');
+    if (car && car.model) fitModel.value = car.model;
+    const fitChassis = document.querySelector('.fitment-check input[name="attributes[Chassis code]"]');
+    if (car && car.chassis && fitChassis && !fitChassis.value) fitChassis.value = car.chassis;
+  } catch {}
 }
 
 // Contact form: send, then swap the fields for a tick.
@@ -967,3 +972,51 @@ if (regionPreview) {
   new MutationObserver(() => { if (!painting) paint(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   paint();
 }
+
+// Saved parts: a Save button on each product page, listed on the account page. Kept in this browser.
+const savedKey = 'nexg-saved';
+const readSaved = () => { try { return JSON.parse(localStorage.getItem(savedKey) || '[]'); } catch { return []; } };
+const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringify(items.slice(0, 60))); } catch {} };
+const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z"/></svg>';
+const pdpSave = document.querySelector('main.pdp[data-recent-title]');
+if (pdpSave && pdpSave.querySelector('.buy-form')) {
+  const item = { url: location.pathname.endsWith('.html') ? location.pathname.split('/').pop() : location.pathname, title: pdpSave.dataset.recentTitle, price: pdpSave.dataset.recentPrice, image: pdpSave.dataset.recentImage };
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'save-part';
+  const draw = () => { const on = readSaved().some(s => s.url === item.url); button.setAttribute('aria-pressed', on); button.innerHTML = heart + (on ? 'Saved' : 'Save'); };
+  button.addEventListener('click', () => { const rest = readSaved().filter(s => s.url !== item.url); writeSaved(rest.length === readSaved().length ? [item, ...rest] : rest); draw(); });
+  pdpSave.querySelector('.buy-form').after(button);
+  draw();
+}
+const savedList = document.querySelector('[data-saved-list]');
+if (savedList) {
+  const empty = document.querySelector('[data-saved-empty]');
+  const draw = () => {
+    const items = readSaved();
+    savedList.textContent = ''; empty.hidden = Boolean(items.length);
+    items.forEach(item => {
+      const wrap = document.createElement('div'); wrap.className = 'saved-item';
+      const a = document.createElement('a'); a.className = 'listing-card'; a.href = item.url;
+      if (item.image) { const img = document.createElement('img'); img.className = 'photo'; img.src = item.image; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+      const head = document.createElement('div'); head.className = 'listing-heading';
+      const h = document.createElement('h3'); h.textContent = item.title; const price = document.createElement('strong'); price.textContent = item.price || '';
+      head.append(h, price); a.append(head);
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'saved-remove'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove ' + item.title);
+      remove.addEventListener('click', () => { writeSaved(readSaved().filter(s => s.url !== item.url)); draw(); });
+      wrap.append(a, remove); savedList.append(wrap);
+    });
+  };
+  draw();
+}
+
+// Account page forms. My car feeds the checkout fitment fields; settings are a browser-only stand-in until accounts are on.
+[['[data-car-form]', 'nexg-car'], ['[data-settings-form]', 'nexg-details']].forEach(([selector, key]) => {
+  const form = document.querySelector(selector); if (!form) return;
+  try { const saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; [...form.elements].forEach(el => { if (el.name && saved[el.name]) el.value = saved[el.name]; }); } catch {}
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = {}; [...form.elements].forEach(el => { if (el.name) data[el.name] = el.value.trim(); });
+    try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    const note = form.querySelector('.account-note'); note.textContent = 'Saved'; setTimeout(() => { note.textContent = ''; }, 2500);
+  });
+});

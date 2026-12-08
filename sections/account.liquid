@@ -1,0 +1,33 @@
+{%- comment -%}
+  Account page (?view=account), opened from the menu under the account icon.
+  Saved parts and My car are kept in the shopper's browser by store.js, so they work signed out.
+  Orders and Account settings come from the customer once accounts are switched on.
+{%- endcomment -%}
+<main id="main" class="account-page">
+<h1 class="sr-only">Account</h1>
+<section id="orders" class="account-card"><h2>Orders</h2>
+{% if customer %}<ul class="order-list">{% for order in customer.orders %}<li><a href="{{ order.customer_url }}"><strong>{{ order.name }}</strong><span>{{ order.created_at | date: '%-d %b %Y' }}</span><span>{{ order.fulfillment_status_label }}</span><span>{{ order.total_price | money }}</span></a></li>{% else %}<li>No orders yet.</li>{% endfor %}</ul>{% else %}<p>Log in to see your orders.</p>{% endif %}
+</section>
+<section id="saved" class="account-card products-page"><h2>Saved</h2>
+<div class="listings" data-saved-list></div>
+<p data-saved-empty>No saved parts.</p>
+</section>
+<section id="car" class="account-card"><h2>My car</h2>
+<form class="contact-fields" data-car-form>
+<label>Model<input name="model" autocomplete="off" maxlength="40"></label>
+<label>Chassis code<input name="chassis" autocomplete="off" maxlength="10"></label>
+<button type="submit">Save</button><p class="account-note" role="status"></p>
+</form>
+</section>
+<section id="settings" class="account-card"><h2>Account settings</h2>
+{% if customer %}<dl class="account-details"><div><dt>Name</dt><dd>{{ customer.name | escape }}</dd></div><div><dt>Email</dt><dd>{{ customer.email | escape }}</dd></div><div><dt>Phone</dt><dd>{{ customer.phone | default: customer.default_address.phone | escape }}</dd></div><div><dt>Address</dt><dd>{{ customer.default_address | format_address }}</dd></div></dl>
+<a class="primary secondary" href="{{ routes.account_addresses_url }}">Edit addresses</a>{% else %}<form class="contact-fields" data-settings-form>
+<label>Email<input type="email" name="email" autocomplete="email"></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Address<input name="address" autocomplete="street-address"></label>
+<div class="field-pair"><label>Suburb<input name="suburb" autocomplete="address-level2"></label><label>Postcode<input name="postcode" autocomplete="postal-code" maxlength="10"></label></div>
+<button type="submit">Save</button><p class="account-note" role="status"></p>
+</form>{% endif %}
+</section>
+</main>
+{% schema %}{"name": "Account", "settings": []}{% endschema %}
