@@ -977,15 +977,19 @@ if (regionPreview) {
 // Saved parts: a Save button on each product page, listed on the account page. Kept in this browser.
 const savedKey = 'nexg-saved';
 const readSaved = () => { try { return JSON.parse(localStorage.getItem(savedKey) || '[]'); } catch { return []; } };
-const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringify(items.slice(0, 60))); } catch {} };
+const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringify(items.slice(0, 60))); } catch {} document.dispatchEvent(new Event('nexg-saved')); };
+// One key per product wherever it is linked from: the page name in the preview, /products/handle on the live store.
+const savedUrl = href => { const path = new URL(href, location.href).pathname; const live = path.match(/\/products\/[^/]+/); return live ? live[0] : path.split('/').pop(); };
+const toggleSaved = item => { const all = readSaved(), rest = all.filter(s => s.url !== item.url); writeSaved(rest.length === all.length ? [item, ...rest] : rest); };
 const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z"/></svg>';
 const pdpSave = document.querySelector('main.pdp[data-recent-title]');
 if (pdpSave && pdpSave.querySelector('.buy-form')) {
-  const item = { url: location.pathname.endsWith('.html') ? location.pathname.split('/').pop() : location.pathname, title: pdpSave.dataset.recentTitle, price: pdpSave.dataset.recentPrice, image: pdpSave.dataset.recentImage };
+  const item = { url: savedUrl(location.href), title: pdpSave.dataset.recentTitle, price: pdpSave.dataset.recentPrice, image: pdpSave.dataset.recentImage };
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'save-part';
   const draw = () => { const on = readSaved().some(s => s.url === item.url); button.setAttribute('aria-pressed', on); button.innerHTML = heart + (on ? 'Saved' : 'Save'); };
-  button.addEventListener('click', () => { const rest = readSaved().filter(s => s.url !== item.url); writeSaved(rest.length === readSaved().length ? [item, ...rest] : rest); draw(); });
+  button.addEventListener('click', () => toggleSaved(item));
+  document.addEventListener('nexg-saved', draw);
   pdpSave.querySelector('.buy-form').after(button);
   draw();
 }
@@ -1068,4 +1072,31 @@ if (addressForm) {
     write([...read(), item]); addressForm.reset(); draw();
   });
   draw();
+}
+
+// A heart on every product card saves the part without leaving the page.
+{
+  const hearts = () => {
+    const saved = new Set(readSaved().map(s => s.url));
+    document.querySelectorAll('.listing-card[href]').forEach(card => {
+      if (card.closest('[data-saved-list]')) return;  // the Saved page has its own Remove link
+      let button = card.querySelector('.card-save');
+      const title = card.querySelector('h3')?.textContent || '';
+      if (!button) {
+        button = document.createElement('button'); button.type = 'button'; button.className = 'card-save'; button.innerHTML = heart;
+        button.addEventListener('click', event => {
+          event.preventDefault(); event.stopPropagation();
+          const price = card.querySelector('.listing-heading strong'), img = card.querySelector('img.photo');
+          toggleSaved({ url: savedUrl(card.href), title, price: price ? price.dataset.aud || price.textContent : '', image: img ? img.getAttribute('src') : '' });
+        });
+        card.append(button);
+      }
+      const on = saved.has(savedUrl(card.href));
+      if (button.getAttribute('aria-pressed') !== String(on)) { button.setAttribute('aria-pressed', on); button.setAttribute('aria-label', (on ? 'Remove from saved: ' : 'Save ') + title); }
+    });
+  };
+  let queued = false;
+  new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; hearts(); }); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('nexg-saved', hearts);
+  hearts();
 }

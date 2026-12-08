@@ -1368,3 +1368,13 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
   .account-nav::-webkit-scrollbar { display:none }
   .account-nav a { flex:none; white-space:nowrap; background:rgba(255,255,255,.05) }
 }
+
+/* Heart on product cards, top right of the photo */
+.listing-card { position:relative }
+.card-save { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; padding:0; background:rgba(14,16,15,.55); border:0; border-radius:50%; color:#fff; cursor:pointer; transition:background-color .15s, transform .15s }
+.card-save:hover { background:rgba(14,16,15,.8); transform:scale(1.08); box-shadow:none }
+.card-save svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
+.card-save[aria-pressed="true"] svg { fill:var(--accent); stroke:var(--accent) }
+.card-save::after { content:""; position:absolute; inset:-4px }
+.grid-small .card-save { top:6px; right:6px; width:28px; height:28px }
+.grid-small .card-save svg { width:15px; height:15px }
