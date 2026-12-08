@@ -603,7 +603,16 @@ if (accountOpen) {
   };
   tabs.forEach(tab => tab.addEventListener('click', () => { show(tab.dataset.tab); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }));
   const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); accountOpen.focus(); };
-  accountOpen.addEventListener('click', () => { layer.hidden = false; requestAnimationFrame(() => { layer.classList.add('open'); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }); });
+  const openAccount = () => { layer.hidden = false; requestAnimationFrame(() => { layer.classList.add('open'); layer.querySelector('form:not([hidden]) input:not([type=hidden])').focus(); }); };
+  // With a mouse the icon opens the window and hovering shows the menu; on touch the icon opens the menu, which has its own Log in row.
+  const toolMenu = accountOpen.closest('.tool-menu');
+  const canHover = matchMedia('(hover:hover)').matches;
+  accountOpen.addEventListener('click', () => {
+    if (canHover || !toolMenu) { openAccount(); return; }
+    accountOpen.setAttribute('aria-expanded', toolMenu.classList.toggle('open'));
+  });
+  toolMenu?.querySelector('.account-row')?.addEventListener('click', () => { toolMenu.classList.remove('open'); openAccount(); });
+  document.addEventListener('click', event => { if (toolMenu && !toolMenu.contains(event.target)) { toolMenu.classList.remove('open'); accountOpen.setAttribute('aria-expanded', 'false'); } });
   layer.addEventListener('click', event => { if (event.target === layer || event.target.closest('.search-close')) close(); });
   layer.addEventListener('keydown', event => {
     if (event.key === 'Escape') { close(); return; }
@@ -921,4 +930,40 @@ if (gallery && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchM
     });
     first.addEventListener('mouseleave', () => first.classList.remove('zooming'));
   }
+}
+
+// Country and currency, in the menu under the account icon. The live store switches through its own localisation form;
+// the preview remembers the choice and converts the A$ prices on the page with the indicative rates below.
+const regionPreview = document.querySelector('[data-region-preview]');
+if (regionPreview) {
+  const rates = { AUD: [1, 'A$'], NZD: [1.09, 'NZ$'], USD: [0.65, 'US$'], CAD: [0.9, 'CA$'], GBP: [0.52, '£'], EUR: [0.61, '€'] };
+  const priced = '.price, .listing-heading strong, .hero-card small, .search-row span, .cart-price strong, .cart-price small, [data-cart-total]';
+  let region = { country: 'AU', currency: 'AUD' };
+  try { const saved = JSON.parse(localStorage.getItem('nexg-region') || 'null'); if (saved && rates[saved.currency]) region = saved; } catch {}
+  const convert = text => text.replace(/A\$([\d,]+(?:\.\d+)?)/g, (all, n) => {
+    const [rate, sign] = rates[region.currency];
+    if (rate === 1) return all;
+    return sign + Math.round(Number(n.replace(/,/g, '')) * rate).toLocaleString('en-AU');
+  });
+  let painting = false;
+  const paint = () => {
+    painting = true;
+    document.querySelectorAll(priced).forEach(el => {
+      // Text that no longer matches what was last painted is a fresh A$ price from the page or another script.
+      if (el.dataset.shown !== el.textContent) el.dataset.aud = el.textContent;
+      const shown = convert(el.dataset.aud);
+      if (el.textContent !== shown) el.textContent = shown;
+      el.dataset.shown = shown;
+    });
+    regionPreview.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === region.country));
+    requestAnimationFrame(() => { painting = false; });
+  };
+  regionPreview.addEventListener('click', event => {
+    const button = event.target.closest('button'); if (!button) return;
+    region = { country: button.value, currency: button.dataset.currency };
+    try { localStorage.setItem('nexg-region', JSON.stringify(region)); } catch {}
+    paint();
+  });
+  new MutationObserver(() => { if (!painting) paint(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  paint();
 }
