@@ -1222,3 +1222,10 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 
 /* ---- Footer sub-links: no side line, underline only as wide as the words ---- */
 .foot-group a { border-left:0; width:fit-content; padding-left:0; margin-left:14px }
+
+/* ---- Home film: softer and darker behind the text; Shop button centred ---- */
+.home-banner { overflow:hidden }
+.home-banner > .hero-video { filter:blur(3px) brightness(.78); transform:scale(1.03) }
+@media (min-width:701px) {
+  .banner-heading .primary { display:flex; width:fit-content; margin-inline:auto; padding:15px 44px; font-size:17px; background:rgba(255,255,255,.1); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+}
