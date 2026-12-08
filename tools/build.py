@@ -311,7 +311,7 @@ def collection_page(c, products):
     grid = parts_grid(items) if items else '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
     intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = (f'<main class="parts-directory products-page" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
+    body = (f'<main class="parts-directory products-page" id="main"><a href="catalogue.html">All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
             f'{grid}{trust}</main>')
     return shell(c["title"], body)
 

@@ -1110,3 +1110,10 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .grid-toggle { align-items:center }
 .grid-toggle button { flex:none; box-sizing:border-box; min-height:0; padding:0; line-height:0 }
 .grid-toggle svg { display:block; margin:0 }
+
+/* ---- Text links: a line draws in under the words on hover ---- */
+.parts-directory > a:not(.primary), .crumbs a, .footer-grid a:not(.wordmark):not(:has(img)), .footer-legal a, .fit-note a, .policy a, .info a:not(.primary), .finder-note a, .pdp-desc a, .trust-strip a, .cart-line a, .products-empty a, .search-none a, .section-head a, .cart-empty a:not(.primary), .ship-note a, .filter-clear {
+  background:linear-gradient(currentColor,currentColor) left calc(100% - 1px)/0 1px no-repeat; padding-bottom:3px; transition:background-size .28s cubic-bezier(.2,.7,.2,1) }
+.parts-directory > a:not(.primary):hover, .crumbs a:hover, .footer-grid a:not(.wordmark):not(:has(img)):hover, .footer-legal a:hover, .fit-note a:hover, .policy a:hover, .info a:not(.primary):hover, .finder-note a:hover, .pdp-desc a:hover, .trust-strip a:hover, .cart-line a:hover, .products-empty a:hover, .search-none a:hover, .section-head a:hover, .cart-empty a:not(.primary):hover, .ship-note a:hover, .filter-clear:hover,
+.parts-directory > a:not(.primary):focus-visible, .crumbs a:focus-visible, .footer-grid a:focus-visible, .section-head a:focus-visible { background-size:100% 1px }
+@media (prefers-reduced-motion:reduce) { .parts-directory > a, .crumbs a, .footer-grid a, .section-head a { transition:none } }
