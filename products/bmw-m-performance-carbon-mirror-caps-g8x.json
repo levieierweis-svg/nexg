@@ -1,10 +1,10 @@
 {
   "handle": "bmw-m-performance-carbon-mirror-caps-g8x",
-  "title": "Genuine BMW M Performance carbon mirror caps, M2, M3, M4 (pair)",
+  "title": "BMW M Performance carbon mirror caps, M2, M3, M4 (pair)",
   "price": 2499,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M-PERFORMANCE-CARBON-MIRROR-CAPS-G8X",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Mirror caps",
   "tags": [
     "type:accessories",
@@ -13,19 +13,17 @@
     "platform:bmw-s58",
     "model:G80",
     "model:G82",
-    "model:G87",
-    "genuine-bmw"
+    "model:G87"
   ],
   "platform": "BMW S58",
   "subtitle": "M Performance carbon fibre caps for the M mirror.",
-  "description_html": "<p>Genuine BMW M Performance mirror caps in carbon fibre. They replace the painted caps on the M mirror housing.</p><ul><li><strong>Pair.</strong> Left and right, right-hand drive.</li><li><strong>Clip-on.</strong> No bonding or paint.</li></ul>",
+  "description_html": "<p>BMW M Performance mirror caps in carbon fibre. They replace the painted caps on the M mirror housing.</p><ul><li><strong>Pair.</strong> Left and right, right-hand drive.</li><li><strong>Clip-on.</strong> No bonding or paint.</li></ul>",
   "specs": [
     "BMW part number: 51168075065 (left) / 51168075066 (right), RHD",
     "Part type: Mirror caps",
     "Material: Carbon fibre",
     "Finish: Gloss clear coat",
-    "In the box: Left and right mirror caps",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: Left and right mirror caps"
   ],
   "fitment": [
     "G80/G81 | M3 | 2021+ | RHD",
@@ -39,8 +37,6 @@
     "Fitting by a body shop or BMW workshop is recommended. The clips break easily."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -52,6 +48,6 @@
     "Inside of cap showing part number",
     "Fitted to car"
   ],
-  "seo_title": "Genuine BMW M Performance carbon mirror caps, M2, M3, M4 (pair) | NEXG",
+  "seo_title": "BMW M Performance carbon mirror caps, M2, M3, M4 (pair) | NEXG",
   "seo_description": "M Performance carbon fibre caps for the M mirror. BMW part number 51168075065. Fitment checked against your VIN."
 }

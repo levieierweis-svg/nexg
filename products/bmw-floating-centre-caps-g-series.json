@@ -1,10 +1,10 @@
 {
   "handle": "bmw-floating-centre-caps-g-series",
-  "title": "Genuine BMW floating centre caps, 56 mm (set of 4)",
+  "title": "BMW floating centre caps, 56 mm (set of 4)",
   "price": 219,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-FLOATING-CENTRE-CAPS-G-SERIES",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Centre caps",
   "tags": [
     "type:accessories",
@@ -14,19 +14,17 @@
     "model:G42",
     "model:G80",
     "model:G82",
-    "model:G87",
-    "genuine-bmw"
+    "model:G87"
   ],
   "platform": "BMW G-series",
   "subtitle": "The BMW roundel stays upright while the wheel turns.",
-  "description_html": "<p>Genuine BMW floating centre caps for 5x112 wheels. A weighted centre keeps the roundel level when the car moves.</p><ul><li><strong>Set of four.</strong> One for each wheel.</li><li><strong>Clip-in fit.</strong> Replaces the standard 56 mm cap.</li></ul>",
+  "description_html": "<p>BMW floating centre caps for 5x112 wheels. A weighted centre keeps the roundel level when the car moves.</p><ul><li><strong>Set of four.</strong> One for each wheel.</li><li><strong>Clip-in fit.</strong> Replaces the standard 56 mm cap.</li></ul>",
   "specs": [
     "BMW part number: 36122455268",
     "Part type: Centre caps",
     "Diameter: 56 mm",
     "Bolt pattern: 5x112",
-    "In the box: 4 centre caps",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: 4 centre caps"
   ],
   "fitment": [
     "G20 | 3 Series | 2019+ | 5x112",
@@ -43,8 +41,6 @@
     "Check each cap is flush before driving."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -56,6 +52,6 @@
     "Back of cap showing part number",
     "Fitted to wheel"
   ],
-  "seo_title": "Genuine BMW floating centre caps, 56 mm (set of 4) | NEXG",
+  "seo_title": "BMW floating centre caps, 56 mm (set of 4) | NEXG",
   "seo_description": "The BMW roundel stays upright while the wheel turns. BMW part number 36122455268. Fitment checked against your VIN."
 }

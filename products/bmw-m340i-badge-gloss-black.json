@@ -1,27 +1,25 @@
 {
   "handle": "bmw-m340i-badge-gloss-black",
-  "title": "Genuine BMW M340i badge, gloss black",
+  "title": "BMW M340i badge, gloss black",
   "price": 129,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M340I-BADGE-GLOSS-BLACK",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Badges",
   "tags": [
     "type:accessories",
     "brand:BMW",
     "platform:bmw-b58",
-    "model:G20",
-    "genuine-bmw"
+    "model:G20"
   ],
   "platform": "BMW G20 M340i",
   "subtitle": "Gloss black M340i boot badge.",
-  "description_html": "<p>Genuine BMW gloss black M340i badge, as fitted to cars with the factory black exterior trim.</p><ul><li><strong>Self-adhesive.</strong> Replaces the chrome badge in the same position.</li></ul>",
+  "description_html": "<p>BMW gloss black M340i badge, as fitted to cars with the factory black exterior trim.</p><ul><li><strong>Self-adhesive.</strong> Replaces the chrome badge in the same position.</li></ul>",
   "specs": [
     "BMW part number: 51142472849",
     "Part type: Badges",
     "Finish: Gloss black",
-    "In the box: 1 badge",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: 1 badge"
   ],
   "fitment": [
     "G20 | M340i sedan | 2019+ | Boot lid",
@@ -34,8 +32,6 @@
     "Mark the position with tape, peel the backing and press on firmly for 30 seconds."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -47,6 +43,6 @@
     "In BMW packaging",
     "Fitted to boot lid"
   ],
-  "seo_title": "Genuine BMW M340i badge, gloss black | NEXG",
+  "seo_title": "BMW M340i badge, gloss black | NEXG",
   "seo_description": "Gloss black M340i boot badge. BMW part number 51142472849. Fitment checked against your VIN."
 }

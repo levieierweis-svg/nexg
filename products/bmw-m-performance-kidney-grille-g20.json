@@ -1,27 +1,25 @@
 {
   "handle": "bmw-m-performance-kidney-grille-g20",
-  "title": "Genuine BMW M Performance kidney grille, G20 3 Series, gloss black",
+  "title": "BMW M Performance kidney grille, G20 3 Series, gloss black",
   "price": 449,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M-PERFORMANCE-KIDNEY-GRILLE-G20",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Grilles",
   "tags": [
     "type:accessories",
     "brand:BMW",
     "platform:bmw-b58",
-    "model:G20",
-    "genuine-bmw"
+    "model:G20"
   ],
   "platform": "BMW G20",
   "subtitle": "Gloss black M Performance grille for the pre-LCI G20.",
-  "description_html": "<p>Genuine BMW M Performance kidney grille in gloss black. It replaces the chrome or satin grille.</p><ul><li><strong>One piece.</strong> Clips into the factory mounts.</li></ul>",
+  "description_html": "<p>BMW M Performance kidney grille in gloss black. It replaces the chrome or satin grille.</p><ul><li><strong>One piece.</strong> Clips into the factory mounts.</li></ul>",
   "specs": [
     "BMW part number: 51138072085",
     "Part type: Grilles",
     "Finish: Gloss black",
-    "In the box: 1 kidney grille",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: 1 kidney grille"
   ],
   "fitment": [
     "G20 | 3 Series sedan incl. M340i | 2019–2022 | Pre-LCI [CONFIRM WITH SUPPLIER]",
@@ -34,8 +32,6 @@
     "Press the new grille in until every clip seats. Cars with the active air flap or front camera need those transferred across."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -47,6 +43,6 @@
     "In BMW packaging",
     "Fitted to car"
   ],
-  "seo_title": "Genuine BMW M Performance kidney grille, G20 3 Series, gloss black | NEXG",
+  "seo_title": "BMW M Performance kidney grille, G20 3 Series, gloss black | NEXG",
   "seo_description": "Gloss black M Performance grille for the pre-LCI G20. BMW part number 51138072085. Fitment checked against your VIN."
 }

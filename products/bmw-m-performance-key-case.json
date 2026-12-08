@@ -1,10 +1,10 @@
 {
   "handle": "bmw-m-performance-key-case",
-  "title": "Genuine BMW M Performance key case, Alcantara and carbon",
+  "title": "BMW M Performance key case, Alcantara and carbon",
   "price": 149,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M-PERFORMANCE-KEY-CASE",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Key cases",
   "tags": [
     "type:accessories",
@@ -14,18 +14,16 @@
     "model:G42",
     "model:G80",
     "model:G82",
-    "model:G87",
-    "genuine-bmw"
+    "model:G87"
   ],
   "platform": "BMW G-series",
   "subtitle": "Alcantara and carbon fibre case for the G-series key.",
-  "description_html": "<p>Genuine BMW M Performance key case in Alcantara with a carbon fibre clasp. The buttons stay usable with the case on.</p>",
+  "description_html": "<p>BMW M Performance key case in Alcantara with a carbon fibre clasp. The buttons stay usable with the case on.</p>",
   "specs": [
     "BMW part number: 82292355519",
     "Part type: Key cases",
     "Material: Alcantara, carbon fibre",
-    "In the box: 1 key case (key not included)",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: 1 key case (key not included)"
   ],
   "fitment": [
     "G-series | Models with the standard G-series key fob | 2017+ | Not for Display Key or 2023+ flat key"
@@ -35,8 +33,6 @@
     "Slide the key into the case and close the clasp."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -48,6 +44,6 @@
     "In BMW packaging with part number",
     "With key fitted"
   ],
-  "seo_title": "Genuine BMW M Performance key case, Alcantara and carbon | NEXG",
+  "seo_title": "BMW M Performance key case, Alcantara and carbon | NEXG",
   "seo_description": "Alcantara and carbon fibre case for the G-series key. BMW part number 82292355519. Fitment checked against your VIN."
 }

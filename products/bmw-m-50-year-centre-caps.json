@@ -1,10 +1,10 @@
 {
   "handle": "bmw-m-50-year-centre-caps",
-  "title": "Genuine BMW M 50 Year centre caps, 56 mm (set of 4)",
+  "title": "BMW M 50 Year centre caps, 56 mm (set of 4)",
   "price": 399,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M-50-YEAR-CENTRE-CAPS",
-  "vendor": "Genuine BMW",
+  "vendor": "BMW",
   "type": "Centre caps",
   "tags": [
     "type:accessories",
@@ -14,19 +14,17 @@
     "model:G42",
     "model:G80",
     "model:G82",
-    "model:G87",
-    "genuine-bmw"
+    "model:G87"
   ],
   "platform": "BMW G-series",
   "subtitle": "The heritage BMW Motorsport roundel from the M 50th anniversary.",
-  "description_html": "<p>Genuine BMW floating centre caps with the classic BMW Motorsport roundel, released for 50 years of BMW M.</p><ul><li><strong>Set of four.</strong> One for each wheel.</li><li><strong>Matches</strong> the M 50 Year bonnet and boot roundels.</li></ul>",
+  "description_html": "<p>BMW floating centre caps with the classic BMW Motorsport roundel, released for 50 years of BMW M.</p><ul><li><strong>Set of four.</strong> One for each wheel.</li><li><strong>Matches</strong> the M 50 Year bonnet and boot roundels.</li></ul>",
   "specs": [
     "BMW part number: 36125A57484",
     "Part type: Centre caps",
     "Diameter: 56 mm",
     "Bolt pattern: 5x112",
-    "In the box: 4 centre caps",
-    "Supply: Genuine BMW, new [CONFIRM SUPPLIER]"
+    "In the box: 4 centre caps"
   ],
   "fitment": [
     "G20 | 3 Series | 2019+ | 5x112",
@@ -43,8 +41,6 @@
     "Check each cap is flush before driving."
   ],
   "faq": [
-    "Q: Is this a genuine BMW part?",
-    "A: Yes. It is supplied new under the BMW part number shown.",
     "Q: How do I know it fits?",
     "A: Add your VIN at checkout and we check the part number before it ships.",
     "Q: How long does shipping take?",
@@ -56,6 +52,6 @@
     "Back of cap showing part number",
     "Fitted to wheel"
   ],
-  "seo_title": "Genuine BMW M 50 Year centre caps, 56 mm (set of 4) | NEXG",
+  "seo_title": "BMW M 50 Year centre caps, 56 mm (set of 4) | NEXG",
   "seo_description": "The heritage BMW Motorsport roundel from the M 50th anniversary. BMW part number 36125A57484. Fitment checked against your VIN."
 }
