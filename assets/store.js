@@ -280,9 +280,15 @@ if (buyForm && cartLink) {
   const added = count => {
     flyToCart(button);
     setTimeout(() => setCartCount(count), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
-    button.textContent = 'Added ✓';
     status.textContent = 'Added to cart';
-    setTimeout(() => { button.textContent = label; }, 1600);
+    // A dark fill sweeps across the button, then it settles back.
+    button.classList.remove('is-filled', 'is-clearing'); void button.offsetWidth; button.classList.add('is-filled');
+    setTimeout(() => { button.textContent = 'Added'; }, 140);
+    clearTimeout(button.fillTimer);
+    button.fillTimer = setTimeout(() => {
+      button.classList.add('is-clearing'); button.textContent = label;
+      setTimeout(() => button.classList.remove('is-filled', 'is-clearing'), 260);
+    }, 1500);
   };
   buyForm.addEventListener('submit', event => {
     event.preventDefault();

@@ -1179,3 +1179,13 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .fit-grid label input { flex:0 0 100% }
 .finder, .fitment-check { position:relative; z-index:6 }
 .cart-picks h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }
+
+/* ---- Add to cart: a fast fill sweeps across the button ---- */
+.buy-form button { isolation:isolate; transition:transform .2s, box-shadow .25s, background-color .25s, color .18s .08s }
+.buy-form button::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:0; width:130%; background:linear-gradient(90deg, #0e100f 0 78%, rgba(14,16,15,0)); transform:translateX(-101%); pointer-events:none }
+.buy-form button.is-filled { color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.28) }
+.buy-form button.is-filled::before { transform:none; transition:transform .34s cubic-bezier(.3,.7,.2,1) }
+.buy-form button.is-filled::after { display:none }
+.buy-form button.is-clearing { color:#0e100f }
+.buy-form button.is-clearing::before { opacity:0; transition:opacity .25s }
+@media (prefers-reduced-motion:reduce) { .buy-form button.is-filled::before { transition:none } }
