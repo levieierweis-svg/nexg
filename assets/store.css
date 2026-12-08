@@ -1390,7 +1390,7 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 
 /* Counts beside Orders and Saved in the account menu, and the heart that flies to the account icon on saving. */
 header .tool-links a { display:flex; justify-content:space-between; align-items:center; gap:18px }
-.row-count { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#fd0b0f; color:#fff; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums }
+.row-count { display:inline-grid; place-items:center; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:#fd0b0f; color:#fff; font-size:10px; font-weight:700; font-variant-numeric:tabular-nums }
 .row-count[hidden] { display:none }
 .save-swoosh { position:fixed; inset:0; z-index:300; width:100vw; height:100vh; overflow:visible; pointer-events:none }
 .save-swoosh path { fill:none; stroke:#fd0b0f; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(253,11,15,.7)) }
