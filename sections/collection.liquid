@@ -21,7 +21,8 @@
     <a class="listing-card" data-type="{{ product.type | escape }}" data-brand="{{ brands | remove_first: '|' | escape }}" data-model="{{ models | remove_first: '|' | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" href="{{ product.url | within: collection }}">{% render 'card-brand', item: product %}
       {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: '' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
       <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
-      <span>{{ product.metafields.nexg.platform.value | escape }}{% if product.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span>
+      {%- assign plat = product.metafields.nexg.platform.value | remove_first: collection.title | strip -%}{%- assign lead = plat | slice: 0, 2 -%}{%- if lead == '· ' -%}{%- assign plat = plat | remove_first: '· ' -%}{%- endif %}
+      <span>{{ plat | escape }}{% if product.tags contains 'offroad-only' %}{% if plat != blank %} · {% endif %}<em class="badge-offroad">Off-road only</em>{% endif %}</span>
     </a>
   {%- else -%}
     <p>No parts listed here yet. <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source one</a>.</p>

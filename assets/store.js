@@ -232,9 +232,23 @@ const cartBox = document.querySelector('[data-cart]');
 if (cartBox) {
   const list = cartBox.querySelector('.cart-items'), total = cartBox.querySelector('[data-cart-total]'), empty = document.querySelector('[data-cart-empty]');
   const money = value => 'A$' + value.toLocaleString('en-AU', {minimumFractionDigits: value % 1 ? 2 : 0});
+  // Suggested parts: the homepage picks for an empty cart, otherwise parts for the same engine or brand as the cart.
+  const picksBox = document.querySelector('[data-cart-picks]');
+  let cards = null;
+  const suggest = items => {
+    if (!picksBox) return;
+    (cards ? Promise.resolve(cards) : fetch('cards.json').then(r => r.json()).then(d => (cards = d))).then(data => {
+      const inCart = new Set(items.map(i => i.handle));
+      const mine = items.map(i => data[i.handle]).filter(Boolean);
+      const featured = picksBox.dataset.featured.split(',');
+      const score = (handle, p) => (mine.some(m => m.platform && m.platform === p.platform) ? 4 : 0) + (mine.some(m => m.brand.some(b => p.brand.includes(b))) ? 2 : 0) + (featured.includes(handle) ? 1 : 0);
+      const ranked = Object.entries(data).filter(([h, p]) => !inCart.has(h) && !p.offroad).map(([h, p], i) => [score(h, p), i, p]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 4);
+      picksBox.querySelector('.listings').innerHTML = ranked.map(r => r[2].card).join('');
+    }).catch(() => {});
+  };
   const draw = () => {
     const items = readCart();
-    cartBox.hidden = !items.length; empty.hidden = Boolean(items.length); document.querySelectorAll('[data-cart-picks]').forEach(el => { el.hidden = Boolean(items.length); });
+    cartBox.hidden = !items.length; empty.hidden = Boolean(items.length); suggest(items);
     list.textContent = '';
     items.forEach(item => {
       const row = document.createElement('li'); row.className = 'cart-item';
@@ -359,6 +373,12 @@ if (productsBar && productGrid) {
   split(params.get('brand')).forEach(v => picked.brand.add(v));
   split(params.get('model')).forEach(v => picked.model.add(v));
   split(params.get('type')).forEach(v => picked.type.add(v));
+  // ?q= from "See all results" in search.
+  const flatText = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  let query = flatText(params.get('q') || '').split(/\s+/).filter(Boolean);
+  const pageTitle = document.querySelector('main h1'), plainTitle = pageTitle ? pageTitle.textContent : '';
+  if (query.length && pageTitle) pageTitle.textContent = 'Results for “' + params.get('q').trim() + '”';
+  const textOf = card => flatText([card.querySelector('h3').textContent, card.dataset.brand, card.dataset.model, card.dataset.type, card.querySelector(':scope > span')?.textContent].join(' '));
   const count = productsBar.querySelector('.products-count');
   const clear = productsBar.querySelector('.filter-clear');
   const empty = document.querySelector('.products-empty');
@@ -389,17 +409,18 @@ if (productsBar && productGrid) {
   function apply() {
     let shown = 0;
     cards.forEach(card => {
-      const ok = (!picked.brand.size || split(card.dataset.brand).some(b => picked.brand.has(b))) &&
+      const ok = (!query.length || query.every(w => (card.dataset.text ||= textOf(card)).includes(w))) && (!picked.brand.size || split(card.dataset.brand).some(b => picked.brand.has(b))) &&
                  (!picked.type.size || picked.type.has(card.dataset.type)) &&
                  (!picked.model.size || split(card.dataset.model).some(m => picked.model.has(m)));
       card.hidden = !ok; if (ok) shown++;
     });
     count.textContent = shown + (shown === 1 ? ' item' : ' items');
     empty.hidden = shown !== 0;
-    clear.hidden = !picked.brand.size && !picked.model.size && !picked.type.size;
+    clear.hidden = !picked.brand.size && !picked.model.size && !picked.type.size && !query.length;
     Object.keys(drops).forEach(g => { drops[g].querySelector('button').dataset.count = picked[g].size || ''; });
     const url = new URL(location.href);
     ['brand', 'type', 'model'].forEach(g => picked[g].size ? url.searchParams.set(g, [...picked[g]].join('|')) : url.searchParams.delete(g));
+    if (!query.length) url.searchParams.delete('q');
     history.replaceState(null, '', url);
   }
   brands.forEach(b => drops.brand.querySelector('.filter-drop').append(option('brand', b)));
@@ -419,16 +440,19 @@ if (productsBar && productGrid) {
   });
   document.addEventListener('click', e => { if (!e.target.closest('.filter')) closeMenus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
-  clear.addEventListener('click', () => { picked.brand.clear(); picked.model.clear(); picked.type.clear(); productsBar.querySelectorAll('.filter-drop input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
+  clear.addEventListener('click', () => { query = []; if (pageTitle) pageTitle.textContent = plainTitle; picked.brand.clear(); picked.model.clear(); picked.type.clear(); productsBar.querySelectorAll('.filter-drop input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
   const sorts = [...sort.querySelectorAll('[data-value]')];
-  sorts.forEach(choice => choice.addEventListener('click', () => {
+  sorts.forEach(choice => choice.addEventListener('click', event => {
     const by = { 'price-asc': (a, b) => a.dataset.price - b.dataset.price, 'price-desc': (a, b) => b.dataset.price - a.dataset.price,
       az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[choice.dataset.value] || ((a, b) => a.dataset.order - b.dataset.order);
     [...cards].sort(by).forEach(card => productGrid.append(card));
     sorts.forEach(c => c.setAttribute('aria-pressed', String(c === choice)));
     sort.querySelector('span').textContent = choice.dataset.value ? choice.textContent : 'Sort';
-    closeMenus(); sort.querySelector('button').focus();
+    try { localStorage.setItem('nexgSort', choice.dataset.value); } catch {}
+    closeMenus(); if (event.isTrusted) sort.querySelector('button').focus();
   }));
+  // The last sort chosen is kept for the next visit.
+  try { const kept = localStorage.getItem('nexgSort'); if (kept) sorts.find(c => c.dataset.value === kept)?.click(); } catch {}
   const toggles = [...productsBar.querySelectorAll('[data-grid]')];
   const setGrid = size => { productGrid.classList.toggle('grid-small', size === 'small'); toggles.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.grid === size))); try { localStorage.setItem('nexgGrid', size); } catch {} };
   toggles.forEach(t => t.addEventListener('click', () => setGrid(t.dataset.grid)));
@@ -487,14 +511,21 @@ if (searchOpen) {
         if (mine !== run) return;
         const flat = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
         const words = flat(q).split(/\s+/).filter(Boolean);
-        const hits = data.filter(p => { const text = flat(p.title + ' ' + p.terms); return words.every(w => text.includes(w)); }).slice(0, 8);
-        hits.length ? list('', hits) : noMatch();
+        // Matches in the product name come first; otherwise the shop's own order is kept.
+        const all = data.filter(p => { const text = flat(p.title + ' ' + p.terms); return words.every(w => text.includes(w)); })
+          .map((p, i) => { const t = ' ' + flat(p.title); return [words.every(w => t.includes(' ' + w)) ? 0 : words.every(w => t.includes(w)) ? 1 : 2, i, p]; })
+          .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
+        if (!all.length) return noMatch();
+        list('', all.slice(0, 8));
+        if (all.length > 8) { const more = document.createElement('a'); more.className = 'search-more'; more.href = 'catalogue.html?q=' + encodeURIComponent(input.value.trim()); more.textContent = 'See all ' + all.length + ' results'; body.append(more); }
       }).catch(noMatch);
     } else {
       fetch('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product&resources[limit]=8').then(r => r.json()).then(d => {
         if (mine !== run) return;
         const hits = (d.resources.results.products || []).map(p => ({ title: p.title, url: p.url, image: p.image, price: p.price ? 'A$' + Number(p.price).toLocaleString() : '' }));
-        hits.length ? list('', hits) : noMatch();
+        if (!hits.length) return noMatch();
+        list('', hits);
+        const more = document.createElement('a'); more.className = 'search-more'; more.href = '/search?type=product&q=' + encodeURIComponent(input.value.trim()); more.textContent = 'See all results'; body.append(more);
       }).catch(noMatch);
     }
   }
@@ -794,4 +825,22 @@ document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+});
+
+// Live store cart: suggested parts related to the first item in the cart.
+document.querySelectorAll('[data-cart-recs]').forEach(box => {
+  const id = box.dataset.cartRecs; if (!id) return;
+  fetch('/recommendations/products.json?product_id=' + id + '&limit=4&intent=related').then(r => r.json()).then(d => {
+    const items = (d.products || []).filter(p => !(p.tags || []).includes('offroad-only')).slice(0, 4);
+    if (!items.length) return;
+    const grid = box.querySelector('.listings');
+    items.forEach(p => {
+      const a = document.createElement('a'); a.className = 'listing-card'; a.href = p.url;
+      if (p.featured_image) { const img = document.createElement('img'); img.className = 'photo'; img.src = p.featured_image; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+      const head = document.createElement('div'); head.className = 'listing-heading';
+      const h = document.createElement('h3'); h.textContent = p.title; const s = document.createElement('strong'); s.textContent = 'A$' + (p.price / 100).toLocaleString('en-AU');
+      head.append(h, s); a.append(head); grid.append(a);
+    });
+    box.hidden = false;
+  }).catch(() => {});
 });

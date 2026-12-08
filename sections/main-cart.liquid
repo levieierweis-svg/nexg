@@ -35,6 +35,7 @@
     </div>
     </aside>
   </form>
+  <div class="cart-picks products-page" data-cart-recs="{{ cart.items.first.product_id }}" hidden><h2>Suggested parts</h2><div class="listings"></div></div>
   {%- else -%}
   <div class="cart-empty"><p>Your cart is empty.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a></div>
   {%- comment -%} Same four picks as the homepage. Off-road-only parts are never shown here. {%- endcomment -%}
