@@ -814,9 +814,9 @@ document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
   if (originals.length < 2) return;
   originals.forEach(card => { const copy = card.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1; track.append(copy); });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos = 0, paused = false, drag = null, last = 0, resume;
+  let pos = 1, paused = false, drag = null, last = 0, resume;
   const loop = () => originals.length ? track.children[originals.length].offsetLeft - originals[0].offsetLeft : 0;
-  const wrap = () => { const w = loop(); if (w > 0) { if (track.scrollLeft >= w) track.scrollLeft -= w; else if (track.scrollLeft <= 0 && drag) track.scrollLeft += w; } };
+  const wrap = () => { const w = loop(); if (w > 0) { if (track.scrollLeft >= w + 1) { track.scrollLeft -= w; pos = track.scrollLeft; } else if (track.scrollLeft < 1) { track.scrollLeft += w; pos = track.scrollLeft; } } };
   const hold = on => { clearTimeout(resume); if (on) paused = true; else resume = setTimeout(() => { paused = false; pos = track.scrollLeft; }, 900); };
   track.addEventListener('mouseenter', () => hold(true));
   track.addEventListener('mouseleave', () => { if (!drag) hold(false); });
@@ -837,7 +837,7 @@ document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
   if (still) return;
   const tick = now => {
     const dt = Math.min(64, now - (last || now)); last = now;
-    if (!paused && !drag && !document.hidden) { pos += dt * 0.032; const w = loop(); if (w > 0 && pos >= w) pos -= w; track.scrollLeft = pos; }
+    if (!paused && !drag && !document.hidden) { pos += dt * 0.032; const w = loop(); if (w > 0 && pos >= w + 1) pos -= w; track.scrollLeft = pos; }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
