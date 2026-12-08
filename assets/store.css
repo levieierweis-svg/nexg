@@ -1180,12 +1180,26 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .finder, .fitment-check { position:relative; z-index:6 }
 .cart-picks h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }
 
-/* ---- Add to cart: a fast fill sweeps across the button ---- */
-.buy-form button { isolation:isolate; transition:transform .2s, box-shadow .25s, background-color .25s, color .18s .08s }
-.buy-form button::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:0; width:130%; background:linear-gradient(90deg, #0e100f 0 78%, rgba(14,16,15,0)); transform:translateX(-101%); pointer-events:none }
-.buy-form button.is-filled { color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.28) }
-.buy-form button.is-filled::before { transform:none; transition:transform .34s cubic-bezier(.3,.7,.2,1) }
-.buy-form button.is-filled::after { display:none }
-.buy-form button.is-clearing { color:#0e100f }
-.buy-form button.is-clearing::before { opacity:0; transition:opacity .25s }
-@media (prefers-reduced-motion:reduce) { .buy-form button.is-filled::before { transition:none } }
+/* ---- Add to cart: colours in on hover, turns into a tick on click ---- */
+.buy-form button { isolation:isolate; transition:transform .2s, box-shadow .25s, color .2s .06s }
+.buy-form button::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:0; width:130%; background:linear-gradient(90deg, #0e100f 0 78%, rgba(14,16,15,0)); transform:translateX(-101%); transition:transform .32s cubic-bezier(.3,.7,.2,1); pointer-events:none }
+.buy-form button::after { display:none }
+.buy-form button:not(:disabled):hover, .buy-form button.is-added { background:#f2f2ee; color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.3), 0 10px 28px rgba(0,0,0,.35) }
+.buy-form button:not(:disabled):hover::before, .buy-form button.is-added::before { transform:none }
+.buy-label { display:inline-block; transition:opacity .16s, transform .22s }
+.buy-tick { position:absolute; top:50%; left:50%; margin:-13px 0 0 -13px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.6) }
+.buy-tick path { stroke-dasharray:1; stroke-dashoffset:1 }
+.buy-form button.is-added .buy-label { opacity:0; transform:translateY(-8px) }
+.buy-form button.is-added .buy-tick { opacity:1; transform:scale(1); transition:opacity .12s .14s, transform .38s .14s cubic-bezier(.3,1.6,.5,1) }
+.buy-form button.is-added .buy-tick path { stroke-dashoffset:0; transition:stroke-dashoffset .3s .2s ease-out }
+@media (prefers-reduced-motion:reduce) { .buy-form button::before, .buy-label, .buy-form button.is-added .buy-tick, .buy-form button.is-added .buy-tick path { transition:none } }
+
+/* ---- Popular parts: a slow gliding carousel on the film ---- */
+.hero-featured[data-carousel] { display:block; padding:10px 0; overflow:hidden }
+.hero-track { display:flex; gap:10px; padding-inline:10px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; -webkit-mask-image:linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image:linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent) }
+.hero-track::-webkit-scrollbar { display:none }
+.hero-track .hero-card { flex:none; width:clamp(230px,21vw,300px); user-select:none; -webkit-user-drag:none }
+.hero-track .hero-card img { pointer-events:none }
+.hero-track.is-dragging { cursor:grabbing }
+.hero-track.is-dragging .hero-card { pointer-events:none }
+@media (max-width:700px) { .hero-track .hero-card { width:220px } .hero-track { -webkit-mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent) } }

@@ -274,21 +274,19 @@ if (cartPreview) {
 const buyForm = document.querySelector('form.buy-form');
 if (buyForm && cartLink) {
   const button = buyForm.querySelector('button[type="submit"], button:not([type])');
-  const label = button.textContent;
+  const label = button.textContent.trim();
+  button.innerHTML = '<span class="buy-label"></span><svg class="buy-tick" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" pathLength="1"/></svg>';
+  button.firstChild.textContent = label;
   let status = buyForm.querySelector('.sr-only');
   if (!status) { status = document.createElement('p'); status.className = 'sr-only'; status.setAttribute('role', 'status'); buyForm.append(status); }
   const added = count => {
     flyToCart(button);
     setTimeout(() => setCartCount(count), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
     status.textContent = 'Added to cart';
-    // A dark fill sweeps across the button, then it settles back.
-    button.classList.remove('is-filled', 'is-clearing'); void button.offsetWidth; button.classList.add('is-filled');
-    setTimeout(() => { button.textContent = 'Added'; }, 140);
+    // The button colours in, the label gives way to a tick that draws itself, then it settles back.
+    button.classList.remove('is-added'); void button.offsetWidth; button.classList.add('is-added');
     clearTimeout(button.fillTimer);
-    button.fillTimer = setTimeout(() => {
-      button.classList.add('is-clearing'); button.textContent = label;
-      setTimeout(() => button.classList.remove('is-filled', 'is-clearing'), 260);
-    }, 1500);
+    button.fillTimer = setTimeout(() => button.classList.remove('is-added'), 1700);
   };
   buyForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -761,4 +759,39 @@ document.querySelectorAll('[data-build-date]').forEach(box => {
   const saved = /^(\d{4})-(\d{2})$/.exec(field.value);
   if (saved) { year.value = saved[1]; month.value = saved[2]; [year, month].forEach(s => s.dispatchEvent(new Event('change'))); }
   [month, year].forEach(s => s.addEventListener('change', () => { field.value = month.value && year.value ? year.value + '-' + month.value : ''; }));
+});
+
+// Popular parts carousel: glides slowly in a loop, pauses under the pointer, and can be dragged or swiped.
+document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
+  const originals = [...track.children];
+  if (originals.length < 2) return;
+  originals.forEach(card => { const copy = card.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1; track.append(copy); });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0, paused = false, drag = null, last = 0, resume;
+  const loop = () => originals.length ? track.children[originals.length].offsetLeft - originals[0].offsetLeft : 0;
+  const wrap = () => { const w = loop(); if (w > 0) { if (track.scrollLeft >= w) track.scrollLeft -= w; else if (track.scrollLeft <= 0 && drag) track.scrollLeft += w; } };
+  const hold = on => { clearTimeout(resume); if (on) paused = true; else resume = setTimeout(() => { paused = false; pos = track.scrollLeft; }, 900); };
+  track.addEventListener('mouseenter', () => hold(true));
+  track.addEventListener('mouseleave', () => { if (!drag) hold(false); });
+  track.addEventListener('focusin', () => hold(true));
+  track.addEventListener('focusout', () => hold(false));
+  track.addEventListener('touchstart', () => hold(true), {passive: true});
+  track.addEventListener('touchend', () => hold(false));
+  track.addEventListener('scroll', wrap, {passive: true});
+  // Mouse drag (touch screens scroll natively).
+  track.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' || event.button) return; drag = {x: event.clientX, left: track.scrollLeft, moved: false}; });
+  window.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 4) { drag.moved = true; track.classList.add('is-dragging'); }
+    if (drag.moved) { const w = loop(); track.scrollLeft = ((drag.left - dx) % w + w) % w; }
+  });
+  window.addEventListener('pointerup', () => { if (!drag) return; const moved = drag.moved; drag = null; setTimeout(() => track.classList.remove('is-dragging'), 0); if (moved) track.addEventListener('click', e => e.preventDefault(), {once: true, capture: true}); if (!track.matches(':hover')) hold(false); });
+  if (still) return;
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (!paused && !drag && !document.hidden) { pos += dt * 0.032; const w = loop(); if (w > 0 && pos >= w) pos -= w; track.scrollLeft = pos; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 });
