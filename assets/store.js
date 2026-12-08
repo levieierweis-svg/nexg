@@ -981,7 +981,28 @@ const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringif
 // One key per product wherever it is linked from: the page name in the preview, /products/handle on the live store.
 const savedUrl = href => { const path = new URL(href, location.href).pathname; const live = path.match(/\/products\/[^/]+/); return live ? live[0] : path.split('/').pop(); };
 // Replays the heart's pop each time a part is saved (see .just-saved in store.css).
-const popHeart = el => { el.classList.remove('just-saved'); void el.offsetWidth; el.classList.add('just-saved'); setTimeout(() => el.classList.remove('just-saved'), 650); };
+const popHeart = el => { el.classList.remove('just-saved'); void el.offsetWidth; el.classList.add('just-saved'); setTimeout(() => el.classList.remove('just-saved'), 650); flyHeart(el); };
+// On saving, a heart flies from the button up into the account icon, where Saved lives.
+const flyHeart = from => {
+  const target = document.querySelector('.tool-menu > .tool-link');
+  if (!target || !from.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = (from.querySelector('svg') || from).getBoundingClientRect(), b = target.getBoundingClientRect();
+  if (!b.width) return;
+  const dot = document.createElement('span'); dot.className = 'fly-heart'; dot.innerHTML = heart;
+  dot.style.left = a.left + a.width / 2 + 'px'; dot.style.top = a.top + a.height / 2 + 'px';
+  document.body.append(dot);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  // Rises first, then curves across: the midpoint has most of the height and a third of the sideways travel.
+  dot.animate([
+    { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+    { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.75}px)) scale(1.5)`, opacity: 1, offset: 0.45 },
+    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.35)`, opacity: 0.9 },
+  ], { duration: 700, delay: 180, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'backwards' }).onfinish = () => {
+    dot.remove();
+    target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump');
+    setTimeout(() => target.classList.remove('bump'), 600);
+  };
+};
 const toggleSaved = item => { const all = readSaved(), rest = all.filter(s => s.url !== item.url); writeSaved(rest.length === all.length ? [item, ...rest] : rest); };
 const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z"/></svg>';
 const pdpSave = document.querySelector('main.pdp[data-recent-title]');
@@ -1103,4 +1124,15 @@ if (addressForm) {
   new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; hearts(); }); }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('nexg-saved', hearts);
   hearts();
+}
+
+// Saved count beside its row in the account menu.
+{
+  const row = document.querySelector('.tool-links a[href$="#saved"]');
+  if (row) {
+    const count = document.createElement('span'); count.className = 'row-count'; row.append(count);
+    const draw = () => { const n = readSaved().length; count.textContent = n; count.hidden = !n; count.setAttribute('aria-label', n + ' saved'); };
+    document.addEventListener('nexg-saved', draw); addEventListener('storage', draw);
+    draw();
+  }
 }
