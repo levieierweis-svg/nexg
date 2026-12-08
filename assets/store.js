@@ -1026,4 +1026,6 @@ if (savedList) {
 document.querySelectorAll('.region-toggle').forEach(toggle => {
   const options = document.getElementById(toggle.getAttribute('aria-controls'));
   toggle.addEventListener('click', () => { options.hidden = !options.hidden; toggle.setAttribute('aria-expanded', !options.hidden); });
+  // Choosing a country closes the list again.
+  options.addEventListener('click', event => { if (!event.target.closest('button')) return; options.hidden = true; toggle.setAttribute('aria-expanded', 'false'); });
 });

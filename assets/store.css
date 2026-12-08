@@ -1344,5 +1344,5 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .tool-links { margin-bottom:0; padding-bottom:0; border-bottom:0 }
 .tool-drop .region-toggle { padding:10px 12px; min-height:0 }
 .tool-drop .region-toggle span { color:#d9dad3 }
-.region-options { display:grid; gap:2px; margin:2px 0 2px 10px; padding-left:6px; border-left:1px solid rgba(255,255,255,.14) }
+.region-options { display:grid; gap:2px; margin:2px 0 2px 12px }
 .region-options[hidden] { display:none }
