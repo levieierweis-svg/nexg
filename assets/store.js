@@ -982,25 +982,29 @@ const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringif
 const savedUrl = href => { const path = new URL(href, location.href).pathname; const live = path.match(/\/products\/[^/]+/); return live ? live[0] : path.split('/').pop(); };
 // Replays the heart's pop each time a part is saved (see .just-saved in store.css).
 const popHeart = el => { el.classList.remove('just-saved'); void el.offsetWidth; el.classList.add('just-saved'); setTimeout(() => el.classList.remove('just-saved'), 650); flyHeart(el); };
-// On saving, a heart flies from the button up into the account icon, where Saved lives.
+// On saving, a red line swooshes from the button up into the account icon, where Saved lives.
 const flyHeart = from => {
   const target = document.querySelector('.tool-menu > .tool-link');
   if (!target || !from.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const a = (from.querySelector('svg') || from).getBoundingClientRect(), b = target.getBoundingClientRect();
   if (!b.width) return;
-  const dot = document.createElement('span'); dot.className = 'fly-heart'; dot.innerHTML = heart;
-  dot.style.left = a.left + a.width / 2 + 'px'; dot.style.top = a.top + a.height / 2 + 'px';
-  document.body.append(dot);
-  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  // Rises first, then curves across: the midpoint has most of the height and a third of the sideways travel.
-  dot.animate([
-    { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
-    { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.75}px)) scale(1.5)`, opacity: 1, offset: 0.45 },
-    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.35)`, opacity: 0.9 },
-  ], { duration: 700, delay: 180, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'backwards' }).onfinish = () => {
-    dot.remove();
+  const x1 = a.left + a.width / 2, y1 = a.top + a.height / 2, x2 = b.left + b.width / 2, y2 = b.top + b.height / 2;
+  // One curve: it leaves the heart going up, then bends across to the icon.
+  const d = `M${x1} ${y1} Q${x1 + (x2 - x1) * 0.15} ${y2 + (y1 - y2) * 0.1} ${x2} ${y2}`;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'save-swoosh'); svg.setAttribute('aria-hidden', 'true');
+  // A long faint tail under a short bright head; each is a dash sliding along the same path.
+  const strokes = [[0.42, 2, 0.35, 40], [0.26, 3, 0.7, 20], [0.1, 4.5, 1, 0]].map(([length, width, opacity, lag]) => {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d); path.setAttribute('pathLength', '1'); path.setAttribute('stroke-width', width); path.setAttribute('stroke-opacity', opacity);
+    path.setAttribute('stroke-dasharray', length + ' 2'); path.setAttribute('stroke-dashoffset', length);
+    svg.append(path);
+    return path.animate([{ strokeDashoffset: length }, { strokeDashoffset: -1 }], { duration: 620, delay: 200 + lag, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' });
+  });
+  document.body.append(svg);
+  strokes[2].onfinish = () => {
     target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump');
-    setTimeout(() => target.classList.remove('bump'), 600);
+    setTimeout(() => { svg.remove(); target.classList.remove('bump'); }, 600);
   };
 };
 const toggleSaved = item => { const all = readSaved(), rest = all.filter(s => s.url !== item.url); writeSaved(rest.length === all.length ? [item, ...rest] : rest); };

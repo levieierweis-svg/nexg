@@ -1392,6 +1392,6 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 header .tool-links a { display:flex; justify-content:space-between; align-items:center; gap:18px }
 .row-count { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#fd0b0f; color:#fff; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums }
 .row-count[hidden] { display:none }
-.fly-heart { position:fixed; z-index:300; display:grid; pointer-events:none }
-.fly-heart svg { width:22px; height:22px; fill:#fd0b0f; stroke:#fd0b0f }
+.save-swoosh { position:fixed; inset:0; z-index:300; width:100vw; height:100vh; overflow:visible; pointer-events:none }
+.save-swoosh path { fill:none; stroke:#fd0b0f; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(253,11,15,.7)) }
 .tool-link.bump svg { animation:basket-bump .5s cubic-bezier(.3,1.6,.5,1) }
