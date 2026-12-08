@@ -65,7 +65,7 @@
       assign fit_logo = fit_brand | downcase | split: '-' | first
       assign fit_logos = 'bmw,volkswagen,audi,mercedes,honda,nissan,ford,toyota' | split: ','
     -%}
-    {%- if fit_models != blank -%}<a class="pdp-fits" href="#fitment">{% if fit_logos contains fit_logo %}<img src="{{ 'brand-' | append: fit_logo | append: '.svg' | asset_url }}" alt="" width="22" height="22">{% endif %}<span>Fits <strong>{{ fit_brand | escape }} {{ fit_models | escape }}</strong></span></a>{%- endif -%}
+    {%- if fit_models != blank -%}{%- assign fit_url = '#fitment' -%}{%- for tag in product.tags -%}{%- assign tag_start = tag | slice: 0, 9 -%}{%- if tag_start == 'platform:' -%}{%- assign fit_url = tag | remove_first: 'platform:' | prepend: '/collections/' -%}{%- endif -%}{%- endfor -%}<a class="pdp-fits" href="{{ fit_url }}">{% if fit_logos contains fit_logo %}<img src="{{ 'brand-' | append: fit_logo | append: '.svg' | asset_url }}" alt="" width="22" height="22">{% endif %}<span>Fits <strong>{{ fit_brand | escape }} {{ fit_models | escape }}</strong></span></a>{%- endif -%}
     <p class="price">{{ current_variant.price | money }}</p>
 
     {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}

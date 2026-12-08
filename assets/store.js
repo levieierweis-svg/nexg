@@ -693,6 +693,7 @@ if (shots.length) {
     if (figure === figures[0]) return open();
     const chosen = figure.querySelector('img'), main = mainImg();
     figures[0].append(chosen); figure.append(main);
+    [chosen, main].forEach(img => { img.classList.remove('swap-in'); void img.offsetWidth; img.classList.add('swap-in'); });
     main.setAttribute('aria-label', 'Show this photo'); chosen.setAttribute('aria-label', 'Enlarge photo');
   };
   figures.forEach((figure, i) => {
@@ -858,3 +859,17 @@ document.querySelectorAll('[data-cart-recs]').forEach(box => {
     box.hidden = false;
   }).catch(() => {});
 });
+
+// Main product photo: moving the pointer over it magnifies that spot; clicking still opens the full viewer.
+if (gallery && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const first = gallery.querySelector('figure:not(.photo-slot)');
+  if (first) {
+    first.classList.add('zoomable');
+    first.addEventListener('mousemove', event => {
+      const img = first.querySelector('img'), r = first.getBoundingClientRect();
+      img.style.transformOrigin = ((event.clientX - r.left) / r.width * 100) + '% ' + ((event.clientY - r.top) / r.height * 100) + '%';
+      first.classList.add('zooming');
+    });
+    first.addEventListener('mouseleave', () => first.classList.remove('zooming'));
+  }
+}

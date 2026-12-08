@@ -251,7 +251,10 @@ def fits_line(p):
     if not models:
         return ""
     logo = brand_logo(brand.lower().replace("volkswagen", "vw")).replace('width="56" height="56"', 'width="22" height="22"')
-    return f'<a class="pdp-fits" href="#fitment">{logo}<span>Fits <strong>{html.escape(brand)} {html.escape(models)}</strong></span></a>'
+    # Links to the engine or brand page the part belongs to.
+    plat = next((t.split(":", 1)[1] for t in p["tags"] if t.startswith("platform:")), "")
+    href = f"collection-{plat}.html" if plat else "#fitment"
+    return f'<a class="pdp-fits" href="{href}">{logo}<span>Fits <strong>{html.escape(brand)} {html.escape(models)}</strong></span></a>'
 
 
 def related_parts(p, products):
