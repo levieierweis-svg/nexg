@@ -1339,7 +1339,7 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .save-part { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin-top:10px; padding:12px 18px; background:none; border:1px solid var(--line); border-radius:var(--radius-sm); color:var(--text); font:inherit; font-weight:600; cursor:pointer; transition:border-color .15s, background-color .15s }
 .save-part:hover { background:rgba(255,255,255,.06); border-color:#fff; transform:none; box-shadow:none }
 .save-part svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
-.save-part[aria-pressed="true"] svg { fill:var(--accent); stroke:var(--accent) }
+.save-part[aria-pressed="true"] svg { fill:#fd0b0f; stroke:#fd0b0f }
 /* Country / currency is one more row; its list opens underneath when chosen. */
 .tool-links { margin-bottom:0; padding-bottom:0; border-bottom:0 }
 .tool-drop .region-toggle { padding:10px 12px; min-height:0 }
@@ -1374,7 +1374,7 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .card-save { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; padding:0; background:rgba(14,16,15,.55); border:0; border-radius:50%; color:#fff; cursor:pointer; transition:background-color .15s, transform .15s }
 .card-save:hover { background:rgba(14,16,15,.8); transform:scale(1.08); box-shadow:none }
 .card-save svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
-.card-save[aria-pressed="true"] svg { fill:var(--accent); stroke:var(--accent) }
+.card-save[aria-pressed="true"] svg { fill:#fd0b0f; stroke:#fd0b0f }
 .card-save::after { content:""; position:absolute; inset:-4px }
 .grid-small .card-save { top:6px; right:6px; width:28px; height:28px }
 .grid-small .card-save svg { width:15px; height:15px }
