@@ -1314,7 +1314,6 @@ header .nav-drop a:hover, header .nav-drop a:focus-visible { background:rgba(255
 .tool-drop button[aria-pressed="true"] span { color:var(--accent) }
 .tool-drop .account-row { margin-bottom:6px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.12); border-radius:9px 9px 0 0; font-weight:700; color:#fff }
 @media (prefers-reduced-motion:reduce) { .tool-drop { transition:none } }
-.tool-head { padding:8px 12px 6px; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase }
 
 /* Account page and the links to it in the account icon menu */
 .tool-links { display:grid; gap:2px; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.12) }
@@ -1339,3 +1338,9 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .save-part:hover { background:rgba(255,255,255,.06); border-color:#fff; transform:none; box-shadow:none }
 .save-part svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
 .save-part[aria-pressed="true"] svg { fill:var(--accent); stroke:var(--accent) }
+/* Country / currency is one more row; its list opens underneath when chosen. */
+.tool-links { margin-bottom:0; padding-bottom:0; border-bottom:0 }
+.tool-drop .region-toggle { padding:10px 12px; min-height:0 }
+.tool-drop .region-toggle span { color:#d9dad3 }
+.region-options { display:grid; gap:2px; margin:2px 0 2px 10px; padding-left:6px; border-left:1px solid rgba(255,255,255,.14) }
+.region-options[hidden] { display:none }

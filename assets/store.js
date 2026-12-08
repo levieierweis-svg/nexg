@@ -960,11 +960,12 @@ if (regionPreview) {
       if (el.textContent !== shown) el.textContent = shown;
       el.dataset.shown = shown;
     });
-    regionPreview.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === region.country));
+    regionPreview.querySelectorAll('button[data-currency]').forEach(b => b.setAttribute('aria-pressed', b.value === region.country));
+    const code = regionPreview.querySelector('.region-toggle span'); if (code && code.textContent !== region.currency) code.textContent = region.currency;
     requestAnimationFrame(() => { painting = false; });
   };
   regionPreview.addEventListener('click', event => {
-    const button = event.target.closest('button'); if (!button) return;
+    const button = event.target.closest('button[data-currency]'); if (!button) return;
     region = { country: button.value, currency: button.dataset.currency };
     try { localStorage.setItem('nexg-region', JSON.stringify(region)); } catch {}
     paint();
@@ -1019,4 +1020,10 @@ if (savedList) {
     try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
     const note = form.querySelector('.account-note'); note.textContent = 'Saved'; setTimeout(() => { note.textContent = ''; }, 2500);
   });
+});
+
+// Country / currency row in the account menu: opens its list in place.
+document.querySelectorAll('.region-toggle').forEach(toggle => {
+  const options = document.getElementById(toggle.getAttribute('aria-controls'));
+  toggle.addEventListener('click', () => { options.hidden = !options.hidden; toggle.setAttribute('aria-expanded', !options.hidden); });
 });
