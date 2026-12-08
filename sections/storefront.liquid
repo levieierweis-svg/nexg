@@ -18,7 +18,7 @@
   <h2 id="finder-title">Find parts for your car</h2>
   <form class="finder-form" data-finder>
     <label>Car model
-      <select name="platform" required>
+      <select name="platform" required data-glass>
         <option value="">Select your car</option>
         <optgroup label="BMW B58">
           <option value="bmw-b58" data-model="M240i">M240i · F22 / F23</option>
@@ -39,7 +39,7 @@
       </select>
     </label>
     <label>Shop for
-      <select name="type">
+      <select name="type" data-glass>
         <option value="">All parts</option>
         <option value="downpipes">Downpipes</option>
         <option value="intakes">Intakes</option>
@@ -55,7 +55,7 @@
 </section>
 <section class="home-section">
   <div class="section-head"><h2>Shop by car</h2></div>
-  <div class="picks picks-cars"><a class="pick" href="/collections/bmw" aria-label="BMW"><img src="{{ 'brand-bmw.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/volkswagen" aria-label="Volkswagen"><img src="{{ 'brand-volkswagen.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/audi" aria-label="Audi"><img src="{{ 'brand-audi.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/mercedes-amg" aria-label="Mercedes-AMG"><img src="{{ 'brand-mercedes.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/honda" aria-label="Honda"><img src="{{ 'brand-honda.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/nissan" aria-label="Nissan"><img src="{{ 'brand-nissan.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/ford" aria-label="Ford"><img src="{{ 'brand-ford.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a><a class="pick" href="/collections/toyota" aria-label="Toyota"><img src="{{ 'brand-toyota.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"></a></div>
+  <div class="picks picks-cars"><a class="pick" href="/collections/bmw" aria-label="BMW"><img src="{{ 'brand-bmw.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>BMW<i>{{ collections['bmw'].products_count }}</i></span></a><a class="pick" href="/collections/volkswagen" aria-label="Volkswagen"><img src="{{ 'brand-volkswagen.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Volkswagen<i>{{ collections['volkswagen'].products_count }}</i></span></a><a class="pick" href="/collections/audi" aria-label="Audi"><img src="{{ 'brand-audi.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Audi<i>{{ collections['audi'].products_count }}</i></span></a><a class="pick" href="/collections/mercedes-amg" aria-label="Mercedes-AMG"><img src="{{ 'brand-mercedes.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Mercedes-AMG<i>{{ collections['mercedes-amg'].products_count }}</i></span></a><a class="pick" href="/collections/honda" aria-label="Honda"><img src="{{ 'brand-honda.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Honda<i>{{ collections['honda'].products_count }}</i></span></a><a class="pick" href="/collections/nissan" aria-label="Nissan"><img src="{{ 'brand-nissan.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Nissan<i>{{ collections['nissan'].products_count }}</i></span></a><a class="pick" href="/collections/ford" aria-label="Ford"><img src="{{ 'brand-ford.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Ford<i>{{ collections['ford'].products_count }}</i></span></a><a class="pick" href="/collections/toyota" aria-label="Toyota"><img src="{{ 'brand-toyota.svg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Toyota<i>{{ collections['toyota'].products_count }}</i></span></a></div>
 </section>
 
 <section class="home-section">

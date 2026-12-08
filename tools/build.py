@@ -316,13 +316,16 @@ def collection_page(c, products):
     return shell(c["title"], body)
 
 
-def cart_page():
+def cart_page(products):
+    by = {p["handle"]: p for p in products}
+    picks = "".join(product_card(by[h]) for h in FEATURED if h in by and "offroad-only" not in by[h]["tags"])
     body = ('<main id="main" class="cart-page"><h1>Cart</h1>'
             '<div class="cart-layout" data-cart hidden><ul class="cart-items"></ul>'
             '<aside class="cart-summary"><p class="cart-total">Subtotal <strong data-cart-total></strong></p>'
             '<p class="cart-small">Shipping calculated at checkout.</p>'
             '<div class="cart-actions"><a class="primary" href="checkout.html">Checkout</a><a class="primary secondary" href="catalogue.html">Keep shopping</a></div></aside></div>'
             '<div class="cart-empty" data-cart-empty><p>Your cart is empty.</p><a class="primary" href="catalogue.html">Browse parts</a></div>'
+            f'<div class="cart-picks products-page" data-cart-picks><div class="listings">{picks}</div></div>'
             '</main>')
     return shell("Cart", body)
 
@@ -386,9 +389,11 @@ def main():
     collections = json.loads(read("products/collections.json"))
     write_csv(products)
     write_theme_zip()
+    counts = {c["handle"]: sum(1 for p in products if c["tag"] in p["tags"]) for c in collections["platforms"] + collections["types"]}
     built = []
     for view, (section, title) in PAGES.items():
         src = read(f"sections/{section}.liquid").replace("{% render 'all-parts' %}", "<!--all-parts-->")
+        src = re.sub(r"\{\{ collections\['([\w-]+)'\]\.products_count \}\}", lambda m: str(counts.get(m.group(1), 0)), src)
         body = convert(src, {"template.suffix": view}).replace("<!--all-parts-->", all_parts(products))
         out = "index.html" if view == "index" else f"{view}.html"
         write(out, shell(title, body, view))
@@ -403,7 +408,7 @@ def main():
                                       "image": "assets/" + p["images"][0][0] if p.get("images") else "",
                                       "terms": " ".join([p.get("platform", ""), p.get("type", "")] + tag_values(p, "model") + tag_values(p, "brand"))} for p in products],
                                     ensure_ascii=False))
-    write("cart.html", cart_page())
+    write("cart.html", cart_page(products))
     write("checkout.html", checkout_page())
     built.append("cart.html")
     leftovers = [f for f in built if re.search(r"\{\{|\{%", read(f))]

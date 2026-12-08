@@ -1125,3 +1125,56 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .foot-group[open] a { animation:foot-in .25s ease both }
 @keyframes foot-in { from { opacity:0; transform:translateY(-4px) } }
 @media (prefers-reduced-motion:reduce) { .foot-group[open] a { animation:none } .foot-group summary { transition:none } }
+
+/* ---- Glass select: same dropdown as the product filters, on form fields ---- */
+.glass-select { position:relative; min-width:0 }
+.glass-select > select { position:absolute; inset:0; width:100%; height:100%; min-height:0; opacity:0; pointer-events:none }
+.glass-select > button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:52px; padding:0 16px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.16); border-radius:9px; color:#fff; font:400 16px/1.2 Arial,sans-serif; text-align:left; transition:border-color .15s, background .15s; transform:none; box-shadow:none }
+.glass-select > button:hover { background:rgba(0,0,0,.5); border-color:rgba(255,255,255,.3) }
+.glass-select.open > button, .glass-select > button:focus-visible { border-color:#f2f2ee; outline:0 }
+.glass-select.is-empty > button span { color:#a9ada6 }
+.glass-select > button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.glass-select > button i { flex:none; width:7px; height:7px; border-right:1.5px solid; border-bottom:1.5px solid; transform:translateY(-2px) rotate(45deg); transition:transform .15s }
+.glass-select.open > button i { transform:translateY(2px) rotate(225deg) }
+.glass-select .filter-drop { left:0; right:0; min-width:0; z-index:30 }
+.glass-select.open .filter-drop { opacity:1; visibility:visible; transform:none }
+.glass-select .filter-drop button { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; min-height:0; padding:10px 12px; background:none; border:0; border-radius:7px; color:#fff; font:400 15px/1.2 Arial,sans-serif; text-align:left; cursor:pointer; transform:none; box-shadow:none }
+.glass-select .filter-drop button:hover, .glass-select .filter-drop button:focus-visible { background:rgba(255,255,255,.1); outline:0 }
+.glass-select .filter-drop button[aria-selected="true"]::after { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--red) }
+.build-date { display:grid; gap:6px; align-content:start; font-size:14px; color:#cfd2cb }
+.build-date-fields { display:grid; grid-template-columns:1.4fr 1fr; gap:10px }
+
+/* ---- One form style: checkout matches the contact form ---- */
+.fitment-check { gap:var(--space-4); padding:var(--card-pad); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); border-radius:16px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px) }
+.fitment-check legend { float:left; width:100%; padding:0; margin-bottom:var(--space-2) }
+.fitment-check legend + * { clear:both }
+.fit-grid { gap:var(--space-4) }
+.fit-grid label { display:grid; gap:6px; align-content:start; margin:0; font-size:14px; font-weight:400; color:#cfd2cb }
+.fit-grid input { width:100%; min-height:52px; padding:12px 14px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.16); border-radius:9px; color:#fff; font:400 16px/1.2 Arial,sans-serif; transition:border-color .15s, background .15s }
+.fit-grid input:focus { outline:0; border-color:#f2f2ee; background:rgba(0,0,0,.5) }
+.contact-fields input { min-height:52px }
+.contact-fields button { padding:13px 19px; border-radius:var(--btn-radius,9px) }
+
+/* ---- FAQ: plus sign like the homepage rows ---- */
+.pdp-faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; list-style:none }
+.pdp-faq summary::-webkit-details-marker { display:none }
+.pdp-faq summary::after { content:"+"; flex:none; font:400 22px/1 Arial,sans-serif; color:#cfd2cb; transition:transform .2s }
+.pdp-faq details[open] summary::after { transform:rotate(45deg) }
+
+/* ---- Fitment table: rounded like every other panel ---- */
+.pdp-fitment .table-scroll { border-radius:var(--radius); overflow:hidden; overflow-x:auto }
+.pdp-fitment table { border-radius:0 }
+
+/* ---- Empty cart: the homepage picks ---- */
+.cart-picks { margin-top:var(--space-7) }
+.cart-picks[hidden] { display:none }
+
+/* ---- Brand tiles: name and number of parts ---- */
+.picks-cars .pick { flex-direction:column; gap:12px }
+.picks-cars .pick span { display:flex; align-items:baseline; gap:8px; font-size:14px; color:#e8e9e5 }
+.picks-cars .pick i { font-style:normal; color:#8d918a; font-size:13px }
+@media (max-width:640px) { .picks-cars .pick span { display:none } }
+.glass-select .filter-drop { background:#1a1d1b; backdrop-filter:none; -webkit-backdrop-filter:none; max-height:min(52vh,340px) }
+.fit-grid label { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; align-content:flex-start }
+.fit-grid label input { flex:0 0 100% }
+.finder, .fitment-check { position:relative; z-index:6 }

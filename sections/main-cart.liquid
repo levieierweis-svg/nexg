@@ -37,6 +37,18 @@
   </form>
   {%- else -%}
   <div class="cart-empty"><p>Your cart is empty.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a></div>
+  {%- comment -%} Same four picks as the homepage. Off-road-only parts are never shown here. {%- endcomment -%}
+  <div class="cart-picks products-page"><div class="listings">
+  {%- assign picks = 'b58-catted-downpipe,b58-titanium-charge-pipe,s58-front-mount-intakes,mk7-65mm-intercooler' | split: ',' -%}
+  {%- for handle in picks -%}{%- assign product = all_products[handle] -%}
+    {%- if product.id and product.available -%}{%- unless product.tags contains 'offroad-only' -%}
+    <a class="listing-card" href="{{ product.url }}">{% render 'card-brand', item: product %}
+      {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: '' }}{%- endif -%}
+      <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
+    </a>
+    {%- endunless -%}{%- endif -%}
+  {%- endfor -%}
+  </div></div>
   {%- endif -%}
 </main>
 {% schema %}{"name": "Cart", "settings": []}{% endschema %}

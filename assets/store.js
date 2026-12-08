@@ -234,7 +234,7 @@ if (cartBox) {
   const money = value => 'A$' + value.toLocaleString('en-AU', {minimumFractionDigits: value % 1 ? 2 : 0});
   const draw = () => {
     const items = readCart();
-    cartBox.hidden = !items.length; empty.hidden = Boolean(items.length);
+    cartBox.hidden = !items.length; empty.hidden = Boolean(items.length); document.querySelectorAll('[data-cart-picks]').forEach(el => { el.hidden = Boolean(items.length); });
     list.textContent = '';
     items.forEach(item => {
       const row = document.createElement('li'); row.className = 'cart-item';
@@ -313,7 +313,7 @@ if (finder) {
     event.preventDefault();
     const select = finder.elements.platform;
     const platform = select.value;
-    if (!platform) { select.focus(); return; }
+    if (!platform) { select.glass ? select.glass.open() : select.focus(); return; }
     const type = finder.elements.type.value;
     try { localStorage.setItem('nexg-car', JSON.stringify({ model: select.selectedOptions[0].dataset.model || '' })); } catch {}
     location.href = isStatic
@@ -693,3 +693,66 @@ if (window.matchMedia('(hover:hover)').matches) {
     group.querySelector('summary').addEventListener('click', event => { if (group.matches(':hover') && group.open) event.preventDefault(); });
   });
 }
+
+// Glass menus: selects marked data-glass get the same dropdown as the product filters.
+// The native select stays in the form (hidden) so values and required checks still work.
+document.querySelectorAll('[data-build="year"]').forEach(select => {
+  for (let y = new Date().getFullYear(); y >= 2000; y--) select.add(new Option(y, y));
+});
+const glassMenus = [];
+const closeGlass = except => glassMenus.forEach(m => { if (m !== except) m.close(); });
+document.querySelectorAll('select[data-glass]').forEach(select => {
+  const wrap = document.createElement('div'); wrap.className = 'glass-select';
+  const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-haspopup', 'listbox'); button.setAttribute('aria-expanded', 'false');
+  const text = document.createElement('span'); const arrow = document.createElement('i'); arrow.setAttribute('aria-hidden', 'true');
+  button.append(text, arrow);
+  const drop = document.createElement('div'); drop.className = 'filter-drop'; drop.setAttribute('role', 'listbox');
+  const label = select.getAttribute('aria-label') || select.closest('label')?.firstChild?.textContent.trim();
+  if (label) { button.setAttribute('aria-label', label); drop.setAttribute('aria-label', label); }
+  select.before(wrap); wrap.append(select, button, drop);
+  select.tabIndex = -1; select.setAttribute('aria-hidden', 'true');
+  const draw = () => {
+    drop.textContent = '';
+    const add = option => {
+      const item = document.createElement('button'); item.type = 'button'; item.setAttribute('role', 'option'); item.textContent = option.textContent;
+      item.setAttribute('aria-selected', String(option.selected && option.value !== ''));
+      item.addEventListener('click', () => { select.value = option.value; option.selected = true; select.dispatchEvent(new Event('change', {bubbles: true})); menu.close(); button.focus(); });
+      drop.append(item);
+    };
+    [...select.children].forEach(child => {
+      if (child.tagName === 'OPTGROUP') { const head = document.createElement('strong'); head.textContent = child.label; drop.append(head); [...child.children].forEach(add); }
+      else if (child.value !== '' || !select.required) add(child);
+    });
+    const chosen = select.selectedOptions[0];
+    text.textContent = chosen ? chosen.textContent : '';
+    wrap.classList.toggle('is-empty', !select.value);
+  };
+  const menu = {
+    close() { wrap.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); },
+    open() { closeGlass(menu); wrap.classList.add('open'); button.setAttribute('aria-expanded', 'true'); (drop.querySelector('[aria-selected="true"]') || drop.querySelector('button'))?.scrollIntoView({block: 'nearest'}); }
+  };
+  glassMenus.push(menu); select.glass = menu;
+  button.addEventListener('click', () => wrap.classList.contains('open') ? menu.close() : menu.open());
+  wrap.addEventListener('keydown', event => {
+    const items = [...drop.querySelectorAll('button')];
+    if (event.key === 'Escape') { menu.close(); button.focus(); }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!wrap.classList.contains('open')) menu.open();
+      const at = items.indexOf(document.activeElement);
+      items[Math.max(0, Math.min(items.length - 1, at + (event.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1)))]?.focus();
+    }
+  });
+  select.addEventListener('change', draw);
+  select.addEventListener('invalid', () => { button.focus(); menu.open(); });
+  draw();
+});
+if (glassMenus.length) document.addEventListener('click', event => { if (!event.target.closest('.glass-select')) closeGlass(); });
+
+// Build date: month and year menus feed the one field saved on the order.
+document.querySelectorAll('[data-build-date]').forEach(box => {
+  const field = box.querySelector('input[type="hidden"]'), month = box.querySelector('[data-build="month"]'), year = box.querySelector('[data-build="year"]');
+  const saved = /^(\d{4})-(\d{2})$/.exec(field.value);
+  if (saved) { year.value = saved[1]; month.value = saved[2]; [year, month].forEach(s => s.dispatchEvent(new Event('change'))); }
+  [month, year].forEach(s => s.addEventListener('change', () => { field.value = month.value && year.value ? year.value + '-' + month.value : ''; }));
+});
