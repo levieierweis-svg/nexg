@@ -1029,3 +1029,43 @@ document.querySelectorAll('.region-toggle').forEach(toggle => {
   // Choosing a country closes the list again.
   options.addEventListener('click', event => { if (!event.target.closest('button')) return; options.hidden = true; toggle.setAttribute('aria-expanded', 'false'); });
 });
+
+// Account page: the side menu shows one panel at a time, following the URL hash.
+const accountNav = document.querySelector('[data-account-nav]');
+if (accountNav) {
+  const links = [...accountNav.querySelectorAll('a')];
+  const panels = links.map(a => document.getElementById(a.hash.slice(1)));
+  const show = () => {
+    const current = links.find(a => a.hash === location.hash) || links[0];
+    links.forEach((a, i) => { const on = a === current; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); panels[i].hidden = !on; });
+  };
+  addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+  show();
+  // Arriving with a hash, the browser jumps to the panel and hides the menu above it; go back to the top.
+  if (location.hash) { const top = () => scrollTo(0, 0); requestAnimationFrame(top); addEventListener('load', () => { top(); setTimeout(top, 60); }); }
+}
+
+// Address book on the account page, kept in this browser until accounts are on.
+const addressForm = document.querySelector('[data-address-form]');
+if (addressForm) {
+  const key = 'nexg-addresses', list = document.querySelector('[data-address-list]'), empty = document.querySelector('[data-address-empty]');
+  const read = () => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+  const write = items => { try { localStorage.setItem(key, JSON.stringify(items.slice(0, 10))); } catch {} };
+  const draw = () => {
+    const items = read();
+    list.textContent = ''; empty.hidden = Boolean(items.length);
+    items.forEach((item, index) => {
+      const li = document.createElement('li'), address = document.createElement('address');
+      [item.name, item.address, [item.suburb, item.state, item.postcode].filter(Boolean).join(' '), item.country].filter(Boolean).forEach(line => { const row = document.createElement('span'); row.textContent = line; address.append(row); });
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'saved-remove'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove address for ' + item.name);
+      remove.addEventListener('click', () => { write(read().filter((_, i) => i !== index)); draw(); });
+      li.append(address, remove); list.append(li);
+    });
+  };
+  addressForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const item = {}; [...addressForm.elements].forEach(el => { if (el.name) item[el.name] = el.value.trim(); });
+    write([...read(), item]); addressForm.reset(); draw();
+  });
+  draw();
+}

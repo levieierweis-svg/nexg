@@ -1,10 +1,13 @@
 {%- comment -%}
   Account page (?view=account), opened from the menu under the account icon.
-  Saved parts and My car are kept in the shopper's browser by store.js, so they work signed out.
-  Orders and Account settings come from the customer once accounts are switched on.
+  A side menu switches between the panels below (store.js shows the one named in the URL hash).
+  Saved parts, My car and, until accounts are on, the address book and details are kept in the shopper's browser.
+  Signed-in customers see their own orders, addresses and details instead.
 {%- endcomment -%}
 <main id="main" class="account-page">
 <h1 class="sr-only">Account</h1>
+<nav class="account-nav" aria-label="Account" data-account-nav><a href="#orders">Orders</a><a href="#saved">Saved</a><a href="#car">My car</a><a href="#addresses">Address book</a><a href="#details">Details</a></nav>
+<div class="account-panels">
 <section id="orders" class="account-card"><h2>Orders</h2>
 {% if customer %}<ul class="order-list">{% for order in customer.orders %}<li><a href="{{ order.customer_url }}"><strong>{{ order.name }}</strong><span>{{ order.created_at | date: '%-d %b %Y' }}</span><span>{{ order.fulfillment_status_label }}</span><span>{{ order.total_price | money }}</span></a></li>{% else %}<li>No orders yet.</li>{% endfor %}</ul>{% else %}<p>Log in to see your orders.</p>{% endif %}
 </section>
@@ -19,15 +22,27 @@
 <button type="submit">Save</button><p class="account-note" role="status"></p>
 </form>
 </section>
-<section id="settings" class="account-card"><h2>Account settings</h2>
-{% if customer %}<dl class="account-details"><div><dt>Name</dt><dd>{{ customer.name | escape }}</dd></div><div><dt>Email</dt><dd>{{ customer.email | escape }}</dd></div><div><dt>Phone</dt><dd>{{ customer.phone | default: customer.default_address.phone | escape }}</dd></div><div><dt>Address</dt><dd>{{ customer.default_address | format_address }}</dd></div></dl>
-<a class="primary secondary" href="{{ routes.account_addresses_url }}">Edit addresses</a>{% else %}<form class="contact-fields" data-settings-form>
+<section id="addresses" class="account-card"><h2>Address book</h2>
+{% if customer %}<ul class="address-list">{% for address in customer.addresses %}<li><address>{{ address | format_address }}</address></li>{% else %}<li>No addresses saved.</li>{% endfor %}</ul>
+<a class="primary secondary" href="{{ routes.account_addresses_url }}">Edit addresses</a>{% else %}<ul class="address-list" data-address-list></ul>
+<p data-address-empty>No addresses saved.</p>
+<form class="contact-fields" data-address-form>
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Address<input name="address" autocomplete="street-address" required></label>
+<div class="field-pair"><label>Suburb<input name="suburb" autocomplete="address-level2" required></label><label>State<input name="state" autocomplete="address-level1" maxlength="20"></label></div>
+<div class="field-pair"><label>Country<input name="country" autocomplete="country-name"></label><label>Postcode<input name="postcode" autocomplete="postal-code" maxlength="10" required></label></div>
+<button type="submit">Add address</button>
+</form>{% endif %}
+</section>
+<section id="details" class="account-card"><h2>Details</h2>
+{% if customer %}<dl class="account-details"><div><dt>Name</dt><dd>{{ customer.name | escape }}</dd></div><div><dt>Email</dt><dd>{{ customer.email | escape }}</dd></div><div><dt>Phone</dt><dd>{{ customer.phone | default: customer.default_address.phone | escape }}</dd></div></dl>
+<a class="primary secondary" href="{{ routes.account_logout_url }}">Log out</a>{% else %}<form class="contact-fields" data-settings-form>
+<label>Name<input name="name" autocomplete="name"></label>
 <label>Email<input type="email" name="email" autocomplete="email"></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
-<label>Address<input name="address" autocomplete="street-address"></label>
-<div class="field-pair"><label>Suburb<input name="suburb" autocomplete="address-level2"></label><label>Postcode<input name="postcode" autocomplete="postal-code" maxlength="10"></label></div>
 <button type="submit">Save</button><p class="account-note" role="status"></p>
 </form>{% endif %}
 </section>
+</div>
 </main>
 {% schema %}{"name": "Account", "settings": []}{% endschema %}

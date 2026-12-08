@@ -1346,3 +1346,25 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .tool-drop .region-toggle span { color:#d9dad3 }
 .region-options { display:grid; gap:2px; margin:2px 0 2px 12px }
 .region-options[hidden] { display:none }
+
+/* Account page: side menu on the left, one panel at a time on the right. */
+.account-page { grid-template-columns:200px minmax(0,1fr); align-items:start; gap:clamp(24px,4vw,64px); max-width:1200px }
+.account-nav { position:sticky; top:84px; display:grid; gap:2px }
+.account-nav a { padding:11px 14px; border-radius:9px; color:var(--muted); font-weight:600; transition:background-color .12s, color .12s }
+.account-nav a:hover { background:rgba(255,255,255,.06); color:#fff }
+.account-nav a[aria-current] { background:rgba(255,255,255,.1); color:#fff }
+.account-panels { display:grid; gap:clamp(28px,3.4vw,48px); min-width:0 }
+.account-card[hidden] { display:none }
+.address-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; padding:0; list-style:none; max-width:760px }
+.address-list:empty { display:none }
+.address-list li { display:grid; gap:10px; align-content:space-between; padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm) }
+.address-list address { display:grid; gap:2px; font-style:normal; color:var(--text) }
+.address-list address span:first-child { font-weight:700 }
+.account-card .field-pair { grid-template-columns:minmax(0,1fr) minmax(0,160px) }
+.account-card .primary { justify-self:start }
+@media (max-width:800px) {
+  .account-page { grid-template-columns:minmax(0,1fr) }
+  .account-nav { position:static; display:flex; gap:6px; overflow-x:auto; margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scrollbar-width:none }
+  .account-nav::-webkit-scrollbar { display:none }
+  .account-nav a { flex:none; white-space:nowrap; background:rgba(255,255,255,.05) }
+}
