@@ -1203,3 +1203,7 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .hero-track.is-dragging { cursor:grabbing }
 .hero-track.is-dragging .hero-card { pointer-events:none }
 @media (max-width:700px) { .hero-track .hero-card { width:220px } .hero-track { -webkit-mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent) } }
+
+/* ---- Category icons: soft body fill and one red detail ---- */
+.pick svg .t, .nav-drop svg .t { fill:rgba(255,255,255,.09); stroke:none }
+.pick svg .a, .nav-drop svg .a { stroke:var(--red) }
