@@ -980,6 +980,8 @@ const readSaved = () => { try { return JSON.parse(localStorage.getItem(savedKey)
 const writeSaved = items => { try { localStorage.setItem(savedKey, JSON.stringify(items.slice(0, 60))); } catch {} document.dispatchEvent(new Event('nexg-saved')); };
 // One key per product wherever it is linked from: the page name in the preview, /products/handle on the live store.
 const savedUrl = href => { const path = new URL(href, location.href).pathname; const live = path.match(/\/products\/[^/]+/); return live ? live[0] : path.split('/').pop(); };
+// Replays the heart's pop each time a part is saved (see .just-saved in store.css).
+const popHeart = el => { el.classList.remove('just-saved'); void el.offsetWidth; el.classList.add('just-saved'); setTimeout(() => el.classList.remove('just-saved'), 650); };
 const toggleSaved = item => { const all = readSaved(), rest = all.filter(s => s.url !== item.url); writeSaved(rest.length === all.length ? [item, ...rest] : rest); };
 const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9z"/></svg>';
 const pdpSave = document.querySelector('main.pdp[data-recent-title]');
@@ -988,7 +990,7 @@ if (pdpSave && pdpSave.querySelector('.buy-form')) {
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'save-part';
   const draw = () => { const on = readSaved().some(s => s.url === item.url); button.setAttribute('aria-pressed', on); button.innerHTML = heart + (on ? 'Saved' : 'Save'); };
-  button.addEventListener('click', () => toggleSaved(item));
+  button.addEventListener('click', () => { const wasOn = button.getAttribute('aria-pressed') === 'true'; toggleSaved(item); if (!wasOn) popHeart(button); });
   document.addEventListener('nexg-saved', draw);
   pdpSave.querySelector('.buy-form').after(button);
   draw();
@@ -1087,7 +1089,9 @@ if (addressForm) {
         button.addEventListener('click', event => {
           event.preventDefault(); event.stopPropagation();
           const price = card.querySelector('.listing-heading strong'), img = card.querySelector('img.photo');
+          const wasOn = button.getAttribute('aria-pressed') === 'true';
           toggleSaved({ url: savedUrl(card.href), title, price: price ? price.dataset.aud || price.textContent : '', image: img ? img.getAttribute('src') : '' });
+          if (!wasOn) popHeart(button);
         });
         card.append(button);
       }

@@ -1380,3 +1380,10 @@ header .tool-links a:hover, header .tool-links a:focus-visible { background:rgba
 .card-save::after { content:""; position:absolute; inset:-4px }
 .grid-small .card-save { top:6px; right:6px; width:28px; height:28px }
 .grid-small .card-save svg { width:15px; height:15px }
+
+/* Saving a part: the heart dips, springs back larger and a red ring bursts out from the card button. */
+@keyframes heart-pop { 0% { transform:scale(1) } 25% { transform:scale(.6) } 60% { transform:scale(1.4) } 100% { transform:scale(1) } }
+@keyframes heart-ring { from { opacity:.8; transform:scale(.7) } to { opacity:0; transform:scale(1.9) } }
+.just-saved svg { animation:heart-pop .5s cubic-bezier(.3,1.4,.5,1) }
+.card-save.just-saved::before { content:""; position:absolute; inset:0; border:2px solid #fd0b0f; border-radius:50%; pointer-events:none; animation:heart-ring .55s ease-out forwards }
+@media (prefers-reduced-motion:reduce) { .just-saved svg { animation:none } .card-save.just-saved::before { display:none } }
