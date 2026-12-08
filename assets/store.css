@@ -1093,3 +1093,11 @@ header .nav-drop a.nav-all { position:relative; margin-bottom:var(--space-2) }
 .buy-form button::after { background:linear-gradient(110deg, transparent 35%, rgba(253,11,15,.32) 50%, transparent 65%) }
 /* Footer logo */
 .footer-logo { display:block; width:184px; height:auto; margin-bottom:var(--space-3) }
+
+/* Every page title starts on the page margin; reading width is held by the content, not a centred column */
+.cart-page, .info, .contact, .cart-page:has(.cart-layout:not([hidden])) { max-width:none }
+.info > *, .cart-page > .cart-form, .cart-page > .cart-empty { max-width:var(--narrow) }
+.contact > * { max-width:var(--form) }
+.info > h1, .contact > h1 { max-width:none }
+.filter[hidden] { display:none }
+.products-page .collection-intro { margin-bottom:var(--space-5) }

@@ -256,7 +256,7 @@ if (cartBox) {
       });
       list.append(row);
     });
-    total.textContent = money(items.reduce((sum, item) => sum + item.price * item.qty, 0)) + ' AUD';
+    total.textContent = money(items.reduce((sum, item) => sum + item.price * item.qty, 0));
   };
   draw();
 }
@@ -350,15 +350,17 @@ if (productsBar && productGrid) {
   const cards = [...productGrid.children];
   cards.forEach((card, i) => { card.dataset.order = i; });
   const split = v => (v || '').split('|').filter(Boolean);
-  const picked = { brand: new Set(), model: new Set() };
+  const picked = { brand: new Set(), type: new Set(), model: new Set() };
   const params = new URLSearchParams(location.search);
   split(params.get('brand')).forEach(v => picked.brand.add(v));
   split(params.get('model')).forEach(v => picked.model.add(v));
+  split(params.get('type')).forEach(v => picked.type.add(v));
   const count = productsBar.querySelector('.products-count');
   const clear = productsBar.querySelector('.filter-clear');
   const empty = document.querySelector('.products-empty');
   const sort = productsBar.querySelector('.products-sort select');
-  const drops = { brand: productsBar.querySelector('[data-filter="brand"]'), model: productsBar.querySelector('[data-filter="model"]') };
+  const drops = { brand: productsBar.querySelector('[data-filter="brand"]'), type: productsBar.querySelector('[data-filter="type"]'), model: productsBar.querySelector('[data-filter="model"]') };
+  const types = [...new Set(cards.map(c => c.dataset.type).filter(Boolean))].sort();
   const brands = [...new Set(cards.flatMap(c => split(c.dataset.brand)))].sort();
   const modelsOf = brand => [...new Set(cards.filter(c => split(c.dataset.brand).includes(brand)).flatMap(c => split(c.dataset.model)))].sort();
   const option = (group, value) => {
@@ -384,18 +386,22 @@ if (productsBar && productGrid) {
     let shown = 0;
     cards.forEach(card => {
       const ok = (!picked.brand.size || split(card.dataset.brand).some(b => picked.brand.has(b))) &&
+                 (!picked.type.size || picked.type.has(card.dataset.type)) &&
                  (!picked.model.size || split(card.dataset.model).some(m => picked.model.has(m)));
       card.hidden = !ok; if (ok) shown++;
     });
     count.textContent = shown + (shown === 1 ? ' item' : ' items');
     empty.hidden = shown !== 0;
-    clear.hidden = !picked.brand.size && !picked.model.size;
+    clear.hidden = !picked.brand.size && !picked.model.size && !picked.type.size;
     Object.keys(drops).forEach(g => { drops[g].querySelector('button').dataset.count = picked[g].size || ''; });
     const url = new URL(location.href);
-    ['brand', 'model'].forEach(g => picked[g].size ? url.searchParams.set(g, [...picked[g]].join('|')) : url.searchParams.delete(g));
+    ['brand', 'type', 'model'].forEach(g => picked[g].size ? url.searchParams.set(g, [...picked[g]].join('|')) : url.searchParams.delete(g));
     history.replaceState(null, '', url);
   }
   brands.forEach(b => drops.brand.querySelector('.filter-drop').append(option('brand', b)));
+  types.forEach(t => drops.type.querySelector('.filter-drop').append(option('type', t)));
+  // A filter with only one choice (Brand on a brand page) is hidden.
+  drops.brand.hidden = brands.length < 2; drops.type.hidden = types.length < 2;
   drawModels(); apply();
   Object.values(drops).forEach(drop => {
     const button = drop.querySelector('button');
@@ -407,7 +413,7 @@ if (productsBar && productGrid) {
   });
   document.addEventListener('click', e => { if (!e.target.closest('.filter')) Object.values(drops).forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') Object.values(drops).forEach(d => d.classList.remove('open')); });
-  clear.addEventListener('click', () => { picked.brand.clear(); picked.model.clear(); drops.brand.querySelectorAll('input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
+  clear.addEventListener('click', () => { picked.brand.clear(); picked.model.clear(); picked.type.clear(); productsBar.querySelectorAll('.filter-drop input').forEach(i => { i.checked = false; }); drawModels(); apply(); });
   sort.addEventListener('change', () => {
     const by = { 'price-asc': (a, b) => a.dataset.price - b.dataset.price, 'price-desc': (a, b) => b.dataset.price - a.dataset.price,
       az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[sort.value] || ((a, b) => a.dataset.order - b.dataset.order);

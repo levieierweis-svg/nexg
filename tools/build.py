@@ -209,13 +209,35 @@ def product_card(p):
             f'<span>{plat}{badge}</span></a>')
 
 
-def all_parts(products):
-    """Products page: toolbar plus every product. Stands in for snippets/all-parts.liquid."""
+FEATURED = ["b58-catted-downpipe", "b58-titanium-charge-pipe", "s58-front-mount-intakes", "mk7-65mm-intercooler"]
+BRAND_ORDER = ["BMW", "Volkswagen", "Audi", "Mercedes-AMG", "Toyota", "Honda", "Ford", "Nissan"]
+TYPE_ORDER = ["Downpipe", "Intake", "Charge pipe", "Intercooler", "Exhaust", "Turbo and engine", "Cooling"]
+
+
+def shop_order(products):
+    """Default listing order: homepage picks, then performance parts by brand and part type, accessories last."""
+    def rank(seq, v):
+        return seq.index(v) if v in seq else len(seq)
+    def key(p):
+        brand = (tag_values(p, "brand") or [""])[0]
+        return (rank(FEATURED, p["handle"]) if p["handle"] in FEATURED else len(FEATURED),
+                0 if p["type"] in TYPE_ORDER else 1, rank(BRAND_ORDER, brand), rank(TYPE_ORDER, p["type"]), p["title"])
+    return sorted(products, key=key)
+
+
+def parts_grid(products):
+    """Toolbar plus product grid, shared by the Products page and every brand or category page."""
+    products = shop_order(products)
     bar = read("snippets/products-bar.liquid")
     dots = "".join(f'<rect x="{x * 5 + 1.5}" y="{y * 5 + 1.5}" width="3" height="3" rx=".8"/>' for y in range(3) for x in range(3))
     bar = re.sub(r"\{% for y in.*?\{% endfor %\}\{% endfor %\}", dots, bar, flags=re.S)
     return (bar + '<h2 class="sr-only">All parts</h2><div class="listings" data-product-grid>' + "".join(product_card(p) for p in products) + "</div>"
             '<p class="products-empty" hidden>No parts match. <a href="enquiries.html">Ask us to source it</a>.</p>')
+
+
+def all_parts(products):
+    """Products page. Stands in for snippets/all-parts.liquid."""
+    return parts_grid(products)
 
 
 def fits_line(p):
@@ -234,7 +256,7 @@ def related_parts(p, products):
     same.sort(key=lambda q: 0 if models & set(tag_values(q, "model")) else 1)
     if not same:
         return ""
-    return ('<section class="pdp-related"><h2>Related parts</h2><div class="listings">'
+    return ('<section class="pdp-related products-page"><h2>Related parts</h2><div class="listings">'
             + "".join(product_card(q) for q in same[:4]) + "</div></section>")
 
 
@@ -270,7 +292,7 @@ def product_page(p, products=()):
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Products</a></nav>
 <div class="pdp-gallery">{slots}{gallery_mark}</div>
 <div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>{fits_line(p)}
-<p class="price">{money(p["price"])} AUD</p>{notice}
+<p class="price">{money(p["price"])}</p>{notice}
 <form class="buy-form" data-cart-preview="On the live store this adds the part to your cart.">{ack}<button type="submit" name="add">Add to cart</button></form>
 <p class="ship-note">{e(p.get("shipping_note", DEFAULT_SHIPPING))}</p>{trust}</div>
 <div class="pdp-details">
@@ -286,23 +308,22 @@ def product_page(p, products=()):
 
 def collection_page(c, products):
     items = [p for p in products if c["tag"] in p["tags"]]
-    cards = "".join(product_card(p) for p in items) or '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
+    grid = parts_grid(items) if items else '<p>No parts listed here yet. <a href="enquiries.html?topic=request">Ask us to source one</a>.</p>'
     intro = f'<div class="collection-intro"><p>{html.escape(c["description"])}</p></div>' if c.get("description") else ""
     trust = convert(read("snippets/trust-strip.liquid"))
-    body = (f'<main class="parts-directory" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}<h2 class="sr-only">Parts</h2>'
-            f'<section class="listings" aria-label="Parts">{cards}</section>{trust}</main>')
+    body = (f'<main class="parts-directory products-page" id="main"><a href="catalogue.html">← All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
+            f'{grid}{trust}</main>')
     return shell(c["title"], body)
 
 
 def cart_page():
-    trust = convert(read("snippets/trust-strip.liquid"))
     body = ('<main id="main" class="cart-page"><h1>Cart</h1>'
             '<div class="cart-layout" data-cart hidden><ul class="cart-items"></ul>'
             '<aside class="cart-summary"><p class="cart-total">Subtotal <strong data-cart-total></strong></p>'
             '<p class="cart-small">Shipping calculated at checkout.</p>'
             '<div class="cart-actions"><a class="primary" href="checkout.html">Checkout</a><a class="primary secondary" href="catalogue.html">Keep shopping</a></div></aside></div>'
             '<div class="cart-empty" data-cart-empty><p>Your cart is empty.</p><a class="primary" href="catalogue.html">Browse parts</a></div>'
-            + trust + '</main>')
+            '</main>')
     return shell("Cart", body)
 
 

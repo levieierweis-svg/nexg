@@ -1,41 +1,34 @@
 {%- comment -%}
   Collection page. Works for platform collections (e.g. BMW B58) and part-type collections (e.g. Downpipes).
-  Filter chips come from product tags: "type:downpipes" and "platform:bmw-b58" link to /collections/<collection>/<tag>.
+  Uses the same toolbar, filters and cards as the Products page.
 {%- endcomment -%}
-<main class="parts-directory" id="main">
+<main class="parts-directory products-page" id="main">
   <a href="{{ routes.root_url }}?view=catalogue">← All products</a>
   <h1>{{ collection.title | escape }}</h1>
   {%- if collection.description != blank -%}<div class="collection-intro">{{ collection.description }}</div>{%- endif -%}
 
-  {%- assign chips = '' -%}
-  {%- for tag in collection.all_tags -%}
-    {%- assign prefix = tag | split: ':' | first -%}
-    {%- if prefix == 'type' or prefix == 'platform' -%}{%- assign chips = chips | append: tag | append: ',' -%}{%- endif -%}
-  {%- endfor -%}
-  {%- assign chips = chips | split: ',' -%}
-  {%- if chips.size > 1 -%}
-  <ul class="chip-nav" aria-label="Filter">
-    <li><a href="{{ collection.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a></li>
-    {%- for tag in chips -%}
-      {%- assign handle = tag | split: ':' | last -%}
-      {%- assign label = collections[handle].title -%}
-      {%- if label == blank -%}{%- assign label = handle | replace: '-', ' ' | capitalize -%}{%- endif -%}
-      <li><a href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ label | escape }}</a></li>
+  {% render 'products-bar' %}
+  <h2 class="sr-only">Parts</h2>
+  <div class="listings" data-product-grid>
+  {%- paginate collection.products by 250 -%}
+  {%- for product in collection.products -%}
+    {%- assign brands = '' -%}{%- assign models = '' -%}
+    {%- for tag in product.tags -%}
+      {%- assign prefix = tag | split: ':' | first -%}
+      {%- if prefix == 'brand' -%}{%- assign brands = brands | append: '|' | append: tag | remove_first: 'brand:' -%}{%- endif -%}
+      {%- if prefix == 'model' -%}{%- assign models = models | append: '|' | append: tag | remove_first: 'model:' -%}{%- endif -%}
     {%- endfor -%}
-  </ul>
-  {%- endif -%}
-
-  {% paginate collection.products by 24 %}
-    <h2 class="sr-only">Parts</h2>
-    <section class="listings" aria-label="Parts">
-      {% for item in collection.products %}
-        <a class="listing-card" href="{{ item.url | within: collection }}">{% render 'card-brand', item: item %}{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{% if item.price_varies %}From {% endif %}{{ item.price_min | money_with_currency }}</strong></div><span>{{ item.metafields.nexg.platform.value | escape }}{% if item.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span></a>
-      {% else %}
-        <p>No parts listed here yet. <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source one</a>.</p>
-      {% endfor %}
-    </section>
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
+    <a class="listing-card" data-type="{{ product.type | escape }}" data-brand="{{ brands | remove_first: '|' | escape }}" data-model="{{ models | remove_first: '|' | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" href="{{ product.url | within: collection }}">{% render 'card-brand', item: product %}
+      {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: class: 'photo', loading: 'lazy', alt: '' }}{%- else -%}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{%- endif -%}
+      <div class="listing-heading"><h3>{{ product.title | escape }}</h3><strong>{{ product.price | money }}</strong></div>
+      <span>{{ product.metafields.nexg.platform.value | escape }}{% if product.tags contains 'offroad-only' %} · <em class="badge-offroad">Off-road only</em>{% endif %}</span>
+    </a>
+  {%- else -%}
+    <p>No parts listed here yet. <a href="{{ routes.root_url }}?view=enquiries&amp;topic=request">Ask us to source one</a>.</p>
+  {%- endfor -%}
+  {%- endpaginate -%}
+  </div>
+  <p class="products-empty" hidden>No parts match. <a href="{{ routes.root_url }}?view=enquiries">Ask us to source it</a>.</p>
   {% render 'trust-strip' %}
 </main>
 {% schema %}{"name": "Collection", "settings": []}{% endschema %}
