@@ -291,6 +291,24 @@ if (cartBox) {
   draw();
 }
 
+// Preview checkout: what is being bought, beside the form.
+const orderBox = document.querySelector('[data-checkout-summary]');
+if (orderBox) {
+  const items = readCart(), money = value => 'A$' + value.toLocaleString('en-AU', {minimumFractionDigits: value % 1 ? 2 : 0});
+  const list = orderBox.querySelector('.checkout-items');
+  items.forEach(item => {
+    const row = document.createElement('li');
+    row.innerHTML = '<img alt="" width="64" height="64"><span></span><strong></strong>';
+    row.querySelector('img').src = item.image;
+    row.querySelector('span').textContent = item.title;
+    if (item.qty > 1) { const q = document.createElement('small'); q.textContent = 'Qty ' + item.qty; row.querySelector('span').append(q); }
+    row.querySelector('strong').textContent = money(item.price * item.qty);
+    list.append(row);
+  });
+  orderBox.querySelector('[data-checkout-total]').textContent = money(items.reduce((sum, item) => sum + item.price * item.qty, 0));
+  orderBox.hidden = !items.length;
+}
+
 const cartPreview = document.querySelector('form.cart-form[data-cart-preview]');
 if (cartPreview) {
   cartPreview.addEventListener('submit', event => {
@@ -1014,10 +1032,12 @@ if (pdpSave && pdpSave.querySelector('.buy-form')) {
   const item = { url: savedUrl(location.href), title: pdpSave.dataset.recentTitle, price: pdpSave.dataset.recentPrice, image: pdpSave.dataset.recentImage };
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'save-part';
-  const draw = () => { const on = readSaved().some(s => s.url === item.url); button.setAttribute('aria-pressed', on); button.innerHTML = heart + (on ? 'Saved' : 'Save'); };
+  const draw = () => { const on = readSaved().some(s => s.url === item.url); button.setAttribute('aria-pressed', on); button.innerHTML = heart; button.setAttribute('aria-label', on ? 'Saved. Remove from saved parts' : 'Save for later'); button.title = on ? 'Saved' : 'Save'; };
   button.addEventListener('click', () => { const wasOn = button.getAttribute('aria-pressed') === 'true'; toggleSaved(item); if (!wasOn) popHeart(button); });
   document.addEventListener('nexg-saved', draw);
-  pdpSave.querySelector('.buy-form').after(button);
+  const price = pdpSave.querySelector('.pdp-buy .price');
+  if (price) { const row = document.createElement('div'); row.className = 'price-row'; price.before(row); row.append(price, button); }
+  else pdpSave.querySelector('.buy-form').after(button);
   draw();
 }
 const savedList = document.querySelector('[data-saved-list]');

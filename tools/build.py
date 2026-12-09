@@ -311,8 +311,10 @@ def product_page(p, products=()):
     trust = convert(read("snippets/trust-strip.liquid"), {"compact": True}).replace('class="trust-strip"', 'class="trust-strip trust-compact"')
     gallery_mark = brand_logo((tag_values(p, "brand") or [""])[0].lower().replace("volkswagen", "vw")).replace('<img ', '<img class="card-brand" ').replace('width="56" height="56"', 'width="44" height="44"') if p.get("images") else ""
     recent_img = f'assets/{p["images"][0][0]}' if p.get("images") else ""
+    kind = (tag_values(p, "type") or [""])[0]
+    crumb_type = f'<span aria-hidden="true">/</span><a href="collection-{TYPE_TITLES[kind][0]}.html">{e(TYPE_TITLES[kind][1])}</a>' if kind in TYPE_TITLES else ""
     body = f'''<main id="main" class="pdp" data-handle="{e(p["handle"])}" data-recent-title="{e(p["title"])}" data-recent-price="{money(p["price"])}" data-recent-image="{e(recent_img)}">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Products</a></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="catalogue.html">Products</a>{crumb_type}</nav>
 <div class="pdp-gallery">{slots}{gallery_mark}</div>
 <div class="pdp-buy"><h1>{e(p["title"])}</h1><p class="pdp-sub">{e(p.get("subtitle", ""))}</p>{fits_line(p)}
 <p class="price">{money(p["price"])}</p>{notice}
@@ -351,6 +353,9 @@ def collection_page(c, products):
     return shell(c["title"], body, desc=c.get("description", ""))
 
 
+TYPE_TITLES = {c["tag"][5:]: (c["handle"], c["title"]) for group in json.loads(read("products/collections.json")).values() for c in group if c.get("tag", "").startswith("type:")}
+
+
 def cart_page(products):
     by = {p["handle"]: p for p in products}
     picks = "".join(product_card(by[h]) for h in FEATURED if h in by and "offroad-only" not in by[h]["tags"])
@@ -368,9 +373,13 @@ def cart_page(products):
 
 def checkout_page():
     fields = re.sub(r' value="\{\{[^"]*\}\}"', "", read("snippets/fitment-fields.liquid"))
-    body = ('<main id="main" class="cart-page"><h1>Checkout</h1>'
+    body = ('<main id="main" class="cart-page"><h1>Checkout</h1><div class="checkout-layout">'
             '<form class="cart-form" data-cart-preview="Details look complete. On the live store this goes to secure payment.">' + convert(fields) +
-            '<div class="cart-actions"><button type="submit" name="checkout">Continue to payment</button><a class="primary secondary" href="cart.html">Back to cart</a></div></form></main>')
+            '<div class="cart-actions"><button type="submit" name="checkout">Continue to payment</button><a class="primary secondary" href="cart.html">Back to cart</a></div></form>'
+            '<aside class="cart-summary checkout-summary" data-checkout-summary hidden><h2>Your order</h2><ul class="checkout-items"></ul>'
+            '<dl class="cart-rows"><div><dt>Subtotal</dt><dd data-checkout-total></dd></div>'
+            '<div><dt>Delivery</dt><dd>Tracked, 8–10 business days</dd></div></dl>'
+            '<p class="cart-small">Shipping calculated at payment.</p></aside></div></main>')
     return shell("Checkout", body, "checkout")
 
 # ---------------------------------------------------------------- CSV

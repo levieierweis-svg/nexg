@@ -1,14 +1,26 @@
 <main id="main" class="cart-page">
   <h1>Checkout</h1>
   {%- if cart.item_count > 0 -%}
+  <div class="checkout-layout">
   <form action="{{ routes.cart_url }}" method="post" class="cart-form">
     {% render 'fitment-fields' %}
-    <p class="cart-total">Subtotal <strong>{{ cart.total_price | money }}</strong></p>
     <div class="cart-actions">
       <button type="submit" name="checkout">Continue to payment</button>
       <a class="primary secondary" href="{{ routes.cart_url }}">Back to cart</a>
     </div>
   </form>
+  <aside class="cart-summary checkout-summary">
+    <h2>Your order</h2>
+    <ul class="checkout-items">
+      {%- for item in cart.items -%}
+      <li>{% if item.image %}<img src="{{ item.image | image_url: width: 128 }}" alt="" width="64" height="64" loading="lazy">{% endif %}<span>{{ item.product.title | escape }}{% if item.quantity > 1 %}<small>Qty {{ item.quantity }}</small>{% endif %}</span><strong>{{ item.final_line_price | money }}</strong></li>
+      {%- endfor -%}
+    </ul>
+    <dl class="cart-rows"><div><dt>Subtotal</dt><dd>{{ cart.total_price | money }}</dd></div>
+    <div><dt>Delivery</dt><dd>Tracked, 8–10 business days</dd></div></dl>
+    <p class="cart-small">Shipping calculated at payment.</p>
+  </aside>
+  </div>
   {%- else -%}
   <p>Your cart is empty.</p>
   <a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse parts</a>
