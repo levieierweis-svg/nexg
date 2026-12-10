@@ -219,8 +219,8 @@ def product_card(p, page_title=""):
     plat = html.escape(plat)
     if not plat:
         badge = badge.replace(" · ", "", 1)
-    img = (f'<img class="photo" src="assets/{html.escape(p["images"][0][0])}" alt="" loading="lazy">' if p.get("images")
-           else '<img src="assets/photo-placeholder.svg" alt="" loading="lazy">')
+    img = (f'<img class="photo" src="assets/{html.escape(p["images"][0][0])}" alt="" width="800" height="600" loading="lazy">' if p.get("images")
+           else '<img src="assets/photo-placeholder.svg" alt="" width="800" height="600" loading="lazy">')
     data = (f' data-brand="{html.escape("|".join(tag_values(p, "brand")))}" data-model="{html.escape("|".join(tag_values(p, "model")))}"'
             f' data-price="{float(p["price"]):g}"')
     mark = brand_logo((tag_values(p, "brand") or [""])[0].lower().replace("volkswagen", "vw")).replace('<img ', '<img class="card-brand" loading="lazy" ').replace('width="56" height="56"', 'width="26" height="26"')
@@ -350,7 +350,7 @@ def collection_page(c, products):
     trust = convert(read("snippets/trust-strip.liquid"))
     body = (f'<main class="parts-directory products-page" id="main"><a href="catalogue.html">All products</a><h1>{html.escape(c["title"])}</h1>{intro}'
             f'{grid}{trust}</main>')
-    return shell(c["title"], body, desc=c.get("description", ""))
+    return shell(c["title"], body, desc=c.get("seo_description") or c.get("description", ""))
 
 
 TYPE_TITLES = {c["tag"][5:]: (c["handle"], c["title"]) for group in json.loads(read("products/collections.json")).values() for c in group if c.get("tag", "").startswith("type:")}

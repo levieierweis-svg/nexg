@@ -452,7 +452,22 @@ if (productsBar && productGrid) {
     });
     [...picked.model].forEach(m => { if (!valid.has(m)) picked.model.delete(m); });
   }
-  function apply() {
+  // Long lists show a page at a time; "Show more" adds the next page.
+  const PAGE = 24; let limit = PAGE;
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'primary secondary products-more'; more.textContent = 'Show more';
+  productGrid.after(more);
+  const paginate = () => {
+    let n = 0, total = 0;
+    [...productGrid.children].forEach(card => { if (card.hidden) { card.classList.remove('is-more'); return; } total++; card.classList.toggle('is-more', ++n > limit); });
+    more.hidden = total <= limit;
+  };
+  more.addEventListener('click', () => {
+    const first = [...productGrid.children].find(card => card.classList.contains('is-more'));
+    limit += PAGE; paginate();
+    if (first) first.focus({preventScroll: true});
+  });
+  function apply(keep) {
+    if (keep !== true) limit = PAGE;
     let shown = 0;
     cards.forEach(card => {
       const ok = (!query.length || query.every(w => (card.dataset.text ||= textOf(card)).includes(w))) && (!picked.brand.size || split(card.dataset.brand).some(b => picked.brand.has(b))) &&
@@ -468,6 +483,7 @@ if (productsBar && productGrid) {
     ['brand', 'type', 'model'].forEach(g => picked[g].size ? url.searchParams.set(g, [...picked[g]].join('|')) : url.searchParams.delete(g));
     if (!query.length) url.searchParams.delete('q');
     history.replaceState(null, '', url);
+    paginate();
   }
   brands.forEach(b => drops.brand.querySelector('.filter-drop').append(option('brand', b)));
   types.forEach(t => drops.type.querySelector('.filter-drop').append(option('type', t)));
@@ -492,6 +508,7 @@ if (productsBar && productGrid) {
     const by = { 'price-asc': (a, b) => a.dataset.price - b.dataset.price, 'price-desc': (a, b) => b.dataset.price - a.dataset.price,
       az: (a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent) }[choice.dataset.value] || ((a, b) => a.dataset.order - b.dataset.order);
     [...cards].sort(by).forEach(card => productGrid.append(card));
+    paginate();
     sorts.forEach(c => c.setAttribute('aria-pressed', String(c === choice)));
     sort.querySelector('span').textContent = choice.dataset.value ? choice.textContent : 'Sort';
     try { localStorage.setItem('nexgSort', choice.dataset.value); } catch {}
@@ -678,7 +695,13 @@ const showFieldError = field => {
   note.className = 'field-error'; note.id = 'field-error-' + (++fieldErrorCount); note.setAttribute('role', 'alert');
   note.textContent = fieldMessage(field);
   field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', note.id);
-  field.after(note);
+  // Glass dropdowns wrap the real field, and the build date is two of them side by side: the message goes under the whole control.
+  const pair = field.closest('.build-date-fields');
+  if (pair && pair.nextElementSibling?.classList.contains('field-error')) {
+    const shared = pair.nextElementSibling; shared.textContent = 'Choose your build month and year';
+    field.setAttribute('aria-describedby', shared.id); return;
+  }
+  (pair || field.closest('.glass-select') || field).after(note);
 };
 document.querySelectorAll('form').forEach(form => { form.noValidate = true; });
 document.addEventListener('submit', event => {

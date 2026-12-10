@@ -96,61 +96,71 @@
       "handle": "downpipes",
       "title": "Downpipes",
       "tag": "type:downpipes",
-      "description": ""
+      "description": "",
+      "seo_description": "Catted and catless downpipes in SS304 stainless for BMW, VW, Audi, Mercedes-AMG and more."
     },
     {
       "handle": "intakes",
       "title": "Intakes",
       "tag": "type:intakes",
-      "description": ""
+      "description": "",
+      "seo_description": "Carbon and aluminium cold air and front-mount intakes for BMW, VW, Audi, Honda and more."
     },
     {
       "handle": "charge-pipes",
       "title": "Charge Pipes",
       "tag": "type:charge-pipes",
-      "description": ""
+      "description": "",
+      "seo_description": "Aluminium and titanium charge pipes that replace the factory plastic on BMW, VW, Honda and Toyota turbo engines."
     },
     {
       "handle": "intercoolers",
       "title": "Intercoolers",
       "tag": "type:intercoolers",
-      "description": ""
+      "description": "",
+      "seo_description": "Larger-core intercoolers and kits for BMW, VW, Audi, Honda, Ford and Toyota."
     },
     {
       "handle": "exhausts",
       "title": "Exhausts",
       "tag": "type:exhausts",
-      "description": ""
+      "description": "",
+      "seo_description": "Cat-back exhausts, mid pipes and headers for BMW, Audi, Nissan and more."
     },
     {
       "handle": "accessories",
       "title": "Accessories",
       "tag": "type:accessories",
-      "description": "Centre caps and other finishing parts."
+      "description": "Centre caps and other finishing parts.",
+      "seo_description": "Centre caps, roundels, badges and other finishing parts for BMW."
     },
     {
       "handle": "cooling",
       "title": "Cooling",
       "tag": "type:cooling",
-      "description": "Radiators and oil coolers."
+      "description": "Radiators and oil coolers.",
+      "seo_description": "Radiators and oil coolers for BMW, Mercedes-AMG, Toyota and more."
     },
     {
       "handle": "turbo-engine",
       "title": "Turbo and Engine",
       "tag": "type:turbo-engine",
-      "description": "Turbochargers, inlets, manifolds and valves."
+      "description": "Turbochargers, inlets, manifolds and valves.",
+      "seo_description": "Turbochargers, turbo inlets, manifolds and valves."
     },
     {
       "handle": "body-kits",
       "title": "Body kits",
       "tag": "type:body-kits",
-      "description": ""
+      "description": "",
+      "seo_description": "Body kits and exterior parts."
     },
     {
       "handle": "carbon",
       "title": "Carbon",
       "tag": "type:carbon",
-      "description": ""
+      "description": "",
+      "seo_description": "Carbon fibre exterior parts."
     }
   ]
 }
