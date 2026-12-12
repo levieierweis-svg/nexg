@@ -1,0 +1,36 @@
+{
+  "name": "film",
+  "version": "1.0.0",
+  "description": "NEXG launch film (30 s, 9:16), built with Remotion",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "audio": "node scripts/audio.mjs",
+    "dev": "npm run prepare-assets && npm run audio && remotion studio",
+    "render": "npm run prepare-assets && npm run audio && remotion render Film out/nexg-launch-9x16.mp4 --crf=18",
+    "lint": "eslint src && tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

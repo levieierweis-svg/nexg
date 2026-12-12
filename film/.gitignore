@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+.env
+# Recreated by "npm run prepare-assets" and "npm run audio".
+public
