@@ -32,7 +32,7 @@
     {%- if product.media.size > 0 -%}
       {%- for media in product.media limit: 6 -%}
         {%- assign alt = media.alt | default: product.title -%}
-        <figure>{{ media.preview_image | image_url: width: 1200 | image_tag: alt: alt, loading: 'lazy', sizes: '(max-width: 700px) 100vw, 55vw' }}</figure>
+        <figure>{% if forloop.first %}{{ media.preview_image | image_url: width: 1200 | image_tag: alt: alt, loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 700px) 100vw, 55vw' }}{% else %}{{ media.preview_image | image_url: width: 1200 | image_tag: alt: alt, loading: 'lazy', sizes: '(max-width: 700px) 100vw, 55vw' }}{% endif %}</figure>
       {%- endfor -%}
     {%- else -%}
       {%- comment -%} No photos uploaded yet: show clearly marked slots. Upload photos in Shopify admin and these disappear. {%- endcomment -%}

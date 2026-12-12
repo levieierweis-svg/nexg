@@ -343,7 +343,7 @@ if (buyForm && cartLink) {
       const items = readCart();
       const line = items.find(item => item.handle === page.dataset.handle);
       if (line) line.qty += 1;
-      else items.push({handle: page.dataset.handle, title: page.dataset.recentTitle, price: Number(page.dataset.recentPrice.replace(/[^0-9.]/g, '')), image: page.dataset.recentImage, url: location.pathname.split('/').pop(), qty: 1});
+      else items.push({handle: page.dataset.handle, title: page.dataset.recentTitle, price: Number(page.dataset.recentPrice.replace(/[^0-9.]/g, '')), image: page.dataset.thumb || page.dataset.recentImage, url: location.pathname.split('/').pop(), qty: 1});
       const count = items.reduce((sum, item) => sum + item.qty, 0);
       localStorage.setItem('nexgCartItems', JSON.stringify(items));
       return added(count);
@@ -527,7 +527,7 @@ const recentKey = 'nexgRecent';
 const readRecent = () => { try { return JSON.parse(localStorage.getItem(recentKey) || '[]'); } catch { return []; } };
 const pdpMain = document.querySelector('main[data-recent-title]');
 if (pdpMain) {
-  const item = { title: pdpMain.dataset.recentTitle, price: pdpMain.dataset.recentPrice, image: pdpMain.dataset.recentImage, url: location.pathname };
+  const item = { title: pdpMain.dataset.recentTitle, price: pdpMain.dataset.recentPrice, image: pdpMain.dataset.thumb || pdpMain.dataset.recentImage, url: location.pathname };
   try { localStorage.setItem(recentKey, JSON.stringify([item, ...readRecent().filter(r => r.url !== item.url)].slice(0, 6))); } catch {}
 }
 
@@ -787,9 +787,18 @@ if (shots.length) {
   var timer = 0;
   function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function restart() { timer = 0; v.currentTime = 0; play(); banner.classList.remove('outro'); }
+  var seen = true;
+  // The film is fetched only once the rest of the page has loaded, and never for
+  // visitors on reduced motion or data saver. Smaller screens get the lighter file.
+  function load() {
+    if (v.src || !v.dataset.src) return;
+    var small = v.dataset.srcSmall && window.innerWidth * (window.devicePixelRatio || 1) <= 1300;
+    v.src = small ? v.dataset.srcSmall : v.dataset.src;
+  }
   function apply() {
     if (q.matches) { clearTimeout(timer); timer = 0; banner.classList.remove('outro'); v.pause(); }
-    else if (!timer) play();
+    else if (!seen || document.hidden) v.pause();
+    else if (!timer) { load(); play(); }
   }
   v.loop = false;
   v.addEventListener('ended', function () {
@@ -797,8 +806,15 @@ if (shots.length) {
     banner.classList.add('outro');
     timer = setTimeout(restart, 5800);
   });
-  apply();
-  if (q.addEventListener) q.addEventListener('change', apply);
+  var saver = navigator.connection && navigator.connection.saveData;
+  function start() {
+    if (saver) return;
+    apply();
+    if (q.addEventListener) q.addEventListener('change', apply);
+    document.addEventListener('visibilitychange', apply);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; apply(); }).observe(banner);
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
 // Footer groups open on hover and stay open while the pointer is anywhere in their column,
@@ -931,9 +947,12 @@ document.querySelectorAll('[data-carousel] .hero-track').forEach(track => {
   };
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
+  // Nothing is moved while the row is scrolled out of view.
+  let onScreen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { onScreen = e[e.length - 1].isIntersecting; }).observe(track);
   const tick = now => {
     const dt = Math.min(64, now - (last || now)); last = now;
-    if (!drag && !document.hidden) {
+    if (!drag && !document.hidden && onScreen) {
       // A fling coasts to a stop; once left alone for a moment the glide eases back in.
       const resting = hover || now < idleUntil;
       const target = resting ? 0 : cruise;
