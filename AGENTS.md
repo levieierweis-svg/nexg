@@ -7,3 +7,6 @@ The Shopify theme (layout/, sections/, snippets/, templates/, assets/, config/) 
 
 # Workflow
 This repo (github.com/levieierweis-svg/nexg, branch `main`) is the shared copy the owner works on from phone, laptop and PC. Pull before starting; commit and push to `main` when done. There is no Shopify store yet and the platform is undecided, so don't assume Shopify admin steps. Preview locally with `python3 tools/serve.py` after `python3 tools/build.py`.
+
+# Owner preferences
+Read every file in handoff/ before starting: how the owner talks and expects replies, the design rules, the brand, and the current state and open items. Keep handoff/4-site-state.md up to date when the site changes.
