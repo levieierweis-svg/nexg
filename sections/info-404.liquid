@@ -1,1 +1,10 @@
-<main id="main" class="info"><h1>Page not found</h1><p>This page may have moved.</p><a class="primary" href="{{ routes.root_url }}?view=catalogue">Browse products</a></main>
+<main id="main" class="not-found products-page">
+  <h1>Page not found</h1>
+  <p>This page has moved or no longer exists.</p>
+  <div class="not-found-actions"><a class="primary secondary" href="{{ routes.root_url }}?view=catalogue">Shop</a><button type="button" class="primary secondary" data-open-search>Search</button></div>
+  {%- comment -%} Popular parts. Products tagged offroad-only are never shown here, even if selected. {%- endcomment -%}
+  <section class="not-found-parts" aria-labelledby="not-found-parts"><h2 id="not-found-parts">Popular parts</h2><div class="listings">
+    {%- for item in section.settings.products -%}{%- unless item.tags contains 'offroad-only' -%}<a class="listing-card" href="{{ item.url }}">{% render 'card-brand', item: item %}{% if item.featured_image %}{{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ 'photo-placeholder.svg' | asset_url }}" alt="" loading="lazy">{% endif %}<div class="listing-heading"><h3>{{ item.title | escape }}</h3><strong>{{ item.price_min | money }}</strong></div></a>{%- endunless -%}{%- else -%}<!--popular-parts-->{%- endfor -%}
+  </div></section>
+</main>
+{% schema %}{"name": "Page not found", "settings":[{"type":"product_list","id":"products","label":"Popular parts","info":"Products tagged offroad-only are never shown here.","limit":4}]}{% endschema %}

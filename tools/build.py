@@ -243,6 +243,11 @@ def product_card(p, page_title="", eager=False):
 
 
 FEATURED = ["b58-catted-downpipe", "b58-titanium-charge-pipe", "s58-front-mount-intakes", "mk7-65mm-intercooler"]
+POPULAR_404 = ["b58-catted-downpipe", "mk8-r-carbon-intake", "audi-rs3-evo1-intercooler", "supra-a90-intake-kit"]  # mixed brands, never off-road-only
+# GitHub Pages serves the root 404.html at whatever address was missed (e.g. /nexg/a/b/c), so its relative links need a base.
+# On *.github.io the site lives under /<repo>/; elsewhere (local preview) it lives at /. Must run before any relative URL in <head>.
+BASE_404 = ("<script>(function(){if(location.protocol==='file:')return;var m=/\\.github\\.io$/.test(location.hostname)&&location.pathname.match(/^\\/[^/]+\\//);"
+            "var b=document.createElement('base');b.href=m?m[0]:'/';document.head.appendChild(b)})()</script>")
 BRAND_ORDER = ["BMW", "Volkswagen", "Audi", "Mercedes-AMG", "Toyota", "Honda", "Ford", "Nissan"]
 TYPE_ORDER = ["Downpipe", "Intake", "Charge pipe", "Intercooler", "Exhaust", "Turbo and engine", "Cooling"]
 
@@ -470,7 +475,12 @@ def main():
         src = re.sub(r"\{\{ collections\['([\w-]+)'\]\.products_count \}\}", lambda m: str(counts.get(m.group(1), 0)), src)
         body = convert(src, {"template.suffix": view}).replace("<!--all-parts-->", all_parts(products))
         out = "index.html" if view == "index" else f"{view}.html"
-        write(out, shell(title, body, view))
+        head = ""
+        if view == "404":
+            by = {p["handle"]: p for p in products}
+            body = body.replace("<!--popular-parts-->", "".join(product_card(by[h]) for h in POPULAR_404 if h in by and "offroad-only" not in by[h]["tags"]))
+            head = BASE_404
+        write(out, shell(title, body, view, head=head))
         built.append(out)
     for p in products:
         write(f'{p["handle"]}.html', product_page(p, products))

@@ -36,7 +36,7 @@
 7. Checkout form shows even when the cart is empty.
 8. Related parts can include off-road-only products.
 9. Carousel has no pause button.
-10. 404 page is bare (own thread). Policy pages keep a reading-width column. Contact and checkout now use the full width.
+10. Policy pages keep a reading-width column. Contact and checkout use the full width. 404 page done 14 Dec: full width, Shop and Search buttons, 4 popular parts (POPULAR_404 in tools/build.py); root 404.html adds a base tag on github.io so it works at any URL depth.
 11. Home headline wraps to two lines; Shop button centred while the headline is left.
 12. SETUP.md collections table and watermark note are out of date.
 13. Phone pass not started.

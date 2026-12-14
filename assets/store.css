@@ -1445,3 +1445,12 @@ header .tool-links a { display:flex; justify-content:space-between; align-items:
   .contact-fields { grid-template-columns:minmax(0,1fr) }
   .checkout-layout:has(.checkout-summary[hidden]) .fit-grid { grid-template-columns:1fr 1fr }
 }
+
+/* ---- Page not found: full page width, same shell as product listings ---- */
+.not-found { width:100%; margin-inline:auto; padding:var(--page-top) var(--gutter) var(--page-bottom) }
+.not-found h1 { font-size:var(--h1); margin:0 0 var(--space-4) -.04em }
+.not-found > p { color:#9ba097; margin:0 }
+.not-found-actions { display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-5) }
+.not-found-actions .primary { padding:13px 32px }
+.not-found-parts { margin-top:var(--section-gap) }
+.not-found-parts h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }

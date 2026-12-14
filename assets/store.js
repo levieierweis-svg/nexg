@@ -596,6 +596,8 @@ if (searchOpen) {
   }
   const close = () => { layer.classList.remove('open'); setTimeout(() => { layer.hidden = true; }, 220); searchOpen.focus(); };
   searchOpen.addEventListener('click', () => { layer.hidden = false; input.value = ''; showRecent(); requestAnimationFrame(() => { layer.classList.add('open'); input.focus(); }); });
+  // Other buttons that open search (e.g. on the page-not-found page).
+  document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', () => searchOpen.click()));
   layer.addEventListener('click', e => { if (e.target === layer || e.target.closest('.search-close')) close(); });
   layer.addEventListener('keydown', e => {
     if (e.key === 'Escape') { close(); return; }
