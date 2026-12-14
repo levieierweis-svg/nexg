@@ -1,6 +1,6 @@
 {
   "handle": "bmw-m4-competition-badge-gloss-black",
-  "title": "BMW M4 Competition badge, gloss black",
+  "title": "BMW M4 Competition Badge, Gloss Black",
   "price": 129,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-M4-COMPETITION-BADGE-GLOSS-BLACK",
@@ -33,9 +33,7 @@
   ],
   "faq": [
     "Q: How do I know it fits?",
-    "A: Add your VIN at checkout and we check the part number before it ships.",
-    "Q: How long does shipping take?",
-    "A: Tracked shipping, usually 8–10 business days."
+    "A: Add your VIN at checkout and we check the part number before it ships."
   ],
   "photo_slots": [
     "Main photo: badge face",
@@ -43,6 +41,6 @@
     "In BMW packaging",
     "Fitted to boot lid"
   ],
-  "seo_title": "BMW M4 Competition badge, gloss black | NEXG",
+  "seo_title": "BMW M4 Competition Badge, Gloss Black | NEXG",
   "seo_description": "Gloss black M4 Competition boot badge. BMW part number 51148084165. Fitment checked against your VIN."
 }

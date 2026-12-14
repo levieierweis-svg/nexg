@@ -81,7 +81,6 @@
       <button type="submit" name="add"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
     {%- endform -%}
 
-    <p class="ship-note">{{ shipping_note | escape }}</p>
     {% render 'trust-strip', compact: true %}
   </div>
 

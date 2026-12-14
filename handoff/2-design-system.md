@@ -16,6 +16,8 @@
 
 ## Type
 - Headings: Barlow Condensed, bold (700), tight line height. Sentence case, not all caps.
+- Product titles are the exception: Title Case for every product ("BMW Valve Stem Caps (Set of 4)"), small words like for, with, and, of stay lower case.
+- Text sizes come from one scale: 12, 14, 16, 18, 20, 22, 28, 32, 36 px plus the big clamped headings. Nothing under 12px.
 - Body: Arial / system sans, 16px.
 - Big headline up to 80px, section headings up to 56px.
 

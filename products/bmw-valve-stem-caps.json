@@ -1,6 +1,6 @@
 {
   "handle": "bmw-valve-stem-caps",
-  "title": "BMW valve stem caps (set of 4)",
+  "title": "BMW Valve Stem Caps (Set of 4)",
   "price": 49,
   "price_is_placeholder": true,
   "sku": "NXG-BMW-VALVE-STEM-CAPS",
@@ -29,9 +29,7 @@
   ],
   "faq": [
     "Q: How do I know it fits?",
-    "A: Add your VIN at checkout and we check the part number before it ships.",
-    "Q: How long does shipping take?",
-    "A: Tracked shipping, usually 8–10 business days."
+    "A: Add your VIN at checkout and we check the part number before it ships."
   ],
   "photo_slots": [
     "Main photo: set of four caps",
@@ -39,6 +37,6 @@
     "In BMW packaging with part number",
     "Fitted to valve stem"
   ],
-  "seo_title": "BMW valve stem caps (set of 4) | NEXG",
+  "seo_title": "BMW Valve Stem Caps (Set of 4) | NEXG",
   "seo_description": "Valve caps with the BMW roundel. BMW part number 36122447401. Fitment checked against your VIN."
 }

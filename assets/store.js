@@ -651,6 +651,22 @@ if (accountOpen) {
     if (canHover || !toolMenu) { openAccount(); return; }
     accountOpen.setAttribute('aria-expanded', toolMenu.classList.toggle('open'));
   });
+  // Keyboard: Tab passes the closed menu; the down arrow opens it, Escape or tabbing out closes it.
+  if (toolMenu) {
+    const setMenu = open => { toolMenu.classList.toggle('open', open); accountOpen.setAttribute('aria-expanded', String(open)); };
+    const menuItems = () => [...toolMenu.querySelectorAll('.tool-drop a, .tool-drop button')].filter(el => el.offsetParent);
+    accountOpen.setAttribute('aria-haspopup', 'true'); accountOpen.setAttribute('aria-expanded', 'false');
+    toolMenu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toolMenu.classList.contains('open')) { setMenu(false); accountOpen.focus(); return; }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      if (!toolMenu.classList.contains('open')) setMenu(true);
+      const items = menuItems(), at = items.indexOf(document.activeElement);
+      const next = at < 0 ? 0 : (at + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next]?.focus();
+    });
+    toolMenu.addEventListener('focusout', event => { if (!toolMenu.contains(event.relatedTarget)) setMenu(false); });
+  }
   toolMenu?.querySelector('.account-row')?.addEventListener('click', () => { toolMenu.classList.remove('open'); openAccount(); });
   document.addEventListener('click', event => { if (toolMenu && !toolMenu.contains(event.target)) { toolMenu.classList.remove('open'); accountOpen.setAttribute('aria-expanded', 'false'); } });
   layer.addEventListener('click', event => { if (event.target === layer || event.target.closest('.search-close')) close(); });

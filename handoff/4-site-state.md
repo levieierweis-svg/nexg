@@ -11,15 +11,18 @@
 - Products: products/*.json. Collections: products/collections.json ("platforms" and "types"; types have seo_description for search engines only, not shown on page).
 - After changing product photos: python3 tools/thumbs.py (makes 200px t- and 480px m- copies), then build.
 - Styles: assets/store.css (add new blocks at the end). Behaviour: assets/store.js.
-- The ui-ux-pro-max skill is installed in the repo at .claude/skills/ui-ux-pro-max and I like audits run with it.
+- I like audits run with the ui-ux-pro-max skill. It is not in the repo (.claude/ is gitignored) or in ~/Desktop/nexg on the Mac; the public copy is github nextlevelbuilder/ui-ux-pro-max-skill (read its references/ and data/ files).
 
 ## What's built
 - Home: banner video with logo outro, "Unlock your engine", Shop button, endless popular-parts carousel, shop by car, shop by category with custom icons, "Why buy from us" (5 expandable rows).
 - Catalogue and category/brand pages: 24 at a time with Show more, glass filters and sort.
-- Product pages: gallery, heart save button by the price, expandable details, related parts, breadcrumb Home / Products / Category.
+- Product pages: gallery, heart save button by the price, expandable details, related parts, breadcrumb Home / Products / Category. Warranty and delivery are stated once, in the box under Add to cart (no warranty bullet, spec row or FAQ, no separate shipping line).
+- Default listing order: homepage picks, then parts taking turns by brand so the first rows show the range, accessories last.
+- Shop by category: 8 tiles in a 4 x 2 grid, including Turbo and engine and Accessories.
+- Account menu: Tab skips it while closed; down arrow opens it, Escape closes.
 - Search popup with recently viewed (clearable). Account popup with liquid log in / create toggle.
 - Cart page with suggested parts; checkout with fitment check and order summary.
-- Contact form (name, email, optional phone, message) with sent animation.
+- Contact form (name, email, phone with an "optional" hint, message, Send button) with sent animation.
 - Policy pages: shipping, returns and warranty, terms, privacy.
 - Speed: home page 381 KB before video; video loads after the page.
 
