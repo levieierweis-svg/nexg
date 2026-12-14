@@ -1454,3 +1454,20 @@ header .tool-links a { display:flex; justify-content:space-between; align-items:
 .not-found-actions .primary { padding:13px 32px }
 .not-found-parts { margin-top:var(--section-gap) }
 .not-found-parts h2 { font-size:var(--h2); margin-bottom:var(--head-gap) }
+
+/* Skeletons, site palette: every photo, logo and thumbnail sits on a #161917 block with a faint sweep until it arrives, then fades in.
+   Space is already reserved by width/height and aspect-ratio, so nothing moves when it lands. Overrides the first skeleton block above. */
+@keyframes sk-sweep { from { background-position:160% 0 } to { background-position:-60% 0 } }
+@keyframes sk-in { from { opacity:0 } }
+.sk, .js :is(.listing-card, .pdp-gallery, .hero-card, .search-row, .cart-item, .pick, .photo-panel, .saved-item) img:not(.ld):not(.card-brand) {
+  background:#161917 linear-gradient(100deg, transparent 30%, rgba(255,255,255,.055) 50%, transparent 70%) 0 0 / 220% 100% no-repeat;
+  animation:sk-sweep 1.5s ease-in-out infinite; color:transparent }
+.js .pick img:not(.ld) { border-radius:var(--radius-sm); background-color:rgba(255,255,255,.07) }
+.js .listing-card img:not(.ld):not(.card-brand) { border-radius:var(--radius) }
+.js .products-page .listing-card img:not(.ld):not(.card-brand) { border-radius:10px }
+.js .pdp-gallery figure:has(> img:not(.ld):not(.card-brand)) { background:#161917 }
+.js :is(.listing-card, .pdp-gallery, .hero-card, .search-row, .cart-item, .pick, .photo-panel, .saved-item) img.ld-in:not(.card-brand):not(.swap-in) { animation:sk-in .35s ease-out }
+.search-skel .sk { background:rgba(255,255,255,.07) linear-gradient(100deg, transparent 30%, rgba(255,255,255,.09) 50%, transparent 70%) 0 0 / 220% 100% no-repeat }
+@media (prefers-reduced-motion:reduce) {
+  .sk, .js img:not(.ld), .js img.ld-in { animation:none }
+}

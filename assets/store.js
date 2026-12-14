@@ -1,9 +1,10 @@
 // Loading skeletons: photos shimmer until they arrive (see .js img:not(.ld) in store.css).
 document.documentElement.classList.add('js');
 {
-  const arrived = event => { if (event.target.tagName === 'IMG') event.target.classList.add('ld'); };
+  // Photos that arrive after the page is up fade in over their skeleton (.ld-in); cached ones just show.
+  const arrived = event => { const img = event.target; if (img.tagName === 'IMG' && !img.classList.contains('ld')) img.classList.add('ld', 'ld-in'); };
   document.addEventListener('load', arrived, true);
-  document.addEventListener('error', arrived, true);
+  document.addEventListener('error', event => { if (event.target.tagName === 'IMG') event.target.classList.add('ld'); }, true);
   document.querySelectorAll('img').forEach(img => { if (img.complete) img.classList.add('ld'); });
 }
 const topic = document.querySelector('#topic');
