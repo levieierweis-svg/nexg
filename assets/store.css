@@ -1433,3 +1433,15 @@ header .tool-links a { display:flex; justify-content:space-between; align-items:
 .contact-fields label:has(small) { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px }
 .contact-fields label:has(small) > input { flex:0 0 100% }
 .contact-fields label small { font-weight:400; color:var(--muted) }
+
+/* Contact and checkout use the full page width: fields sit side by side instead of one narrow column */
+.contact > * { max-width:none }
+.contact-fields { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--space-4) }
+.contact-fields > :is(.errors, label:has(textarea), button, p) { grid-column:1 / -1 }
+.contact-fields > label:has(textarea) textarea { min-height:160px }
+.checkout-layout:has(.checkout-summary[hidden]) { max-width:none }
+.checkout-layout:has(.checkout-summary[hidden]) .fit-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+@media (max-width:900px) {
+  .contact-fields { grid-template-columns:minmax(0,1fr) }
+  .checkout-layout:has(.checkout-summary[hidden]) .fit-grid { grid-template-columns:1fr 1fr }
+}
